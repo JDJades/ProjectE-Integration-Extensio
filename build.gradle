@@ -1,12 +1,8 @@
 plugins {
     id 'eclipse'
     id 'idea'
-    id 'maven-publish'
-    id 'net.neoforged.gradle' version '[6.0, 6.2)'
-    id "org.jetbrains.changelog" version "2.2.+"
-    id "com.matthewprenger.cursegradle" version "1.4.0"
+    id 'net.neoforged.gradle' version '6.0.21'
     id 'org.parchmentmc.librarian.forgegradle' version '1.+'
-    id 'org.spongepowered.mixin' version '0.7.+'
 }
 
 version = mod_version
@@ -83,9 +79,8 @@ minecraft {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
-    flatDir {
-        dir 'libs'
-    }
+    mavenCentral()
+    maven { name 'Modmaven'; url 'https://modmaven.dev/' }
     maven {
         name 'CurseMaven'
         url 'https://www.cursemaven.com'
@@ -119,8 +114,6 @@ repositories {
     maven { name 'Tamaized'; url 'https://maven.tamaized.com/releases' }
     maven { name 'TheIllusiveC4'; url 'https://maven.theillusivec4.top/' }
     maven { name 'TTerrag'; url 'https://maven.tterrag.com/' }
-
-    maven { name 'Modmaven'; url 'https://modmaven.dev/' } // Backup Maven
 }
 
 dependencies {
@@ -177,7 +170,7 @@ dependencies {
     //implementation fg.deobf("com.teamcofh:cofh_core:${mc_version}-${version_cofhcore}")
     //implementation fg.deobf("curse.maven:compactcrafting-429735:${version_compactcrafting}")
     implementation fg.deobf("curse.maven:corail-woodcutter-331983:${version_corail_woodcutter}")
-    implementation fg.deobf("com.simibubi.create:create-${mc_version}:${version_create}-+:all", {
+    implementation fg.deobf("com.simibubi.create:create-${mc_version}:${version_create}:all", {
         exclude group: '*'
     })
     //implementation fg.deobf("curse.maven:create-328085:${version_create}")
@@ -251,125 +244,6 @@ tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
 }
 
-javadoc {
-    source = [sourceSets.main.allJava]
-    // prevent java 8's strict doclint for javadocs from failing builds
-    options.addStringOption('Xdoclint:none', '-quiet')
-}
-
-task sourcesJar(type: Jar) {
-    from sourceSets.main.allSource
-    archiveBaseName.set(project.archivesBaseName)
-    archiveVersion.set("${project.version}")
-    archiveClassifier.set('sources')
-}
-
-task javadocJar(type: Jar, dependsOn: javadoc) {
-    from javadoc.destinationDir
-    archiveClassifier.set('javadoc')
-}
-
-artifacts {
-    archives jar, sourcesJar, javadocJar
-}
-
-publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
-            artifactId = mod_name
-            group = "com.tagnumelite"
-            artifacts {
-                jar
-                sourcesJar
-                javadocJar
-            }
-        }
-    }
-    repositories {
-        maven {
-            url "file:///${project.projectDir}/mcmodsrepo"
-        }
-        // GitHub Packages
-        maven {
-            name = "GitHubPackages"
-            url = "https://maven.pkg.github.com/tagnumelite/projecte-integration"
-            credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("GITHUB_TOKEN")
-            }
-        }
-    }
-}
-
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
-}
-
-changelog {
-    version = "${project.version}"
-    path = "${project.projectDir}/CHANGELOG.md"
-    header = "[${-> version.get()}]"
-    itemPrefix = "-"
-    keepUnreleasedSection = true
-    unreleasedTerm = "[Unreleased]"
-    groups = ["Added", "Changed", "Ported", "Deprecated", "Removed", "Fixed", "Security"]
-}
-
-if (System.getenv().CURSEFORGE_API_KEY != null) {
-    curseforge {
-        apiKey System.getenv().CURSEFORGE_API_KEY
-        project {
-            id = "${cf_project}"
-            addGameVersion "${mc_version}"
-            changelog = "${project.changelog.get(mod_version).toString()}"
-            changelogType = 'markdown'
-            releaseType = "${release_type}"
-
-            mainArtifact(jar) {
-                relations {
-                    requiredDependency 'projecte'
-
-                    optionalDependency 'alexs-caves'
-                    optionalDependency 'allthemodium'
-                    optionalDependency 'applied-energistics-2'
-                    optionalDependency 'alchemistry'
-                    optionalDependency 'ars-nouveau'
-                    //optionalDependency 'astral-sorcery'
-                    optionalDependency 'blood-magic'
-                    optionalDependency 'blue-skies'
-                    optionalDependency 'botania'
-                    optionalDependency 'chipped'
-                    //optionalDependency 'compact-crafting'
-                    optionalDependency 'create'
-                    optionalDependency 'corail-woodcutter'
-                    optionalDependency 'draconic-evolution'
-                    optionalDependency 'elemental-craft'
-                    optionalDependency 'evilcraft'
-                    optionalDependency 'exnihilosequentia'
-                    optionalDependency 'extended-crafting'
-                    optionalDependency 'farmers-delight'
-                    optionalDependency 'farming-for-blockheads'
-                    //optionalDependency 'ftb-industrial-contraptions-forge'
-                    optionalDependency 'ice-and-fire-dragons'
-                    optionalDependency 'immersive-engineering'
-                    optionalDependency 'industrial-foregoing'
-                    optionalDependency 'mana-and-artifice'
-                    //optionalDependency 'mrcrayfishs-vehicle-mod'
-                    optionalDependency 'mystical-agriculture'
-                    optionalDependency 'natures-aura'
-                    optionalDependency 'occultism'
-                    //optionalDependency 'pams-harvestcraft-2-food-core'
-                    //optionalDependency 'pams-harvestcraft-2-crops'
-                    //optionalDependency 'pams-harvestcraft-2-food-extended'
-                    optionalDependency 'pneumaticcraft-repressurized'
-                    //optionalDependency 'psi'
-					//optionalDependency 'thermal-expansion'
-					//optionalDependency 'thermal-foundation'
-                    //optionalDependency 'tinkers-construct'
-                    optionalDependency 'touhou-little-maid'
-                    //optionalDependency 'woot'
-                }
-            }
-        }
-    }
 }

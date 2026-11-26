@@ -1,12 +1,8 @@
 # ProjectE-Integration (PEI)
 This mod will be the bridge between [ProjectE] and all ~~my~~ your favourite mods!
 
-[![Build](https://github.com/TagnumElite/ProjectE-Integration/actions/workflows/gradle_build.yml/badge.svg?branch=1.16.x)](https://github.com/TagnumElite/ProjectE-Integration/actions/workflows/gradle_build.yml)
+[![Build](https://github.com/WJXhhh/ProjectE-Integration-Extensio/actions/workflows/build.yml/badge.svg?branch=1.20.x)](https://github.com/WJXhhh/ProjectE-Integration-Extensio/actions/workflows/build.yml)
 [![Downloads](http://cf.way2muchnoise.eu/projecte-integration.svg)](https://www.curseforge.com/minecraft/mc-mods/projecte-integration)
-[![Latest Version](https://jitpack.io/v/TagnumElite/ProjectE-Integration.svg)](https://jitpack.io/#TagnumElite/ProjectE-Integration)
-
-## NOTE:
-> README IS OUTDATED. Everything below this line will be changed probably in the future.
 
 PEI will be adding [ProjectE] conversion mapping support to these mods crafting mechanics.
 This means you will not have to manually set EMC for these mods recipes, instead, this mod will tell [ProjectE] about
@@ -17,20 +13,15 @@ fly without having to worry about having to manually set the EMC for all items a
 This mod was inspired by [Expanded Equivalence] and was started because I tried to work on [Expanded Equivalence] by
 decided it would be better to make a separate mod that does everything without Core Modding.
 
-## Development
+## Build
 
-I do not have a proper maven setup yet (just don't think I will need one).
-I do support JitPack though. [![Latest Version](https://jitpack.io/v/TagnumElite/ProjectE-Integration.svg)](https://jitpack.io/#TagnumElite/ProjectE-Integration)
+Use JDK 17 and the Gradle Wrapper. Run the following command on Windows.
 
-```groovy
-repositories {
-    maven { url 'https://jitpack.io' }
-}
-
-dependencies {
-    provided "com.tagnumelite:ProjectE-Integration:{VERSION}"
-}
+```powershell
+.\gradlew.bat clean build
 ```
+
+On Linux or macOS, run `./gradlew clean build`. The installable mod JAR is written to `build/libs/`. The GitHub Actions workflow runs the same build for branch pushes and pull requests.
 
 ## Permissions:
 
