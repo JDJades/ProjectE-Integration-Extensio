@@ -1,0 +1,16 @@
+{
+  "comment": "Price the vanilla milk bucket even when no milk fluid is registered.",
+  "groups": {
+    "milk_bucket": {
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FAKE|single_emc": 16
+          },
+          "output": "minecraft:milk_bucket"
+        }
+      ]
+    }
+  }
+}

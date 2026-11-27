@@ -1,0 +1,9 @@
+{
+  "comment": "Default EMC values for Create",
+  "values": {
+    "before": {
+      "create:blaze_burner": 1793,
+      "create:experience_nugget": 16
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "comment": "Derive Create bucket values from the empty bucket and the fluid recipes.",
+  "groups": {
+    "fluid_buckets": {
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|create:honey": 1000
+          },
+          "output": "create:honey_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|create:chocolate": 1000
+          },
+          "output": "create:chocolate_bucket"
+        }
+      ]
+    }
+  }
+}

@@ -24,6 +24,7 @@ package com.wjx.neoforge.projecteintegration_ext.addons;
 
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.equipment.sandPaper.SandPaperPolishingRecipe;
+import com.simibubi.create.content.fluids.transfer.FillingRecipe;
 import com.simibubi.create.content.kinetics.crafter.MechanicalCraftingRecipe;
 import com.simibubi.create.content.kinetics.crusher.CrushingRecipe;
 import com.simibubi.create.content.kinetics.deployer.DeployerApplicationRecipe;
@@ -181,6 +182,19 @@ public class CreateAddon {
     //        returnrecipeType == AllRecipeTypes.CONVERSION.getType();
     //    }
     //}
+
+    @RecipeTypeMapper(requiredMods = MODID, priority = 1)
+    public static class CreateFillingMapper extends CreateProcessingRecipeMapper<FillingRecipe> {
+        @Override
+        public String getName() {
+            return NAME("Filling");
+        }
+
+        @Override
+        public boolean canHandle(RecipeType<?> recipeType) {
+            return recipeType == AllRecipeTypes.FILLING.getType();
+        }
+    }
 
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)
     public static class CreateHauntingMapper extends CreateProcessingRecipeMapper<HauntingRecipe> {
@@ -404,6 +418,4 @@ public class CreateAddon {
             return recipeType == AllRecipeTypes.SANDPAPER_POLISHING.getType();
         }
     }
-
-    // We are ignoring Filling, Emptying recipes.
 }
