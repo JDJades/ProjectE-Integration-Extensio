@@ -54,6 +54,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.*;
 
 // TODO: Can you see this below, maybe not gut.
@@ -335,14 +337,59 @@ public class CreateAddon {
         }
 
         @Override
-        public NSSOutput getOutput(SequencedAssemblyRecipe recipe) {
-            // TODO: Add support for mapOutput multiple items with 100% chance
-            if (recipe.getOutputChance() != 1f) return null;
+        public boolean convertRecipe(SequencedAssemblyRecipe recipe) {
+            // Create chooses one result from a weighted pool, rather than rolling each result independently.
+            BigDecimal totalWeight = BigDecimal.ZERO;
+            Map<NormalizedSimpleStack, BigDecimal> yields = new LinkedHashMap<>();
+            for (ProcessingOutput result : recipe.resultPool) {
+                float chance = result.getChance();
+                if (!Float.isFinite(chance) || chance < 0) return false;
+                BigDecimal weight = new BigDecimal(Float.toString(chance));
+                totalWeight = totalWeight.add(weight);
+                ItemStack stack = result.getStack();
+                if (chance > 0 && !stack.isEmpty()) {
+                    NSSOutput output = new NSSOutput(stack);
+                    yields.merge(output.nss, weight.multiply(BigDecimal.valueOf(output.amount)), BigDecimal::add);
+                }
+            }
+            if (totalWeight.signum() <= 0 || yields.isEmpty()) return false;
 
-            ItemStack output = recipe.getResultItem(registryAccess);
-            if (output.isEmpty()) return null;
-            return new NSSOutput(output);
+            NSSInput input = getInput(recipe);
+            if (input == null || !input.successful) {
+                return addConversionsAndReturn(input != null ? input.fakeGroupMap : null, true);
+            }
+            boolean mapped = false;
+            for (Map.Entry<NormalizedSimpleStack, BigDecimal> yield : yields.entrySet()) {
+                // Expected output per run is weighted item count / total pool weight.
+                BigDecimal weightedYield = yield.getValue();
+                int scale = Math.max(totalWeight.scale(), weightedYield.scale());
+                BigInteger cost = totalWeight.movePointRight(scale).toBigIntegerExact();
+                BigInteger amount = weightedYield.movePointRight(scale).toBigIntegerExact();
+                BigInteger gcd = cost.gcd(amount);
+                cost = cost.divide(gcd);
+                amount = amount.divide(gcd);
+                try {
+                    int outputAmount = amount.intValueExact();
+                    int inputMultiplier = cost.intValueExact();
+                    Map<NormalizedSimpleStack, Integer> scaledInputs = new HashMap<>();
+                    for (Map.Entry<NormalizedSimpleStack, Integer> ingredient : input.getMap().entrySet()) {
+                        scaledInputs.put(ingredient.getKey(), Math.multiplyExact(ingredient.getValue(), inputMultiplier));
+                    }
+                    mapper.addConversion(outputAmount, yield.getKey(), scaledInputs);
+                    mapped = true;
+                } catch (ArithmeticException ignored) {
+                    PEIntegration.debugLog("Recipe ({}) weighted output exceeds mapping limits: {}", recipeID, yield.getKey());
+                }
+            }
+            return addConversionsAndReturn(input.fakeGroupMap, mapped);
         }
+
+        @Override
+        public NSSOutput getOutput(SequencedAssemblyRecipe recipe) {
+            ItemStack output = recipe.getResultItem(registryAccess);
+            return output.isEmpty() ? null : new NSSOutput(output);
+        }
+
     }
 
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)

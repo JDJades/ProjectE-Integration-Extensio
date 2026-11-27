@@ -144,8 +144,29 @@ public class RecipeMappingGameTests {
                         """).getAsJsonObject());
         expect(test, map(test, mapper, repeated), 1, NSSItem.createItem(Items.REDSTONE), Map.of(
                 NSSItem.createItem(Items.IRON_INGOT), 1, NSSItem.createItem(Items.STICK), 3, NSSFluid.createFluid(Fluids.WATER), 300));
-        test.assertTrue(map(test, mapper, recipe(test, "create:sequenced_assembly/precision_mechanism")).isEmpty(),
-                "A weighted output pool must not be treated as a guaranteed result");
+        List<Conversion> precision = map(test, mapper, recipe(test, "create:sequenced_assembly/precision_mechanism"));
+        Conversion mechanism = precision.stream().filter(c -> c.output().equals(item("create:precision_mechanism")))
+                .findFirst().orElseThrow();
+        test.assertTrue(mechanism.amount() == 4 && uses(precision, mechanism, item("create:golden_sheet"), 5)
+                        && uses(precision, mechanism, item("create:cogwheel"), 25)
+                        && uses(precision, mechanism, item("create:large_cogwheel"), 25)
+                        && uses(precision, mechanism, NSSItem.createItem(Items.IRON_NUGGET), 25),
+                "Precision mechanisms should use the 120/150 weighted probability: " + mechanism);
+
+        Recipe<?> weighted = new SequencedAssemblyRecipeSerializer().fromJson(id("projecteintegration_ext:weighted_assembly"),
+                JsonParser.parseString("""
+                        {"ingredient":{"item":"minecraft:iron_ingot"},"loops":1,
+                         "transitionalItem":{"item":"minecraft:paper"},
+                         "results":[{"item":"minecraft:redstone","count":2,"chance":3},
+                                    {"item":"minecraft:redstone","chance":1},
+                                    {"item":"minecraft:diamond","chance":4},
+                                    {"item":"minecraft:emerald","chance":0}],
+                         "sequence":[{"type":"create:pressing","ingredients":[{"item":"minecraft:paper"}],"results":[{"item":"minecraft:paper"}]}]}
+                        """).getAsJsonObject());
+        List<Conversion> weightedConversions = map(test, mapper, weighted);
+        expect(test, weightedConversions, 7, NSSItem.createItem(Items.REDSTONE), Map.of(NSSItem.createItem(Items.IRON_INGOT), 8));
+        expect(test, weightedConversions, 1, NSSItem.createItem(Items.DIAMOND), Map.of(NSSItem.createItem(Items.IRON_INGOT), 2));
+        test.assertTrue(weightedConversions.size() == 2, "Zero-weight results must not be mapped");
         test.succeed();
     }
 
