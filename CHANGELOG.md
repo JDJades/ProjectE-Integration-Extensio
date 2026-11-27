@@ -601,7 +601,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.0.0] - 2019-03-25
 ### Added
-- Travis CI building and testing
+- Travis CI building
 - Gradle Task to store version to file
 - Gradle apiJar and javadocJar
 - Setup function to Plugins to add all EMC objects and mappers

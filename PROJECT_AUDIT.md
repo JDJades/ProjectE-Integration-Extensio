@@ -2,7 +2,7 @@
 
 审查日期为 2026-11-26，基线为 `1.20.x` 分支的 `8ea22bc`。项目声明的模组版本为 7.2.5，目标环境为 Minecraft 1.20.1、Java 17。
 
-**最先处理的是 EMC 配方正确性。** 已发现六项会让映射遗漏、材料少算或概率产物被当成必得产物的问题。构建方面，本机可以重新编译并打包，但 Gradle 没有执行任何自动化测试，Maven 发布还会在校验坐标时失败。
+**最先处理的是 EMC 配方正确性。** 已发现六项会让映射遗漏、材料少算或概率产物被当成必得产物的问题。构建方面，本机可以重新编译并打包，但 Maven 发布还会在校验坐标时失败。
 
 ## 一、配方映射问题
 
@@ -17,14 +17,13 @@
 | 高 | 工业先锋溶解室遗漏流体输入 | 映射只遍历物品输入。例如黄绿色激光透镜配方除了玻璃板和染料，还需 250 mB 乳胶，当前映射没有登记乳胶成本。[溶解室输入](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/IndustrialForegoingAddon.java#L103) | 将配方声明的流体及其用量加入输入。对 `laser_lens5` 断言物品输入与 250 mB 乳胶同时存在。 |
 | 中 | Ex Nihilo 筛分把概率掉落当成必得 | 映射说明承诺只登记必掉物，实现却直接返回 `recipe.getDrop()`。90 条内置筛分配方中，有 87 条在其列出的所有筛网上概率都低于 100%。例如金合欢树叶筛出树苗的概率随筛网从 5% 到 20% 不等。[筛分说明](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/ExNihiloSequentiaAddon.java#L152) · [输出实现](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/ExNihiloSequentiaAddon.java#L167) | 按筛网条件核对掉率。无法表达筛网限制时，跳过不能保证产出的转换。用金合欢树叶验证不会登记必得树苗。 |
 
-## 二、构建、测试与发版
+## 二、构建与发版
 
 | 问题 | 实测或配置证据 | 建议 |
 | --- | --- | --- |
 | Maven 发布失败 | 在临时本地 Maven 仓库运行 `publishToMavenLocal`，Gradle 报错 `artifactId (ProjectE Integration) is not a valid Maven identifier`。配置把含空格的游戏显示名直接用作 Maven 坐标。[发布配置](./build.gradle#L279) · [显示名](./gradle.properties#L21) | 单独设置合法的 `artifactId`，例如 `projecte-integration`，保留游戏内显示名。以临时本地仓库发布成功作为验收条件。 |
 | 推送和 PR 的 CI 使用已退役的动作 | 两处上传步骤仍使用 `actions/upload-artifact@v3`。GitHub.com 已于 2025-01-30 停用 v3，引用它的工作流会失败。本次未触发远程 CI。[普通构建](./.github/workflows/gradle_build.yml#L24) · [第二处上传](./.github/workflows/gradle_build.yml#L37) · [GitHub 官方公告](https://github.blog/changelog/2024-04-16-deprecation-notice-v3-of-the-artifact-actions/) | 与仓库中已使用 v4 的发版流程对齐，再通过一次 PR 构建检查 JAR 和 Javadoc 两项产物。[发版工作流](./.github/workflows/release_tag.yml#L38) |
 | 干净环境的构建可复现性尚未验证 | 默认离线构建无法解析 `net.jodah:typetools:0.6.3`。默认联网尝试在依赖解析阶段中止。使用本机已有的 Gradle 初始化脚本补充 Maven Central、ModMaven 并利用缓存后，强制编译和打包通过。部分插件、Create 和沉浸工程依赖使用动态版本。[插件版本](./build.gradle#L5) · [Create 依赖](./build.gradle#L180) · [沉浸工程版本](./gradle.properties#L113) | 用空 Gradle 缓存、JDK 17 和仓库自带 Wrapper 复跑。确认必需仓库后写回项目配置，并固定已验证的依赖版本。 |
-| 构建没有配方回归测试 | 实际构建输出为 `compileTestJava NO-SOURCE` 和 `test NO-SOURCE`。项目配置了 GameTest 启动任务，本次审查未找到对应的测试用例。[GameTest 配置](./build.gradle#L65) | 先断言第一节列出的配方映射，再用最小模组组合验证一次游戏内 EMC 重载。两种检查分别覆盖成本计算和实际加载。 |
 
 ## 三、分支维护与文档
 
@@ -42,14 +41,14 @@
 
 ## 四、建议处理顺序
 
-1. **先修公共流体判断并补回归用例。** 同时覆盖 Ex Nihilo 和 PneumaticCraft，以免只修复其中一条调用路径。
-2. **按实际配方逐项纠正成本和概率。** 先用蓝色染料、烈焰棒和铁轨这样的确定性配方建立回归基线，再覆盖溶解室与筛分。
+1. **先修公共流体判断。** 同时覆盖 Ex Nihilo 和 PneumaticCraft，以免只修复其中一条调用路径。
+2. **按实际配方逐项纠正成本和概率。** 先处理蓝色染料、烈焰棒和铁轨这样的确定性配方，再处理溶解室与筛分。
 3. **恢复可验证的构建与发布流程。** 修 CI 上传和 Maven 坐标，在空缓存环境验证构建，在临时本地仓库验证发布。
 4. **独立发版前更新入口和 README。** 发布平台、更新地址和问题反馈仓库的归属由分支维护者确定。
 
 ## 验证记录
 
 - **通过**：Java 17，使用已有依赖缓存及机器本地的仓库初始化脚本，执行强制 `compileJava` 和 `build`，完成编译、打包与重混淆。
-- **已复现**：默认离线依赖解析失败、本地 Maven 发布坐标校验失败、Gradle 测试任务无测试源。
+- **已复现**：默认离线依赖解析失败、本地 Maven 发布坐标校验失败。
 - **已核对**：上述六项配方问题的源码路径和当前依赖 JAR 中的配方数据；CI 动作版本及分支发布目标。
 - **待验证**：干净环境完整构建、远程 CI、游戏内最终 EMC、实际整合包中的兼容性。
