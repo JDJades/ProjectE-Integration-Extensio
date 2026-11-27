@@ -25,11 +25,11 @@ On Linux or macOS, run `./gradlew clean build`. The installable mod JAR is writt
 
 ## Recipe mappings and tests
 
-ProjectE is required. Integrations for other mods load when their corresponding mods are installed. The adapters and their recipe types are listed in the [addon sources](src/main/java/com/tagnumelite/projecteintegration/addons).
+ProjectE is required. Integrations for other mods load when their corresponding mods are installed. The adapters and their recipe types are listed in the [addon sources](src/main/java/com/wjx/neoforge/projecteintegration_ext/addons).
 
 Run `./gradlew runGameTestServer` (`.\gradlew.bat runGameTestServer` on Windows) to verify the audited recipe mappings and reload ProjectE's EMC map in a development server. Test files and the test world are isolated from the mod JAR and normal development world.
 
-Use `./gradlew runData` (`.\gradlew.bat runData` on Windows) to regenerate server data in `src/generated/resources`. Commit generated JSON alongside changes to the corresponding providers in `src/main/java/com/tagnumelite/projecteintegration/datagen` or `addons`. Handwritten data lives in `src/main/resources/data`.
+Use `./gradlew runData` (`.\gradlew.bat runData` on Windows) to regenerate server data in `src/generated/resources`. Commit generated JSON alongside changes to the corresponding providers in `src/main/java/com/wjx/neoforge/projecteintegration_ext/datagen` or `addons`. Handwritten data lives in `src/main/resources/data`.
 
 ## Permissions:
 

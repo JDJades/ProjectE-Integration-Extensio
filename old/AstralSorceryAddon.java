@@ -20,14 +20,14 @@
  * SOFTWARE.
  */
 
-package com.tagnumelite.projecteintegration.addons;
+package com.wjx.neoforge.projecteintegration_ext.addons;
 
-import com.tagnumelite.projecteintegration.PEIntegration;
-import com.tagnumelite.projecteintegration.api.conversion.AConversionProvider;
-import com.tagnumelite.projecteintegration.api.conversion.ConversionProvider;
-import com.tagnumelite.projecteintegration.api.recipe.ARecipeTypeMapper;
-import com.tagnumelite.projecteintegration.api.recipe.nss.NSSInput;
-import com.tagnumelite.projecteintegration.api.recipe.nss.NSSOutput;
+import com.wjx.neoforge.projecteintegration_ext.PEIntegration;
+import com.wjx.neoforge.projecteintegration_ext.api.conversion.AConversionProvider;
+import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvider;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSInput;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSOutput;
 import hellfirepvp.astralsorcery.common.crafting.helper.WrappedIngredient;
 import hellfirepvp.astralsorcery.common.crafting.recipe.BlockTransmutation;
 import hellfirepvp.astralsorcery.common.crafting.recipe.LiquidInfusion;

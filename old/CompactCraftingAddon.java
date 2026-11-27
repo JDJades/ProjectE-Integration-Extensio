@@ -20,9 +20,9 @@
  * SOFTWARE.
  */
 
-package com.tagnumelite.projecteintegration.addons;
+package com.wjx.neoforge.projecteintegration_ext.addons;
 
-import com.tagnumelite.projecteintegration.api.recipe.ARecipeTypeMapper;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
 import dev.compactmods.crafting.api.components.IRecipeBlockComponent;
 import dev.compactmods.crafting.core.CCMiniaturizationRecipes;
 import dev.compactmods.crafting.recipes.MiniaturizationRecipe;

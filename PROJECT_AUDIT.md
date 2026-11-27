@@ -10,12 +10,12 @@
 
 | 优先级 | 问题 | 证据与影响 | 修复与验收 |
 | --- | --- | --- | --- |
-| 高 | 流体写入成功后被当作失败 | 流体版 `addIngredient` 写入后返回 `true`，单候选分支对它取反，新建多候选组时也把 `true` 当作失败。Ex Nihilo 的沉淀配方因此跳过主转换，例如脑纹珊瑚幼体和 1000 mB 海水生成脑纹珊瑚块。PneumaticCraft 的专用流体分支重复了这套判断。[公共转换](./src/main/java/com/tagnumelite/projecteintegration/api/Utils.java#L108) · [流体写入](./src/main/java/com/tagnumelite/projecteintegration/api/Utils.java#L244) · [沉淀配方](./src/main/java/com/tagnumelite/projecteintegration/addons/ExNihiloSequentiaAddon.java#L131) · [PneumaticCraft](./src/main/java/com/tagnumelite/projecteintegration/addons/PneumaticCraftAddon.java#L63) | 统一成功与失败的返回约定，同时检查两个调用路径。分别验证单一流体、多候选流体和无有效候选的情况，并断言主转换中的流体数量。 |
-| 高 | Ars Nouveau 粉碎跳过必得产物 | 筛选条件为 `chance > 1f`。当前依赖的 24 条内置粉碎配方都有概率为 1 的产物，所有产物均未通过这个条件。例如矢车菊必出 2 个蓝色染料，该映射却返回空结果。[粉碎映射](./src/main/java/com/tagnumelite/projecteintegration/addons/ArsNouveauAddon.java#L72) | 纳入概率为 1 的产物。用矢车菊验证输出数量为 2，再用带概率副产物的配方验证副产物不会按必得登记。 |
-| 高 | 沉浸工程金属冲压丢失输入数量 | 代码从带数量的输入中只取 `getBaseIngredient()`。内置烈焰棒配方需要 5 个烈焰粉，映射只登记 1 个。同一文件的合金炉、高炉和焦炉也有只取基础材料的写法，需逐类核对数量大于 1 的配方。[金属冲压](./src/main/java/com/tagnumelite/projecteintegration/addons/ImmersiveEngineeringAddon.java#L202) · [合金炉](./src/main/java/com/tagnumelite/projecteintegration/addons/ImmersiveEngineeringAddon.java#L71) | 转换时传入配方声明的数量。断言 1 根烈焰棒对应 5 个烈焰粉，模具按可重复使用工具处理。 |
-| 高 | Create 序列装配遗漏中间步骤的材料 | 映射只读取起始材料。内置铁轨配方还需部署两次铁粒或锌粒，映射只计枕木。坚固板配方中的 500 mB 熔岩也在后续步骤消耗。[序列装配](./src/main/java/com/tagnumelite/projecteintegration/addons/CreateAddon.java#L344) | 累加每轮实际消耗的物品和流体，保留替代材料，排除中间件和可复用工具。用铁轨、坚固板和一个多轮配方分别验收。 |
-| 高 | 工业先锋溶解室遗漏流体输入 | 映射只遍历物品输入。例如黄绿色激光透镜配方除了玻璃板和染料，还需 250 mB 乳胶，当前映射没有登记乳胶成本。[溶解室输入](./src/main/java/com/tagnumelite/projecteintegration/addons/IndustrialForegoingAddon.java#L103) | 将配方声明的流体及其用量加入输入。对 `laser_lens5` 断言物品输入与 250 mB 乳胶同时存在。 |
-| 中 | Ex Nihilo 筛分把概率掉落当成必得 | 映射说明承诺只登记必掉物，实现却直接返回 `recipe.getDrop()`。90 条内置筛分配方中，有 87 条在其列出的所有筛网上概率都低于 100%。例如金合欢树叶筛出树苗的概率随筛网从 5% 到 20% 不等。[筛分说明](./src/main/java/com/tagnumelite/projecteintegration/addons/ExNihiloSequentiaAddon.java#L152) · [输出实现](./src/main/java/com/tagnumelite/projecteintegration/addons/ExNihiloSequentiaAddon.java#L167) | 按筛网条件核对掉率。无法表达筛网限制时，跳过不能保证产出的转换。用金合欢树叶验证不会登记必得树苗。 |
+| 高 | 流体写入成功后被当作失败 | 流体版 `addIngredient` 写入后返回 `true`，单候选分支对它取反，新建多候选组时也把 `true` 当作失败。Ex Nihilo 的沉淀配方因此跳过主转换，例如脑纹珊瑚幼体和 1000 mB 海水生成脑纹珊瑚块。PneumaticCraft 的专用流体分支重复了这套判断。[公共转换](./src/main/java/com/wjx/neoforge/projecteintegration_ext/api/Utils.java#L108) · [流体写入](./src/main/java/com/wjx/neoforge/projecteintegration_ext/api/Utils.java#L244) · [沉淀配方](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/ExNihiloSequentiaAddon.java#L131) · [PneumaticCraft](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/PneumaticCraftAddon.java#L63) | 统一成功与失败的返回约定，同时检查两个调用路径。分别验证单一流体、多候选流体和无有效候选的情况，并断言主转换中的流体数量。 |
+| 高 | Ars Nouveau 粉碎跳过必得产物 | 筛选条件为 `chance > 1f`。当前依赖的 24 条内置粉碎配方都有概率为 1 的产物，所有产物均未通过这个条件。例如矢车菊必出 2 个蓝色染料，该映射却返回空结果。[粉碎映射](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/ArsNouveauAddon.java#L72) | 纳入概率为 1 的产物。用矢车菊验证输出数量为 2，再用带概率副产物的配方验证副产物不会按必得登记。 |
+| 高 | 沉浸工程金属冲压丢失输入数量 | 代码从带数量的输入中只取 `getBaseIngredient()`。内置烈焰棒配方需要 5 个烈焰粉，映射只登记 1 个。同一文件的合金炉、高炉和焦炉也有只取基础材料的写法，需逐类核对数量大于 1 的配方。[金属冲压](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/ImmersiveEngineeringAddon.java#L202) · [合金炉](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/ImmersiveEngineeringAddon.java#L71) | 转换时传入配方声明的数量。断言 1 根烈焰棒对应 5 个烈焰粉，模具按可重复使用工具处理。 |
+| 高 | Create 序列装配遗漏中间步骤的材料 | 映射只读取起始材料。内置铁轨配方还需部署两次铁粒或锌粒，映射只计枕木。坚固板配方中的 500 mB 熔岩也在后续步骤消耗。[序列装配](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/CreateAddon.java#L344) | 累加每轮实际消耗的物品和流体，保留替代材料，排除中间件和可复用工具。用铁轨、坚固板和一个多轮配方分别验收。 |
+| 高 | 工业先锋溶解室遗漏流体输入 | 映射只遍历物品输入。例如黄绿色激光透镜配方除了玻璃板和染料，还需 250 mB 乳胶，当前映射没有登记乳胶成本。[溶解室输入](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/IndustrialForegoingAddon.java#L103) | 将配方声明的流体及其用量加入输入。对 `laser_lens5` 断言物品输入与 250 mB 乳胶同时存在。 |
+| 中 | Ex Nihilo 筛分把概率掉落当成必得 | 映射说明承诺只登记必掉物，实现却直接返回 `recipe.getDrop()`。90 条内置筛分配方中，有 87 条在其列出的所有筛网上概率都低于 100%。例如金合欢树叶筛出树苗的概率随筛网从 5% 到 20% 不等。[筛分说明](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/ExNihiloSequentiaAddon.java#L152) · [输出实现](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons/ExNihiloSequentiaAddon.java#L167) | 按筛网条件核对掉率。无法表达筛网限制时，跳过不能保证产出的转换。用金合欢树叶验证不会登记必得树苗。 |
 
 ## 二、构建、测试与发版
 
@@ -35,9 +35,9 @@
 
 | 位置 | 职责 |
 | --- | --- |
-| [addons](./src/main/java/com/tagnumelite/projecteintegration/addons) | 27 个模组适配文件。排查某台机器少算材料或多算产物，先看对应模组的映射类。 |
-| [api/recipe](./src/main/java/com/tagnumelite/projecteintegration/api/recipe) 和 [Utils.java](./src/main/java/com/tagnumelite/projecteintegration/api/Utils.java) | 共用的输入、输出、替代材料和映射提交逻辑。多个模组出现同一症状时，从这里追踪。 |
-| [datagen](./src/main/java/com/tagnumelite/projecteintegration/datagen)、[生成资源](./src/generated/resources) 和 [手写数据](./src/main/resources/data) | 默认 EMC 与静态转换。修复生成数据时同步更新生成器和提交的 JSON，避免下次生成覆盖修复。 |
+| [addons](./src/main/java/com/wjx/neoforge/projecteintegration_ext/addons) | 27 个模组适配文件。排查某台机器少算材料或多算产物，先看对应模组的映射类。 |
+| [api/recipe](./src/main/java/com/wjx/neoforge/projecteintegration_ext/api/recipe) 和 [Utils.java](./src/main/java/com/wjx/neoforge/projecteintegration_ext/api/Utils.java) | 共用的输入、输出、替代材料和映射提交逻辑。多个模组出现同一症状时，从这里追踪。 |
+| [datagen](./src/main/java/com/wjx/neoforge/projecteintegration_ext/datagen)、[生成资源](./src/generated/resources) 和 [手写数据](./src/main/resources/data) | 默认 EMC 与静态转换。修复生成数据时同步更新生成器和提交的 JSON，避免下次生成覆盖修复。 |
 | [old](./old) | 历史版本的适配源码，当前 Gradle 主源码集不编译这里的文件。 |
 
 ## 四、建议处理顺序

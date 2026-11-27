@@ -20,16 +20,16 @@
  * SOFTWARE.
  */
 
-package com.tagnumelite.projecteintegration.addons;
+package com.wjx.neoforge.projecteintegration_ext.addons;
 
 import cofh.lib.fluid.FluidIngredient;
 import cofh.thermal.core.init.TCoreRecipeTypes;
 import cofh.thermal.core.util.recipes.machine.*;
 import cofh.thermal.lib.util.recipes.ThermalRecipe;
-import com.tagnumelite.projecteintegration.PEIntegration;
-import com.tagnumelite.projecteintegration.api.recipe.ARecipeTypeMapper;
-import com.tagnumelite.projecteintegration.api.recipe.nss.NSSInput;
-import com.tagnumelite.projecteintegration.api.recipe.nss.NSSOutput;
+import com.wjx.neoforge.projecteintegration_ext.PEIntegration;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSInput;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSOutput;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
 import moze_intel.projecte.api.nss.NormalizedSimpleStack;
 import moze_intel.projecte.emc.IngredientMap;

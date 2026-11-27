@@ -20,16 +20,16 @@
  * SOFTWARE.
  */
 
-package com.tagnumelite.projecteintegration.addons;
+package com.wjx.neoforge.projecteintegration_ext.addons;
 
 import com.mrcrayfish.vehicle.crafting.FluidEntry;
 import com.mrcrayfish.vehicle.crafting.FluidExtractorRecipe;
 import com.mrcrayfish.vehicle.crafting.FluidMixerRecipe;
 import com.mrcrayfish.vehicle.crafting.RecipeType;
 import com.mrcrayfish.vehicle.tileentity.FluidMixerTileEntity;
-import com.tagnumelite.projecteintegration.api.recipe.ARecipeTypeMapper;
-import com.tagnumelite.projecteintegration.api.recipe.nss.NSSInput;
-import com.tagnumelite.projecteintegration.api.recipe.nss.NSSOutput;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSInput;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSOutput;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
 import moze_intel.projecte.api.nss.NSSFluid;
 import moze_intel.projecte.api.nss.NSSItem;

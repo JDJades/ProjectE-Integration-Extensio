@@ -20,9 +20,9 @@
  * SOFTWARE.
  */
 
-package com.tagnumelite.projecteintegration.addons;
+package com.wjx.neoforge.projecteintegration_ext.addons;
 
-import com.tagnumelite.projecteintegration.api.recipe.ARecipeTypeMapper;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
 import net.minecraft.item.crafting.RecipeType;
 import vazkii.psi.common.crafting.ModCraftingRecipes;

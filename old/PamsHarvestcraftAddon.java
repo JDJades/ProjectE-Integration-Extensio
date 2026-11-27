@@ -20,10 +20,10 @@
  * SOFTWARE.
  */
 
-package com.tagnumelite.projecteintegration.addons;
+package com.wjx.neoforge.projecteintegration_ext.addons;
 
-import com.tagnumelite.projecteintegration.api.conversion.AConversionProvider;
-import com.tagnumelite.projecteintegration.api.conversion.ConversionProvider;
+import com.wjx.neoforge.projecteintegration_ext.api.conversion.AConversionProvider;
+import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvider;
 import moze_intel.projecte.api.data.CustomConversionBuilder;
 
 public class PamsHarvestcraftAddon {
