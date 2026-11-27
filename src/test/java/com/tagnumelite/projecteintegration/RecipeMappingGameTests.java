@@ -124,8 +124,12 @@ public class RecipeMappingGameTests {
                         && uses(tracks, track, NSSItem.createItem(Items.STONE_SLAB), 1),
                 "Each track requires one sleeper and two nuggets: " + track);
 
-        expect(test, map(test, mapper, recipe(test, "create:sequenced_assembly/sturdy_sheet")), 1, item("create:sturdy_sheet"),
-                Map.of(item("create:powdered_obsidian"), 1, NSSFluid.createFluid(Fluids.LAVA), 500));
+        List<Conversion> sheets = map(test, mapper, recipe(test, "create:sequenced_assembly/sturdy_sheet"));
+        Conversion sheet = sheets.stream().filter(c -> c.output().equals(item("create:sturdy_sheet"))).findFirst().orElseThrow();
+        test.assertTrue(sheet.amount() == 1 && sheet.inputs().size() == 2
+                        && uses(sheets, sheet, item("create:powdered_obsidian"), 1)
+                        && uses(sheets, sheet, NSSFluid.createFluid(Fluids.LAVA), 500),
+                "A sturdy sheet requires powdered obsidian and 500 mB of lava: " + sheet);
 
         Recipe<?> repeated = new SequencedAssemblyRecipeSerializer().fromJson(id("projecteintegration:repeated_assembly"),
                 JsonParser.parseString("""

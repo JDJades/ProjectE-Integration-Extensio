@@ -86,6 +86,9 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
     mavenCentral()
+    maven { name 'Create'; url 'https://maven.createmod.net'; content { includeGroup 'com.simibubi.create'; includeGroup 'net.createmod.ponder'; includeGroup 'dev.engine-room.flywheel' } }
+    maven { name 'RegistrateMirror'; url 'https://maven.ithundxr.dev/mirror'; content { includeGroup 'com.tterrag.registrate' } }
+    maven { name 'ForgeConfigAPIPort'; url 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'; content { includeGroup 'fuzs.forgeconfigapiport' } }
     maven {
         name 'NeoForge'
         url 'https://maven.neoforged.net/releases'
@@ -183,10 +186,13 @@ dependencies {
     //implementation fg.deobf("com.teamcofh:cofh_core:${mc_version}-${version_cofhcore}")
     //implementation fg.deobf("curse.maven:compactcrafting-429735:${version_compactcrafting}")
     implementation fg.deobf("curse.maven:corail-woodcutter-331983:${version_corail_woodcutter}")
-    implementation fg.deobf("com.simibubi.create:create-${mc_version}:${version_create}:all", {
-        exclude group: '*'
-    })
-    //implementation fg.deobf("curse.maven:create-328085:${version_create}")
+    implementation(fg.deobf("com.simibubi.create:create-${mc_version}:${version_create}:slim") { transitive = false })
+    implementation fg.deobf("net.createmod.ponder:Ponder-Forge-${mc_version}:${version_ponder}")
+    compileOnly fg.deobf("dev.engine-room.flywheel:flywheel-forge-api-${mc_version}:${version_flywheel}")
+    runtimeOnly fg.deobf("dev.engine-room.flywheel:flywheel-forge-${mc_version}:${version_flywheel}")
+    implementation fg.deobf("com.tterrag.registrate:Registrate:${version_registrate}")
+    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
+    implementation "io.github.llamalad7:mixinextras-forge:0.4.1"
     implementation fg.deobf("com.brandon3055.draconicevolution:Draconic-Evolution:${mc_version}-${version_draconicevolution}:universal")
     implementation fg.deobf("curse.maven:elemental-craft-395158:${version_elementalcraft}")
     implementation fg.deobf("curse.maven:evilcraft-74610:${version_evilcraft}")
