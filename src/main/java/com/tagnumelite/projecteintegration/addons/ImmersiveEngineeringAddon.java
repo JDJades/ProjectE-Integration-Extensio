@@ -42,6 +42,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -54,8 +55,24 @@ public class ImmersiveEngineeringAddon {
         return "ImmersiveEngineering" + name + "Mapper";
     }
 
+    private abstract static class SizedInputMapper<R extends Recipe<?>> extends ARecipeTypeMapper<R> {
+        protected abstract List<IngredientWithSize> getSizedIngredients(R recipe);
+
+        @Override
+        public NSSInput getInput(R recipe) {
+            IngredientMap<NormalizedSimpleStack> ingredientMap = new IngredientMap<>();
+            List<Tuple<NormalizedSimpleStack, List<IngredientMap<NormalizedSimpleStack>>>> fakeGroupMap = new ArrayList<>();
+            for (IngredientWithSize input : getSizedIngredients(recipe)) {
+                if (!convertIngredient(input.getCount(), input.getBaseIngredient(), ingredientMap, fakeGroupMap)) {
+                    return new NSSInput(ingredientMap, fakeGroupMap, false);
+                }
+            }
+            return new NSSInput(ingredientMap, fakeGroupMap, true);
+        }
+    }
+
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)
-    public static class IEAlloyMapper extends ARecipeTypeMapper<AlloyRecipe> {
+    public static class IEAlloyMapper extends SizedInputMapper<AlloyRecipe> {
         @Override
         public String getName() {
             return NAME("Alloy");
@@ -67,8 +84,8 @@ public class ImmersiveEngineeringAddon {
         }
 
         @Override
-        protected List<Ingredient> getIngredients(AlloyRecipe recipe) {
-            return Arrays.asList(recipe.input0.getBaseIngredient(), recipe.input1.getBaseIngredient());
+        protected List<IngredientWithSize> getSizedIngredients(AlloyRecipe recipe) {
+            return List.of(recipe.input0, recipe.input1);
         }
     }
 
@@ -91,7 +108,7 @@ public class ImmersiveEngineeringAddon {
     }
 
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)
-    public static class IEBlastFurnaceMapper extends ARecipeTypeMapper<BlastFurnaceRecipe> {
+    public static class IEBlastFurnaceMapper extends SizedInputMapper<BlastFurnaceRecipe> {
         @Override
         public String getName() {
             return NAME("BlastFurnace");
@@ -103,8 +120,8 @@ public class ImmersiveEngineeringAddon {
         }
 
         @Override
-        protected List<Ingredient> getIngredients(BlastFurnaceRecipe recipe) {
-            return Collections.singletonList(recipe.input.getBaseIngredient());
+        protected List<IngredientWithSize> getSizedIngredients(BlastFurnaceRecipe recipe) {
+            return List.of(recipe.input);
         }
 
         @Override
@@ -125,7 +142,7 @@ public class ImmersiveEngineeringAddon {
     }
 
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)
-    public static class IECokeOvenMapper extends ARecipeTypeMapper<CokeOvenRecipe> {
+    public static class IECokeOvenMapper extends SizedInputMapper<CokeOvenRecipe> {
         @Override
         public String getName() {
             return NAME("CokeOven");
@@ -137,8 +154,8 @@ public class ImmersiveEngineeringAddon {
         }
 
         @Override
-        protected List<Ingredient> getIngredients(CokeOvenRecipe recipe) {
-            return Collections.singletonList(recipe.input.getBaseIngredient());
+        protected List<IngredientWithSize> getSizedIngredients(CokeOvenRecipe recipe) {
+            return List.of(recipe.input);
         }
 
         @Override
@@ -186,7 +203,7 @@ public class ImmersiveEngineeringAddon {
     }
 
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)
-    public static class IEMetalPressMapper extends ARecipeTypeMapper<MetalPressRecipe> {
+    public static class IEMetalPressMapper extends SizedInputMapper<MetalPressRecipe> {
         @Override
         public String getName() {
             return NAME("MetalPress");
@@ -198,8 +215,8 @@ public class ImmersiveEngineeringAddon {
         }
 
         @Override
-        protected List<Ingredient> getIngredients(MetalPressRecipe recipe) {
-            return Collections.singletonList(recipe.input.getBaseIngredient());
+        protected List<IngredientWithSize> getSizedIngredients(MetalPressRecipe recipe) {
+            return List.of(recipe.input);
         }
 
         @Override

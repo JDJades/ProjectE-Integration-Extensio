@@ -39,13 +39,13 @@ import com.simibubi.create.content.processing.basin.BasinRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
+import com.simibubi.create.content.processing.sequenced.SequencedRecipe;
 import com.simibubi.create.foundation.fluid.FluidIngredient;
 import com.tagnumelite.projecteintegration.PEIntegration;
 import com.tagnumelite.projecteintegration.api.recipe.ARecipeTypeMapper;
 import com.tagnumelite.projecteintegration.api.recipe.nss.NSSInput;
 import com.tagnumelite.projecteintegration.api.recipe.nss.NSSOutput;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
-import moze_intel.projecte.api.nss.NSSFluid;
 import moze_intel.projecte.api.nss.NormalizedSimpleStack;
 import moze_intel.projecte.emc.IngredientMap;
 import net.minecraft.core.NonNullList;
@@ -53,7 +53,6 @@ import net.minecraft.util.Tuple;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraftforge.fluids.FluidStack;
 
 import java.util.*;
 
@@ -89,50 +88,8 @@ public class CreateAddon {
             }
 
             for (FluidIngredient fluidIngredient : fluidIngredients) {
-                final int amount = fluidIngredient.getRequiredAmount();
-                List<FluidStack> matches = fluidIngredient.getMatchingFluidStacks();
-                if (matches.isEmpty()) {
-                    //PEIntegration.LOGGER.warn("");
-                    continue;
-                }
-
-                if (matches.size() == 1) {
-                    ingredientMap.addIngredient(NSSFluid.createFluid(matches.get(0)), amount);
-                } else {
-                    Set<NormalizedSimpleStack> rawNSSMatches = new HashSet<>();
-                    List<FluidStack> stacks = new ArrayList<>();
-
-                    for (FluidStack match : matches) {
-                        //Validate it is not an empty stack in case mods do weird things in custom ingredients
-                        if (!match.isEmpty()) {
-                            rawNSSMatches.add(NSSFluid.createFluid(match));
-                            stacks.add(match);
-                        }
-                    }
-
-                    int count = stacks.size();
-                    if (count == 1) {
-                        ingredientMap.addIngredient(NSSFluid.createFluid(stacks.get(0)), amount);
-                    } else if (count > 1) {
-                        //Handle this ingredient as the representation of all the stacks it supports
-                        Tuple<NormalizedSimpleStack, Boolean> group = fakeGroupManager.getOrCreateFakeGroup(rawNSSMatches);
-                        NormalizedSimpleStack dummy = group.getA();
-                        ingredientMap.addIngredient(dummy, Math.max(amount, 1));
-                        if (group.getB()) {
-                            //Only lookup the matching stacks for the group with conversion if we don't already have
-                            // a group created for this dummy ingredient
-                            // Note: We soft ignore cases where it fails/there are no matching group ingredients
-                            // as then our fake ingredient will never actually have an emc value assigned with it
-                            // so the recipe won't either
-                            List<IngredientMap<NormalizedSimpleStack>> groupIngredientMaps = new ArrayList<>();
-                            for (FluidStack stack : stacks) {
-                                IngredientMap<NormalizedSimpleStack> groupIngredientMap = new IngredientMap<>();
-                                groupIngredientMap.addIngredient(NSSFluid.createFluid(stack), 1);
-                                groupIngredientMaps.add(groupIngredientMap);
-                            }
-                            fakeGroupMap.add(new Tuple<>(dummy, groupIngredientMaps));
-                        }
-                    }
+                if (!convertFluidIngredient(fluidIngredient.getRequiredAmount(), fluidIngredient.getMatchingFluidStacks(), ingredientMap, fakeGroupMap)) {
+                    return new NSSInput(ingredientMap, fakeGroupMap, false);
                 }
             }
 
@@ -340,8 +297,41 @@ public class CreateAddon {
         }
 
         @Override
-        protected List<Ingredient> getIngredients(SequencedAssemblyRecipe recipe) {
-            return Collections.singletonList(recipe.getIngredient());
+        public NSSInput getInput(SequencedAssemblyRecipe recipe) {
+            IngredientMap<NormalizedSimpleStack> ingredientMap = new IngredientMap<>();
+            List<Tuple<NormalizedSimpleStack, List<IngredientMap<NormalizedSimpleStack>>>> fakeGroupMap = new ArrayList<>();
+            int loops = recipe.getLoops();
+            if (loops <= 0 || !convertIngredient(recipe.getIngredient(), ingredientMap, fakeGroupMap)) {
+                return new NSSInput(ingredientMap, fakeGroupMap, false);
+            }
+
+            IngredientMap<NormalizedSimpleStack> perLoop = new IngredientMap<>();
+            for (SequencedRecipe<?> step : recipe.getSequence()) {
+                ProcessingRecipe<?> processing = step.getRecipe();
+                List<Ingredient> ingredients = processing.getIngredients();
+                // The first input is the workpiece, already accounted for by the starting ingredient.
+                for (int i = 1; i < ingredients.size(); i++) {
+                    if (i == 1 && processing instanceof ItemApplicationRecipe application && usesReusableHeldItem(application)) {
+                        continue;
+                    }
+                    if (!convertIngredient(ingredients.get(i), perLoop, fakeGroupMap)) {
+                        return new NSSInput(ingredientMap, fakeGroupMap, false);
+                    }
+                }
+                for (FluidIngredient fluid : processing.getFluidIngredients()) {
+                    if (!convertFluidIngredient(fluid.getRequiredAmount(), fluid.getMatchingFluidStacks(), perLoop, fakeGroupMap)) {
+                        return new NSSInput(ingredientMap, fakeGroupMap, false);
+                    }
+                }
+            }
+            perLoop.getMap().forEach((stack, amount) -> ingredientMap.addIngredient(stack, Math.multiplyExact(amount, loops)));
+            return new NSSInput(ingredientMap, fakeGroupMap, true);
+        }
+
+        private boolean usesReusableHeldItem(ItemApplicationRecipe recipe) {
+            // A deployer damages tools instead of consuming one tool per step.
+            return recipe.shouldKeepHeldItem()
+                    || Arrays.stream(recipe.getRequiredHeldItem().getItems()).anyMatch(ItemStack::isDamageableItem);
         }
 
         @Override

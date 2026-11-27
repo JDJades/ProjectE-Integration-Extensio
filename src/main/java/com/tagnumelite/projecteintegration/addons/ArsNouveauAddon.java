@@ -35,6 +35,7 @@ import com.tagnumelite.projecteintegration.api.recipe.ARecipeTypeMapper;
 import com.tagnumelite.projecteintegration.api.recipe.nss.NSSOutput;
 import moze_intel.projecte.api.data.CustomConversionBuilder;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -69,10 +70,12 @@ public class ArsNouveauAddon {
 
         @Override
         public NSSOutput getOutput(CrushRecipe recipe) {
-            Object[] outputs = recipe.outputs.stream().filter(output -> output.chance > 1f).map(output -> output.stack).toArray();
-
-            if (outputs.length == 0) return null;
-
+            List<ItemStack> outputs = recipe.outputs.stream()
+                    .filter(output -> output.chance >= 1f && !output.stack.isEmpty())
+                    .map(output -> output.stack)
+                    .toList();
+            if (outputs.isEmpty()) return NSSOutput.EMPTY;
+            if (outputs.size() == 1) return new NSSOutput(outputs.get(0));
             return mapOutputs(outputs);
         }
     }

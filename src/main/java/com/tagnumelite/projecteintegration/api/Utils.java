@@ -108,46 +108,42 @@ public class Utils {
     public static boolean convertFluidIngredient(int amount, List<FluidStack> fluidIngredient, IngredientMap<NormalizedSimpleStack> ingredientMap, List<Tuple<NormalizedSimpleStack, List<IngredientMap<NormalizedSimpleStack>>>> fakeGroupMap, INSSFakeGroupManager fakeGroupManager, String recipeID) {
         if (fluidIngredient == null) {
             return false;
-        } else if (fluidIngredient.size() == 1) {
-            //Handle this ingredient as a direct representation of the stack it represents
-            return !addIngredient(ingredientMap, fluidIngredient.get(0));
-        } else if (fluidIngredient.size() > 0) {
-            Set<NormalizedSimpleStack> rawNSSMatches = new HashSet<>();
-            List<FluidStack> fluids = new ArrayList<>();
+        }
 
-            for (FluidStack match : fluidIngredient) {
-                //Validate it is not an empty stack in case mods do weird things in custom ingredients
-                if (!match.isEmpty()) {
-                    rawNSSMatches.add(NSSFluid.createFluid(match));
-                    fluids.add(match);
-                }
+        Set<NormalizedSimpleStack> matches = new HashSet<>();
+        int requiredAmount = amount;
+        for (FluidStack stack : fluidIngredient) {
+            if (stack == null || stack.isEmpty()) {
+                continue;
             }
+            if (requiredAmount <= 0) {
+                requiredAmount = stack.getAmount();
+            } else if (amount <= 0 && requiredAmount != stack.getAmount()) {
+                PEIntegration.debugLog("Recipe ({}) has fluid alternatives with different amounts", recipeID);
+                return false;
+            }
+            matches.add(NSSFluid.createFluid(stack));
+        }
 
-            int count = fluids.size();
-            if (count == 1) {
-                return !addIngredient(ingredientMap, fluids.get(0));
-            } else if (count > 1) {
-                //Handle this ingredient as the representation of all the fluids it supports
-                Tuple<NormalizedSimpleStack, Boolean> group = fakeGroupManager.getOrCreateFakeGroup(rawNSSMatches);
-                NormalizedSimpleStack dummy = group.getA();
-                ingredientMap.addIngredient(dummy, Math.max(amount, 1));
-                if (group.getB()) {
-                    //Only lookup the matching fluids for the group with conversion if we don't already have
-                    // a group created for this dummy ingredient
-                    // Note: We soft ignore cases where it fails/there are no matching group ingredients
-                    // as then our fake ingredient will never actually have an emc value assigned with it
-                    // so the recipe won't either
-                    List<IngredientMap<NormalizedSimpleStack>> groupIngredientMaps = new ArrayList<>();
-                    for (FluidStack fluid : fluids) {
-                        IngredientMap<NormalizedSimpleStack> groupIngredientMap = new IngredientMap<>();
-                        if (addIngredient(groupIngredientMap, fluid.copy())) {
-                            return false;
-                        }
-                        groupIngredientMaps.add(groupIngredientMap);
-                    }
-                    fakeGroupMap.add(new Tuple<>(dummy, groupIngredientMaps));
-                }
+        if (matches.isEmpty()) {
+            return false;
+        }
+        if (matches.size() == 1) {
+            ingredientMap.addIngredient(matches.iterator().next(), requiredAmount);
+            return true;
+        }
+
+        // Each shared group represents one mB so recipes can use the same alternatives at different volumes.
+        Tuple<NormalizedSimpleStack, Boolean> group = fakeGroupManager.getOrCreateFakeGroup(matches);
+        ingredientMap.addIngredient(group.getA(), requiredAmount);
+        if (group.getB()) {
+            List<IngredientMap<NormalizedSimpleStack>> options = new ArrayList<>();
+            for (NormalizedSimpleStack match : matches) {
+                IngredientMap<NormalizedSimpleStack> option = new IngredientMap<>();
+                option.addIngredient(match, 1);
+                options.add(option);
             }
+            fakeGroupMap.add(new Tuple<>(group.getA(), options));
         }
         return true;
     }
@@ -242,6 +238,9 @@ public class Utils {
     }
 
     public static boolean addIngredient(IngredientMap<NormalizedSimpleStack> ingredientMap, FluidStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
         ingredientMap.addIngredient(NSSFluid.createFluid(stack), stack.getAmount());
         return true;
     }

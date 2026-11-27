@@ -30,7 +30,6 @@ import me.desht.pneumaticcraft.api.crafting.recipe.*;
 import me.desht.pneumaticcraft.common.core.ModRecipeTypes;
 import me.desht.pneumaticcraft.common.recipes.amadron.AmadronOffer;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
-import moze_intel.projecte.api.nss.NSSFluid;
 import moze_intel.projecte.api.nss.NormalizedSimpleStack;
 import moze_intel.projecte.emc.IngredientMap;
 import net.minecraft.util.Tuple;
@@ -61,51 +60,7 @@ public class PneumaticCraftAddon {
         }
 
         protected boolean convertFluidIngredient(FluidIngredient ingredient, IngredientMap<NormalizedSimpleStack> ingredientMap, List<Tuple<NormalizedSimpleStack, List<IngredientMap<NormalizedSimpleStack>>>> fakeGroupMap) {
-            List<FluidStack> matches = ingredient.getFluidStacks();
-            if (matches == null) {
-                return false;
-            } else if (matches.size() == 1) {
-                //Handle this ingredient as a direct representation of the stack it represents
-                return !addIngredient(ingredientMap, matches.get(0));
-            } else if (matches.size() > 0) {
-                Set<NormalizedSimpleStack> rawNSSMatches = new HashSet<>();
-                List<FluidStack> stacks = new ArrayList<>();
-
-                for (FluidStack match : matches) {
-                    //Validate it is not an empty stack in case mods do weird things in custom ingredients
-                    if (!match.isEmpty()) {
-                        rawNSSMatches.add(NSSFluid.createFluid(match));
-                        stacks.add(match);
-                    }
-                }
-
-                int count = stacks.size();
-                if (count == 1) {
-                    return !addIngredient(ingredientMap, stacks.get(0));
-                } else if (count > 1) {
-                    //Handle this ingredient as the representation of all the stacks it supports
-                    Tuple<NormalizedSimpleStack, Boolean> group = fakeGroupManager.getOrCreateFakeGroup(rawNSSMatches);
-                    NormalizedSimpleStack dummy = group.getA();
-                    ingredientMap.addIngredient(dummy, Math.max(ingredient.getAmount(), 1));
-                    if (group.getB()) {
-                        //Only lookup the matching stacks for the group with conversion if we don't already have
-                        // a group created for this dummy ingredient
-                        // Note: We soft ignore cases where it fails/there are no matching group ingredients
-                        // as then our fake ingredient will never actually have an emc value assigned with it
-                        // so the recipe won't either
-                        List<IngredientMap<NormalizedSimpleStack>> groupIngredientMaps = new ArrayList<>();
-                        for (FluidStack stack : stacks) {
-                            IngredientMap<NormalizedSimpleStack> groupIngredientMap = new IngredientMap<>();
-                            if (addIngredient(groupIngredientMap, stack.copy())) {
-                                return false;
-                            }
-                            groupIngredientMaps.add(groupIngredientMap);
-                        }
-                        fakeGroupMap.add(new Tuple<>(dummy, groupIngredientMaps));
-                    }
-                }
-            }
-            return true;
+            return convertFluidIngredient(ingredient.getAmount(), ingredient.getFluidStacks(), ingredientMap, fakeGroupMap);
         }
     }
 
@@ -274,8 +229,9 @@ public class PneumaticCraftAddon {
                 inputs.add(recipe.getInputItem());
             }
 
-            if (!(recipe.getInputFluid() == null || recipe.getInputFluid().isEmpty())) {
-                inputs.add(recipe.getInputFluid());
+            FluidIngredient fluidInput = recipe.getInputFluid();
+            if (fluidInput != null && (fluidInput.getAmount() != 0 || !fluidInput.isEmpty())) {
+                inputs.add(fluidInput);
             }
 
             return inputs;

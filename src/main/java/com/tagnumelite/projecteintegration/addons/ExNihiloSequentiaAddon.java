@@ -31,11 +31,14 @@ import moze_intel.projecte.emc.IngredientMap;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
+import novamachina.exnihilosequentia.world.item.MeshType;
 import novamachina.exnihilosequentia.world.item.crafting.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class ExNihiloSequentiaAddon {
     public static final String MODID = "exnihilosequentia";
@@ -164,6 +167,16 @@ public class ExNihiloSequentiaAddon {
 
         @Override
         public NSSOutput getOutput(SiftingRecipe recipe) {
+            List<MeshWithChance> rolls = recipe.getRolls();
+            Set<MeshType> guaranteedMeshes = new HashSet<>();
+            for (MeshWithChance roll : rolls) {
+                if (roll.getChance() >= 1f) {
+                    guaranteedMeshes.add(roll.getMesh());
+                }
+            }
+            if (guaranteedMeshes.isEmpty() || rolls.stream().anyMatch(roll -> !guaranteedMeshes.contains(roll.getMesh()))) {
+                return NSSOutput.EMPTY;
+            }
             return new NSSOutput(recipe.getDrop());
         }
     }

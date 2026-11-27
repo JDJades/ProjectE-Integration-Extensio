@@ -101,7 +101,17 @@ public class IndustrialForegoingAddon {
 
         @Override
         public NSSInput getInput(DissolutionChamberRecipe recipe) {
-            return super.getInput(recipe);
+            NSSInput input = super.getInput(recipe);
+            if (recipe.inputFluid == null || recipe.inputFluid.isEmpty()) {
+                return input;
+            }
+            if (input == null) {
+                return NSSInput.createFluid(recipe.inputFluid);
+            }
+            if (input.successful) {
+                addIngredient(input.ingredientMap, recipe.inputFluid);
+            }
+            return input;
         }
 
         @Override
@@ -110,7 +120,6 @@ public class IndustrialForegoingAddon {
             for (Ingredient.Value input : recipe.input) {
                 list.add(Ingredient.of(input.getItems().stream()));
             }
-            // TODO: Fluid Input, Im too lazy for this now.
             return list;
         }
     }

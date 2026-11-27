@@ -96,7 +96,7 @@ public abstract class ABaseRecipeMapper<R> implements IRecipeMapper<R> {
 
     protected boolean convertFluidIngredient(FluidStack fluidIngredient, IngredientMap<NormalizedSimpleStack> ingredientMap,
                                              List<Tuple<NormalizedSimpleStack, List<IngredientMap<NormalizedSimpleStack>>>> fakeGroupMap) {
-        return Utils.convertFluidIngredient(-1, Collections.singletonList(fluidIngredient), ingredientMap, fakeGroupMap, fakeGroupManager, recipeID.toString());
+        return addIngredient(ingredientMap, fluidIngredient);
     }
 
     /**

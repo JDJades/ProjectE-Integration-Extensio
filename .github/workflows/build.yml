@@ -28,6 +28,9 @@ jobs:
       - name: Build
         run: bash ./gradlew clean build
 
+      - name: Test recipe mappings
+        run: bash ./gradlew runGameTestServer
+
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
