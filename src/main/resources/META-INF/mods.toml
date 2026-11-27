@@ -1,17 +1,14 @@
 modLoader = "javafml"
 loaderVersion = "${loader_version_range}"
 license = "${mod_license}"
-issueTrackerURL = "https://github.com/TagnumElite/ProjectE-Integration/issues"
+issueTrackerURL = "https://github.com/WJXhhh/ProjectE-Integration-Extensio/issues"
 
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
-updateJSONURL = "https://raw.githubusercontent.com/TagnumElite/ProjectE-Integration/1.20.x/update.json"
-displayURL = "https://www.curseforge.com/minecraft/mc-mods/projecte-integration"
 # logoFile="examplemod.png"
 credits = "Thanks to ProjectE team for ProjectE"
-authors = "${mod_authors}"
 description = '''${mod_description}'''
 
 [[dependencies.${mod_id}]]
@@ -33,16 +30,6 @@ versionRange = "[3.0.4,)"
 modId = "create"
 mandatory = false
 versionRange = "[0.5.1,)"
-
-#[[dependencies.${mod_id}]]
-#modId = "farmersdelight"
-#mandatory = false
-#versionRange = "[1.18.2-1.1.2,)"
-
-#[[dependencies.${mod_id}]]
-#modId = "pneumaticcraft"
-#mandatory = false
-#versionRange = "[1.18.2-3.3.0,)"
 
 [[dependencies.${mod_id}]]
 modId = "forge"
