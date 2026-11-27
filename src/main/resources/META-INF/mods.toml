@@ -7,29 +7,11 @@ issueTrackerURL = "https://github.com/WJXhhh/ProjectE-Integration-Extensio/issue
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
-# logoFile="examplemod.png"
-credits = "Thanks to ProjectE team for ProjectE"
+displayURL = "https://github.com/WJXhhh/ProjectE-Integration-Extensio"
+logoFile = "icon.png"
+authors = "${mod_authors}"
+credits = "Extensio maintained by WJXhhh. Thanks to the ProjectE team."
 description = '''${mod_description}'''
-
-[[dependencies.${mod_id}]]
-modId = "projecte"
-mandatory = true
-versionRange = "[PE1.0.1,)"
-
-[[dependencies.${mod_id}]]
-modId = "alchemistry"
-mandatory = false
-versionRange = "[1.20.1-2.3,)"
-
-[[dependencies.${mod_id}]]
-modId = "chipped"
-mandatory = false
-versionRange = "[3.0.4,)"
-
-[[dependencies.${mod_id}]]
-modId = "create"
-mandatory = false
-versionRange = "[0.5.1,)"
 
 [[dependencies.${mod_id}]]
 modId = "forge"
@@ -44,3 +26,144 @@ mandatory = true
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "projecte"
+mandatory = true
+versionRange = "[1.0.1,)"
+
+# Optional recipe and EMC integrations. NeoForge 1.20.1 needs an explicit range to accept any version.
+[[dependencies.${mod_id}]]
+modId = "ae2"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "alexscaves"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "alchemistry"
+mandatory = false
+versionRange = "[2.3,)"
+
+[[dependencies.${mod_id}]]
+modId = "allthemodium"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "ars_nouveau"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "bloodmagic"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "blue_skies"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "botania"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "chipped"
+mandatory = false
+versionRange = "[3.0.4,)"
+
+[[dependencies.${mod_id}]]
+modId = "corail_woodcutter"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "create"
+mandatory = false
+versionRange = "[0.5.1,)"
+
+[[dependencies.${mod_id}]]
+modId = "draconicevolution"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "elementalcraft"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "evilcraft"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "exnihilosequentia"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "extendedcrafting"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "farmersdelight"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "farmingforblockheads"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "iceandfire"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "immersiveengineering"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "industrialforegoing"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "mna"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "mysticalagriculture"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "naturesaura"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "occultism"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "pneumaticcraft"
+mandatory = false
+versionRange = "(,)"
+
+[[dependencies.${mod_id}]]
+modId = "touhou_little_maid"
+mandatory = false
+versionRange = "(,)"

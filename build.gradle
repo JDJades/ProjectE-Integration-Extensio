@@ -216,6 +216,8 @@ dependencies {
 }
 
 tasks.named('processResources', ProcessResources).configure {
+    from('icon.png')
+
     var replaceProperties = [
             minecraft_version: mc_version, minecraft_version_range: mc_version_range,
             forge_version: forge_version, forge_version_range: forge_version_range,
