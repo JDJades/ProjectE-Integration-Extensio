@@ -2,10 +2,121 @@
   "comment": "Default conversions for Botania",
   "values": {
     "before": {
+      "botania:ancient_will_ahrim": 4096,
+      "botania:ancient_will_dharok": 4096,
+      "botania:ancient_will_guthan": 4096,
+      "botania:ancient_will_karil": 4096,
+      "botania:ancient_will_torag": 4096,
+      "botania:ancient_will_verac": 4096,
+      "botania:black_lotus": 256,
+      "botania:blacker_lotus": 3200,
+      "botania:dice": 131072,
       "botania:ender_air_bottle": 1024,
+      "botania:flugel_eye": 131072,
+      "botania:gaia_head": 2048,
+      "botania:infinite_fruit": 131072,
+      "botania:king_key": 131072,
       "botania:life_essence": 256,
       "botania:living_root": 1,
-      "botania:pebble": 1
-    }
+      "botania:loki_ring": 131072,
+      "botania:mana_powder": 1,
+      "botania:odin_ring": 131072,
+      "botania:overgrowth_seed": 1024,
+      "botania:pebble": 1,
+      "botania:pinkinator": 8192,
+      "botania:thor_ring": 131072
+    },
+    "conversion": [
+      {
+        "ingredients": [
+          "botania:metamorphic_desert_stone"
+        ],
+        "output": "botania:metamorphic_desert_cobblestone"
+      },
+      {
+        "ingredients": [
+          "botania:metamorphic_forest_stone"
+        ],
+        "output": "botania:metamorphic_forest_cobblestone"
+      },
+      {
+        "ingredients": [
+          "botania:metamorphic_fungal_stone"
+        ],
+        "output": "botania:metamorphic_fungal_cobblestone"
+      },
+      {
+        "ingredients": [
+          "botania:metamorphic_mesa_stone"
+        ],
+        "output": "botania:metamorphic_mesa_cobblestone"
+      },
+      {
+        "ingredients": [
+          "botania:metamorphic_mountain_stone"
+        ],
+        "output": "botania:metamorphic_mountain_cobblestone"
+      },
+      {
+        "ingredients": [
+          "botania:metamorphic_plains_stone"
+        ],
+        "output": "botania:metamorphic_plains_cobblestone"
+      },
+      {
+        "ingredients": [
+          "botania:metamorphic_swamp_stone"
+        ],
+        "output": "botania:metamorphic_swamp_cobblestone"
+      },
+      {
+        "ingredients": [
+          "botania:metamorphic_taiga_stone"
+        ],
+        "output": "botania:metamorphic_taiga_cobblestone"
+      },
+      {
+        "ingredients": [
+          "minecraft:dirt",
+          "botania:dry_seeds"
+        ],
+        "output": "botania:dry_grass"
+      },
+      {
+        "ingredients": [
+          "minecraft:dirt",
+          "botania:golden_seeds"
+        ],
+        "output": "botania:golden_grass"
+      },
+      {
+        "ingredients": [
+          "minecraft:dirt",
+          "botania:vivid_seeds"
+        ],
+        "output": "botania:vivid_grass"
+      },
+      {
+        "ingredients": [
+          "minecraft:dirt",
+          "botania:scorched_seeds"
+        ],
+        "output": "botania:scorched_grass"
+      },
+      {
+        "ingredients": [
+          "minecraft:dirt",
+          "botania:infused_seeds"
+        ],
+        "output": "botania:infused_grass"
+      },
+      {
+        "ingredients": [
+          "minecraft:dirt",
+          "botania:mutated_seeds"
+        ],
+        "output": "botania:mutated_grass"
+      }
+    ]
   }
 }

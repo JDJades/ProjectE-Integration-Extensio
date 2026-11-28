@@ -32,16 +32,17 @@ modId = "projecte"
 mandatory = true
 versionRange = "[1.0.1,)"
 
-# Optional recipe and EMC integrations. NeoForge 1.20.1 needs an explicit range to accept any version.
+# Optional recipe and EMC integrations.
+# The union (,0),[0,) matches every version with the Maven parser used by Forge and NeoForge 1.20.1.
 [[dependencies.${mod_id}]]
 modId = "ae2"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "alexscaves"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "alchemistry"
@@ -51,27 +52,27 @@ versionRange = "[2.3,)"
 [[dependencies.${mod_id}]]
 modId = "allthemodium"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "ars_nouveau"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "bloodmagic"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "blue_skies"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "botania"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "chipped"
@@ -81,7 +82,7 @@ versionRange = "[3.0.4,)"
 [[dependencies.${mod_id}]]
 modId = "corail_woodcutter"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "create"
@@ -91,79 +92,79 @@ versionRange = "[0.5.1,)"
 [[dependencies.${mod_id}]]
 modId = "draconicevolution"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "elementalcraft"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "evilcraft"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "exnihilosequentia"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "extendedcrafting"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "farmersdelight"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "farmingforblockheads"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "iceandfire"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "immersiveengineering"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "industrialforegoing"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "mna"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "mysticalagriculture"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "naturesaura"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "occultism"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "pneumaticcraft"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "touhou_little_maid"
 mandatory = false
-versionRange = "(,)"
+versionRange = "(,0),[0,)"
