@@ -1,0 +1,14 @@
+{
+  "comment": "Fix gold nugget EMC to one ninth of the gold ingot value.",
+  "values": {
+    "conversion": [
+      {
+        "count": 9,
+        "ingredients": [
+          "minecraft:gold_ingot"
+        ],
+        "output": "minecraft:gold_nugget"
+      }
+    ]
+  }
+}

@@ -127,7 +127,7 @@ versionRange = "(,0),[0,)"
 [[dependencies.${mod_id}]]
 modId = "iceandfire"
 mandatory = false
-versionRange = "(,0),[0,)"
+versionRange = "[2.1.13-1.20.1,)"
 
 [[dependencies.${mod_id}]]
 modId = "immersiveengineering"

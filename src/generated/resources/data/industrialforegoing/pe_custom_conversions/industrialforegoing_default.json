@@ -18,6 +18,20 @@
           "FLUID|industrialforegoing:sewage": 1000
         },
         "output": "industrialforegoing:fertilizer"
+      },
+      {
+        "count": 200,
+        "ingredients": {
+          "minecraft:porkchop": 2
+        },
+        "output": "FLUID|industrialforegoing:pink_slime"
+      },
+      {
+        "count": 4000,
+        "ingredients": [
+          "minecraft:nether_star"
+        ],
+        "output": "FLUID|industrialforegoing:ether_gas"
       }
     ]
   }

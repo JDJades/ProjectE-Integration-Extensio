@@ -38,6 +38,7 @@ import moze_intel.projecte.api.nss.NormalizedSimpleStack;
 import moze_intel.projecte.emc.IngredientMap;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.material.Fluids;
@@ -184,6 +185,11 @@ public class IndustrialForegoingAddon {
                     .before(ModuleCore.TINY_DRY_RUBBER.get(), 1)
                     .conversion(ModuleCore.LATEX.getSourceFluid().get(), 1600).ingredient(ItemTags.LOGS).end()
                     .conversion(ModuleCore.FERTILIZER.get()).ingredient(ModuleCore.SEWAGE.getSourceFluid().get(), 1000).end();
+
+            // A full-health pig yields 200 mB in the factory or two raw porkchops on average when killed normally.
+            builder.conversion(ModuleCore.PINK_SLIME.getSourceFluid().get(), 200).ingredient(Items.PORKCHOP, 2).end();
+            // A Wither can be drilled repeatedly, so spread its Nether Star's value across four buckets.
+            builder.conversion(ModuleCore.ETHER.getSourceFluid().get(), 4000).ingredient(Items.NETHER_STAR).end();
             //.conversion(ModuleCore.TINY_DRY_RUBBER).ingredient(Fluids.WATER, 500).ingredient(ModuleCore.LATEX.getSourceFluid(), 100).end();
         }
     }

@@ -32,6 +32,7 @@ import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvide
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
 import moze_intel.projecte.api.data.CustomConversionBuilder;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
+import moze_intel.projecte.api.nss.NSSItem;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 
@@ -72,7 +73,8 @@ public class DraconicEvolutionAddon {
             builder.comment("Sets default conversions for Draconic Evolution")
                     .before(DETags.Items.DUSTS_DRACONIUM, 2048)
                     .before(DEContent.DRAGON_HEART.get(), 262144)
-                    .before(DEContent.CHAOS_SHARD.get(), 4096000);
+                    .before(DEContent.CHAOS_SHARD.get(), 4096000)
+                    .before(NSSItem.createItem(DEContent.ITEM_STABILIZED_SPAWNER.getId()), 65536);
         }
     }
 }
