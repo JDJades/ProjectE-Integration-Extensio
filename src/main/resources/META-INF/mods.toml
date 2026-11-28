@@ -129,6 +129,8 @@ modId = "iceandfire"
 mandatory = false
 # The original and Community Edition share this ID but use different version schemes.
 versionRange = "(,0),[0,)"
+# Our ProjectE conversions replace Community Edition's defaults at the same resource location.
+ordering = "AFTER"
 
 [[dependencies.${mod_id}]]
 modId = "immersiveengineering"

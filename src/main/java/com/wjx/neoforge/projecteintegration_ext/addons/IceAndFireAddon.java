@@ -90,31 +90,34 @@ public class IceAndFireAddon {
 
         @Override
         public void convert(CustomConversionBuilder builder) {
-            builder.comment("default conversions for Ice and Fire: Dragons")
+            // Replace the matching Community Edition file to leave recipe-derived items unpriced.
+            builder.replace().comment("default conversions for Ice and Fire: Dragons")
                     .before(gemTag("amethyst"), 2048)
                     .before(iafTag("mob_skulls"), 320)
                     .before(iafTag("dragon_skulls"), 624)
-                    .before(forgeTag("bones/wither"), 156)
-                    .before(item("ice_dragon_blood"), 256)
-                    .before(item("lightning_dragon_blood"), 256)
-                    .before(item("fire_dragon_blood"), 256)
-                    .before(item("dread_shard"), 144)
-                    .before(item("hippogryph_talon"), 128)
+                    .before(optionalItemTag("wither_bones"), 288)
+                    .before(item("ice_dragon_blood"), 512)
+                    .before(item("lightning_dragon_blood"), 512)
+                    .before(item("fire_dragon_blood"), 512)
+                    .before(item("dread_shard"), 256)
+                    .before(item("hippogryph_talon"), 4096)
                     .before(item("hippocampus_fin"), 512)
                     .before(item("shiny_scales"), 512)
-                    .before(item("siren_tear"), 768)
-                    .before(item("cyclops_eye"), 96)
-                    .before(item("manuscript"), 128)
-                    .before(item("pixie_dust"), 1)
-                    .before(item("pixie_wings"), 1);
+                    .before(item("siren_tear"), 25600)
+                    .before(item("cyclops_eye"), 40960)
+                    .before(item("manuscript"), 64)
+                    .before(item("pixie_dust"), 128)
+                    .before(item("pixie_wings"), 8192);
 
             // Dragon materials.
-            builder.before(iafTag("dragon_hearts"), 262144)
+            builder.before(item("fire_dragon_heart"), 24576)
+                    .before(item("ice_dragon_heart"), 24576)
+                    .before(item("lightning_dragon_heart"), 24576)
                     .before(iafTag("scales/dragon"), 512)
-                    .before(item("dragonbone"), 156)
-                    .before(item("fire_dragon_flesh"), 128)
-                    .before(item("ice_dragon_flesh"), 128)
-                    .before(item("lightning_dragon_flesh"), 128)
+                    .before(item("dragonbone"), 288)
+                    .before(item("fire_dragon_flesh"), 256)
+                    .before(item("ice_dragon_flesh"), 256)
+                    .before(item("lightning_dragon_flesh"), 256)
                     // A mature dragon can yield a heart and scales.
                     .before(item("dragonegg_red"), 524288)
                     .before(item("dragonegg_green"), 524288)
@@ -135,8 +138,8 @@ public class IceAndFireAddon {
                     .before(item("deathworm_chitin_red"), 96)
                     .before(item("deathworm_chitin_white"), 96)
                     .before(item("deathworm_chitin_yellow"), 96)
-                    .before(item("deathworm_tounge"), 128)
-                    .before(item("deathworm_egg"), 1024)
+                    .before(item("deathworm_tounge"), 1024)
+                    .before(item("deathworm_egg"), 2048)
                     .before(item("deathworm_egg_giant"), 2048);
 
             // Some editions do not register Myrmex items.
@@ -147,18 +150,18 @@ public class IceAndFireAddon {
                     .before(optionalItemTag("myrmex_biolights"), 64);
 
             // Other creature drops and chest loot.
-            builder.before(item("amphithere_feather"), 128)
+            builder.before(item("amphithere_feather"), 256)
                     .before(item("stymphalian_bird_feather"), 128)
-                    .before(item("cockatrice_eye"), 192)
+                    .before(item("cockatrice_eye"), 16384)
                     .before(item("gorgon_head"), 2048)
-                    .before(item("hydra_fang"), 384)
-                    .before(item("hydra_heart"), 8192)
+                    .before(item("hydra_fang"), 2048)
+                    .before(item("hydra_heart"), 40960)
                     .before(item("hippogryph_egg"), 1024)
-                    .before(item("rotten_egg"), 64)
+                    .before(item("rotten_egg"), 2048)
                     .before(item("troll_leather_forest"), 256)
                     .before(item("troll_leather_frost"), 256)
                     .before(item("troll_leather_mountain"), 256)
-                    .before(item("troll_tusk"), 192)
+                    .before(item("troll_tusk"), 512)
                     .before(item("troll_weapon_axe"), 512)
                     .before(item("troll_weapon_column"), 384)
                     .before(item("troll_weapon_column_forest"), 384)
@@ -170,8 +173,8 @@ public class IceAndFireAddon {
                     .before(item("dread_sword"), 512)
                     .before(item("dread_knight_sword"), 1024)
                     .before(item("lich_staff"), 2048)
-                    .before(item("ectoplasm"), 128)
-                    .before(item("ghost_ingot"), 512)
+                    .before(item("ectoplasm"), 640)
+                    .before(item("ghost_ingot"), 2560)
                     .before(item("cannoli"), 256)
                     .before(item("weezer_blue_album"), 2048);
 
