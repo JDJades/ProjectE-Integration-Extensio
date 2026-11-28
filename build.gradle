@@ -185,7 +185,14 @@ dependencies {
     implementation fg.deobf("curse.maven:farmers-delight-398521:${version_farmersdelight}")
     implementation fg.deobf("curse.maven:farming-for-blockheads-261924:${version_farmingforblockheads}")
     //implementation fg.deobf("curse.maven:ftb-industrial-contraptions-539097:${version_ftb_industrial_contraptions}")
-    implementation fg.deobf("curse.maven:ice-and-fire-264231:${version_iceandfire}")
+    // Both editions register the same mod ID. Select only one for the development runtime.
+    if (providers.gradleProperty('iceandfire_community').getOrElse('true').toBoolean()) {
+        runtimeOnly fg.deobf("curse.maven:iceandfire-ce-1040076:${version_iceandfire_ce}")
+        runtimeOnly fg.deobf("curse.maven:jupiter-1072905:${version_jupiter}")
+        runtimeOnly fg.deobf("curse.maven:uranus-1010827:${version_uranus}")
+    } else {
+        runtimeOnly fg.deobf("curse.maven:ice-and-fire-264231:${version_iceandfire}")
+    }
     implementation fg.deobf("blusunrize.immersiveengineering:ImmersiveEngineering:${version_immersiveengineering}")
     implementation fg.deobf("com.buuz135:industrial-foregoing:${version_industrialforegoing}")
     implementation fg.deobf("curse.maven:mana-and-artifice-406360:${version_manaandartifice}")

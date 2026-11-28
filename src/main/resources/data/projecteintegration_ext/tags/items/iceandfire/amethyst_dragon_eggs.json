@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "iceandfire:dragonegg_amythest", "required": false },
+    { "id": "iceandfire:dragonegg_amethyst", "required": false }
+  ]
+}

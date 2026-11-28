@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "iceandfire:myrmex_desert_resin", "required": false },
+    { "id": "iceandfire:myrmex_jungle_resin", "required": false },
+    { "id": "iceandfire:myrmex_desert_resin_block", "required": false },
+    { "id": "iceandfire:myrmex_jungle_resin_block", "required": false }
+  ]
+}

@@ -127,7 +127,8 @@ versionRange = "(,0),[0,)"
 [[dependencies.${mod_id}]]
 modId = "iceandfire"
 mandatory = false
-versionRange = "[2.1.13-1.20.1,)"
+# The original and Community Edition share this ID but use different version schemes.
+versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "immersiveengineering"

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "iceandfire:myrmex_desert_biolight", "required": false },
+    { "id": "iceandfire:myrmex_jungle_biolight", "required": false }
+  ]
+}

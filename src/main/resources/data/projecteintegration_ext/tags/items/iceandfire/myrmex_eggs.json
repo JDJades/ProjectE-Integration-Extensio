@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "iceandfire:myrmex_desert_egg", "required": false },
+    { "id": "iceandfire:myrmex_jungle_egg", "required": false }
+  ]
+}

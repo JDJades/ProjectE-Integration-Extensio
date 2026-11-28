@@ -22,9 +22,7 @@
 
 package com.wjx.neoforge.projecteintegration_ext.addons;
 
-import com.github.alexthe666.iceandfire.item.IafItemRegistry;
-import com.github.alexthe666.iceandfire.recipe.DragonForgeRecipe;
-import com.github.alexthe666.iceandfire.recipe.IafRecipeRegistry;
+import com.wjx.neoforge.projecteintegration_ext.PEIntegration;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.AConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
@@ -34,16 +32,19 @@ import moze_intel.projecte.api.nss.NSSItem;
 import moze_intel.projecte.api.nss.NormalizedSimpleStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.Arrays;
 import java.util.List;
 
 public class IceAndFireAddon {
     public static final String MODID = "iceandfire";
 
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)
-    public static class IAFDragonForgeMapper extends ARecipeTypeMapper<DragonForgeRecipe> {
+    public static class IAFDragonForgeMapper extends ARecipeTypeMapper<Recipe<?>> {
+        private static final ResourceLocation DRAGON_FORGE_TYPE = new ResourceLocation(MODID, "dragonforge");
+
         @Override
         public String getName() {
             return "IceAndFireDragonForgeMapper";
@@ -56,12 +57,20 @@ public class IceAndFireAddon {
 
         @Override
         public boolean canHandle(RecipeType<?> recipeType) {
-            return recipeType == IafRecipeRegistry.DRAGON_FORGE_TYPE.get();
+            return DRAGON_FORGE_TYPE.equals(ForgeRegistries.RECIPE_TYPES.getKey(recipeType));
         }
 
         @Override
-        protected List<Ingredient> getIngredients(DragonForgeRecipe recipe) {
-            return Arrays.asList(recipe.getInput(), recipe.getBlood());
+        protected List<Ingredient> getIngredients(Recipe<?> recipe) {
+            // Both editions expose these accessors, but their recipe classes live in different packages.
+            try {
+                Class<?> recipeClass = recipe.getClass();
+                Ingredient input = (Ingredient) recipeClass.getMethod("getInput").invoke(recipe);
+                Ingredient blood = (Ingredient) recipeClass.getMethod("getBlood").invoke(recipe);
+                return List.of(input, blood);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("Unable to read Dragon Forge ingredients", e);
+            }
         }
     }
 
@@ -75,6 +84,10 @@ public class IceAndFireAddon {
             return tag(MODID + ":" + path);
         }
 
+        private static NormalizedSimpleStack optionalItemTag(String path) {
+            return tag(PEIntegration.MODID + ":" + MODID + "/" + path);
+        }
+
         @Override
         public void convert(CustomConversionBuilder builder) {
             builder.comment("default conversions for Ice and Fire: Dragons")
@@ -82,18 +95,18 @@ public class IceAndFireAddon {
                     .before(iafTag("mob_skulls"), 320)
                     .before(iafTag("dragon_skulls"), 624)
                     .before(forgeTag("bones/wither"), 156)
-                    .before(IafItemRegistry.ICE_DRAGON_BLOOD.get(), 256)
-                    .before(IafItemRegistry.LIGHTNING_DRAGON_BLOOD.get(), 256)
-                    .before(IafItemRegistry.FIRE_DRAGON_BLOOD.get(), 256)
-                    .before(IafItemRegistry.DREAD_SHARD.get(), 144)
-                    .before(IafItemRegistry.HIPPOGRYPH_TALON.get(), 128)
-                    .before(IafItemRegistry.HIPPOCAMPUS_FIN.get(), 512)
-                    .before(IafItemRegistry.SHINY_SCALES.get(), 512)
-                    .before(IafItemRegistry.SIREN_TEAR.get(), 768)
-                    .before(IafItemRegistry.CYCLOPS_EYE.get(), 96)
-                    .before(IafItemRegistry.MANUSCRIPT.get(), 128)
-                    .before(IafItemRegistry.PIXIE_DUST.get(), 1)
-                    .before(IafItemRegistry.PIXIE_WINGS.get(), 1);
+                    .before(item("ice_dragon_blood"), 256)
+                    .before(item("lightning_dragon_blood"), 256)
+                    .before(item("fire_dragon_blood"), 256)
+                    .before(item("dread_shard"), 144)
+                    .before(item("hippogryph_talon"), 128)
+                    .before(item("hippocampus_fin"), 512)
+                    .before(item("shiny_scales"), 512)
+                    .before(item("siren_tear"), 768)
+                    .before(item("cyclops_eye"), 96)
+                    .before(item("manuscript"), 128)
+                    .before(item("pixie_dust"), 1)
+                    .before(item("pixie_wings"), 1);
 
             // Dragon materials.
             builder.before(iafTag("dragon_hearts"), 262144)
@@ -112,7 +125,7 @@ public class IceAndFireAddon {
                     .before(item("dragonegg_sapphire"), 524288)
                     .before(item("dragonegg_silver"), 524288)
                     .before(item("dragonegg_electric"), 524288)
-                    .before(item("dragonegg_amythest"), 524288)
+                    .before(optionalItemTag("amethyst_dragon_eggs"), 524288)
                     .before(item("dragonegg_copper"), 524288)
                     .before(item("dragonegg_black"), 524288);
 
@@ -124,18 +137,14 @@ public class IceAndFireAddon {
                     .before(item("deathworm_chitin_yellow"), 96)
                     .before(item("deathworm_tounge"), 128)
                     .before(item("deathworm_egg"), 1024)
-                    .before(item("deathworm_egg_giant"), 2048)
-                    .before(item("myrmex_desert_chitin"), 96)
-                    .before(item("myrmex_jungle_chitin"), 96)
-                    .before(item("myrmex_stinger"), 128)
-                    .before(item("myrmex_desert_egg"), 512)
-                    .before(item("myrmex_jungle_egg"), 512)
-                    .before(item("myrmex_desert_resin"), 32)
-                    .before(item("myrmex_jungle_resin"), 32)
-                    .before(item("myrmex_desert_resin_block"), 32)
-                    .before(item("myrmex_jungle_resin_block"), 32)
-                    .before(item("myrmex_desert_biolight"), 64)
-                    .before(item("myrmex_jungle_biolight"), 64);
+                    .before(item("deathworm_egg_giant"), 2048);
+
+            // Some editions do not register Myrmex items.
+            builder.before(optionalItemTag("myrmex_chitin"), 96)
+                    .before(optionalItemTag("myrmex_stingers"), 128)
+                    .before(optionalItemTag("myrmex_eggs"), 512)
+                    .before(optionalItemTag("myrmex_resin"), 32)
+                    .before(optionalItemTag("myrmex_biolights"), 64);
 
             // Other creature drops and chest loot.
             builder.before(item("amphithere_feather"), 128)
