@@ -178,12 +178,8 @@ public class IceAndFireAddon {
                     .before(item("cannoli"), 256)
                     .before(item("weezer_blue_album"), 2048);
 
-            // Ores and naturally generated blocks. Silver values account for ore multiplication and Fortune III.
-            builder.before(item("raw_silver"), 3072)
-                    .before(item("silver_ore"), 12288)
-                    .before(item("deepslate_silver_ore"), 12288)
-                    .before(item("sapphire_ore"), 8192)
-                    .before(iafTag("charred_blocks"), 4)
+            // Naturally generated blocks.
+            builder.before(iafTag("charred_blocks"), 4)
                     .before(iafTag("frozen_blocks"), 4)
                     .before(iafTag("crackled_blocks"), 4)
                     // The crackled blocks tag omits gravel in this version.

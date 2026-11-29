@@ -1,0 +1,366 @@
+{
+  "comment": "EMC for survival loot and materials in Blood Magic 3.3.2-44.",
+  "groups": {
+    "reusable_blood_orbs": {
+      "comment": "Blood orbs are returned to the player. Account for the consumed ingredients only. The experience tome also consumes a book whose enchantments are discarded.",
+      "conversions": [
+        {
+          "output": "bloodmagic:alchemicalreactionchamber",
+          "ingredients": {
+            "#forge:stone": 3,
+            "#forge:storage_blocks/iron": 2,
+            "bloodmagic:infusedslate": 2,
+            "minecraft:furnace": 1
+          }
+        },
+        {
+          "output": "bloodmagic:accelerationrune",
+          "ingredients": {
+            "#forge:ingots/gold": 2,
+            "bloodmagic:demonslate": 1,
+            "bloodmagic:speedrune": 1,
+            "minecraft:bucket": 4
+          }
+        },
+        {
+          "output": "bloodmagic:bettercapacityrune",
+          "ingredients": {
+            "#forge:obsidian": 4,
+            "bloodmagic:altarcapacityrune": 1,
+            "bloodmagic:demonslate": 1,
+            "minecraft:bucket": 2
+          }
+        },
+        {
+          "output": "bloodmagic:blankrune",
+          "ingredients": {
+            "#forge:stone": 7,
+            "bloodmagic:blankslate": 1
+          }
+        },
+        {
+          "output": "bloodmagic:chargingrune",
+          "ingredients": {
+            "#forge:dusts/glowstone": 2,
+            "#forge:dusts/redstone": 4,
+            "bloodmagic:blankrune": 1,
+            "bloodmagic:demonslate": 1
+          }
+        },
+        {
+          "output": "bloodmagic:orbcapacityrune",
+          "ingredients": {
+            "#forge:stone": 4,
+            "bloodmagic:blankrune": 2
+          }
+        },
+        {
+          "output": "bloodmagic:sacrificerune",
+          "ingredients": {
+            "#forge:ingots/gold": 2,
+            "#forge:stone": 4,
+            "bloodmagic:blankrune": 1,
+            "bloodmagic:reinforcedslate": 1
+          }
+        },
+        {
+          "output": "bloodmagic:selfsacrificerune",
+          "ingredients": {
+            "#forge:stone": 4,
+            "bloodmagic:blankrune": 1,
+            "bloodmagic:reinforcedslate": 1,
+            "minecraft:glowstone_dust": 2
+          }
+        },
+        {
+          "output": "bloodmagic:experiencebook",
+          "ingredients": {
+            "#forge:ingots/gold": 2,
+            "#forge:storage_blocks/lapis": 1,
+            "#forge:string": 2,
+            "bloodmagic:infusedslate": 2,
+            "minecraft:book": 1
+          }
+        },
+        {
+          "output": "bloodmagic:incensealtar",
+          "ingredients": {
+            "#forge:cobblestone": 2,
+            "#forge:stone": 4,
+            "minecraft:charcoal": 1
+          }
+        },
+        {
+          "output": "bloodmagic:lavacrystal",
+          "ingredients": {
+            "#forge:gems/diamond": 1,
+            "#forge:glass": 2,
+            "#forge:obsidian": 2,
+            "minecraft:bucket": -3,
+            "minecraft:lava_bucket": 3
+          }
+        },
+        {
+          "output": "bloodmagic:stonebrickpath",
+          "ingredients": {
+            "#forge:stone": 4
+          },
+          "count": 4
+        },
+        {
+          "output": "bloodmagic:woodbrickpath",
+          "ingredients": {
+            "#minecraft:planks": 4
+          },
+          "count": 4
+        },
+        {
+          "output": "bloodmagic:wornstonebrickpath",
+          "ingredients": {
+            "bloodmagic:stonebrickpath": 4
+          },
+          "count": 4
+        },
+        {
+          "output": "bloodmagic:furnacecell_primitive",
+          "ingredients": {
+            "#forge:cobblestone": 6,
+            "#forge:storage_blocks/coal": 1,
+            "bloodmagic:blankslate": 1
+          }
+        },
+        {
+          "output": "bloodmagic:primitive_hydration_cell",
+          "ingredients": {
+            "#forge:cobblestone": 6,
+            "bloodmagic:blankslate": 1,
+            "minecraft:bucket": -1,
+            "minecraft:water_bucket": 1
+          }
+        },
+        {
+          "output": "bloodmagic:ritualtinkerer",
+          "ingredients": {
+            "#forge:glass": 2,
+            "#forge:ingots/gold": 2,
+            "bloodmagic:demonslate": 2
+          }
+        },
+        {
+          "output": "bloodmagic:ritualstone",
+          "ingredients": {
+            "#forge:obsidian": 4,
+            "bloodmagic:reinforcedslate": 4
+          },
+          "count": 4
+        },
+        {
+          "output": "bloodmagic:masterritualstone",
+          "ingredients": {
+            "#forge:obsidian": 4,
+            "bloodmagic:ritualstone": 4
+          }
+        }
+      ]
+    },
+    "alchemy": {
+      "comment": "Water sigils survive the recipe, flask transformations consume the original flask, and Hidden Knowledge does not retain the input enchantments.",
+      "conversions": [
+        {
+          "output": "bloodmagic:intermediatecuttingfluid",
+          "ingredients": {
+            "#forge:dusts/glowstone": 1,
+            "#forge:dusts/sulfur": 1,
+            "#forge:gunpowder": 1,
+            "bloodmagic:tauoil": 1,
+            "minecraft:sugar": 1
+          }
+        },
+        {
+          "output": "bloodmagic:advancedcuttingfluid",
+          "ingredients": {
+            "#forge:dusts/hellforged": 1,
+            "#forge:dusts/sulfur": 1,
+            "bloodmagic:saltpeter": 1,
+            "bloodmagic:tauoil": 1,
+            "minecraft:glow_berries": 1
+          }
+        },
+        {
+          "output": "bloodmagic:hidden_knowledge_anointment",
+          "ingredients": {
+            "#forge:crops/nether_wart": 1,
+            "bloodmagic:slate_vial": 1,
+            "minecraft:book": 1,
+            "minecraft:glass_bottle": 1
+          }
+        },
+        {
+          "output": "bloodmagic:hidden_knowledge_anointment_2",
+          "ingredients": {
+            "bloodmagic:hidden_knowledge_anointment": 1,
+            "bloodmagic:strong_tau": 1,
+            "minecraft:book": 1,
+            "minecraft:glass_bottle": 1
+          }
+        },
+        {
+          "output": "bloodmagic:hidden_knowledge_anointment_3",
+          "ingredients": {
+            "bloodmagic:hidden_knowledge_anointment": 1,
+            "bloodmagic:sand_hellforged": 1,
+            "bloodmagic:strong_tau": 1,
+            "minecraft:book": 1,
+            "minecraft:glow_berries": 1
+          }
+        },
+        {
+          "output": "bloodmagic:hidden_knowledge_anointment_l",
+          "ingredients": {
+            "bloodmagic:hidden_knowledge_anointment": 1,
+            "bloodmagic:tauoil": 1,
+            "minecraft:book": 1,
+            "minecraft:glass_bottle": 1
+          }
+        },
+        {
+          "output": "bloodmagic:hidden_knowledge_anointment_xl",
+          "ingredients": {
+            "bloodmagic:hidden_knowledge_anointment": 1,
+            "bloodmagic:sand_hellforged": 1,
+            "bloodmagic:tauoil": 1,
+            "minecraft:amethyst_shard": 1,
+            "minecraft:book": 1
+          }
+        },
+        {
+          "output": "bloodmagic:alchemy_flask_throwable",
+          "ingredients": {
+            "bloodmagic:alchemy_flask": 1,
+            "bloodmagic:simplecatalyst": 1,
+            "minecraft:gunpowder": 1
+          }
+        },
+        {
+          "output": "bloodmagic:alchemy_flask_lingering",
+          "ingredients": {
+            "bloodmagic:alchemy_flask": 1,
+            "bloodmagic:simplecatalyst": 1,
+            "minecraft:dragon_breath": 1
+          }
+        }
+      ]
+    },
+    "processed_metals": {
+      "comment": "Gravel and sand smelt to one finished metal. Most fragments can make two gravel or one gravel plus tiny dust. Ores and raw ores have no seed value.",
+      "conversions": [
+        {
+          "output": "bloodmagic:copperfragment",
+          "ingredients": {
+            "#forge:ingots/copper": 2
+          }
+        },
+        {
+          "output": "bloodmagic:coppergravel",
+          "ingredients": {
+            "#forge:ingots/copper": 1
+          }
+        },
+        {
+          "output": "bloodmagic:ironfragment",
+          "ingredients": {
+            "#forge:ingots/iron": 2
+          }
+        },
+        {
+          "output": "bloodmagic:irongravel",
+          "ingredients": {
+            "#forge:ingots/iron": 1
+          }
+        },
+        {
+          "output": "bloodmagic:goldfragment",
+          "ingredients": {
+            "#forge:ingots/gold": 2
+          }
+        },
+        {
+          "output": "bloodmagic:goldgravel",
+          "ingredients": {
+            "#forge:ingots/gold": 1
+          }
+        },
+        {
+          "output": "bloodmagic:fragment_netherite_scrap",
+          "ingredients": {
+            "minecraft:netherite_scrap": 2
+          }
+        },
+        {
+          "output": "bloodmagic:gravel_netherite_scrap",
+          "ingredients": {
+            "minecraft:netherite_scrap": 1
+          }
+        },
+        {
+          "output": "bloodmagic:demonitefragment",
+          "ingredients": {
+            "bloodmagic:ingot_hellforged": 1
+          }
+        },
+        {
+          "output": "bloodmagic:demonitegravel",
+          "ingredients": {
+            "bloodmagic:ingot_hellforged": 1
+          }
+        },
+        {
+          "output": "bloodmagic:sand_hellforged",
+          "ingredients": {
+            "bloodmagic:ingot_hellforged": 1
+          }
+        },
+        {
+          "output": "bloodmagic:sand_netherite",
+          "ingredients": {
+            "minecraft:netherite_scrap": 1
+          }
+        }
+      ]
+    }
+  },
+  "values": {
+    "before": {
+      "bloodmagic:corrupted_tinydust": 32,
+      "bloodmagic:dungeon_brick1": 2,
+      "bloodmagic:dungeon_brick2": 2,
+      "bloodmagic:dungeon_brick3": 2,
+      "bloodmagic:dungeon_brick_assorted": 2,
+      "bloodmagic:dungeon_brick_slab": 1,
+      "bloodmagic:dungeon_brick_stairs": 2,
+      "bloodmagic:dungeon_brick_wall": 2,
+      "bloodmagic:dungeon_eye": 256,
+      "bloodmagic:dungeon_pillar_cap": 2,
+      "bloodmagic:dungeon_pillar_center": 2,
+      "bloodmagic:dungeon_pillar_special": 2,
+      "bloodmagic:dungeon_polished": 2,
+      "bloodmagic:dungeon_polished_gate": 2,
+      "bloodmagic:dungeon_polished_stairs": 2,
+      "bloodmagic:dungeon_polished_wall": 2,
+      "bloodmagic:dungeon_smallbrick": 2,
+      "bloodmagic:dungeon_stone": 1,
+      "bloodmagic:dungeon_tile": 2,
+      "bloodmagic:dungeon_tile_slab": 1,
+      "bloodmagic:dungeon_tilespecial": 2,
+      "bloodmagic:ethereal_mimic": 256,
+      "bloodmagic:hellforgedparts": 2048,
+      "bloodmagic:ingot_hellforged": 4096,
+      "bloodmagic:mineentrancekey": 16384,
+      "bloodmagic:slate_ampoule": 32,
+      "bloodmagic:slate_vial": 1,
+      "bloodmagic:standardfillingagent": 256,
+      "bloodmagic:strong_tau": 128,
+      "bloodmagic:weak_tau": 16
+    }
+  }
+}

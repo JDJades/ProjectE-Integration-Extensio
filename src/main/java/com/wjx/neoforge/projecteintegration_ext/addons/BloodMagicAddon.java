@@ -66,7 +66,7 @@ public class BloodMagicAddon {
 
         @Override
         public boolean canHandle(RecipeType<?> recipeType) {
-            return recipeType == BloodMagicRecipeType.ALCHEMYTABLE;
+            return recipeType == BloodMagicRecipeType.ALCHEMYTABLE.get();
         }
     }
 
@@ -79,7 +79,7 @@ public class BloodMagicAddon {
 
         @Override
         public boolean canHandle(RecipeType<?> recipeType) {
-            return recipeType == BloodMagicRecipeType.ARRAY;
+            return recipeType == BloodMagicRecipeType.ARRAY.get();
         }
 
         @Override
@@ -134,7 +134,7 @@ public class BloodMagicAddon {
 
         @Override
         public boolean canHandle(RecipeType<?> recipeType) {
-            return recipeType == BloodMagicRecipeType.ALTAR;
+            return recipeType == BloodMagicRecipeType.ALTAR.get();
         }
 
         @Override
@@ -157,7 +157,7 @@ public class BloodMagicAddon {
 
         @Override
         public boolean canHandle(RecipeType<?> recipeType) {
-            return recipeType == BloodMagicRecipeType.TARTARICFORGE;
+            return recipeType == BloodMagicRecipeType.TARTARICFORGE.get();
         }
 
         // OOH, souls could have emc. Mine would probably be -1 because, no one want dat sh**.
