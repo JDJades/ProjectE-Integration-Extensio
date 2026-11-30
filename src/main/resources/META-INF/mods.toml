@@ -125,6 +125,11 @@ mandatory = false
 versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
+modId = "goety"
+mandatory = false
+versionRange = "(,0),[0,)"
+
+[[dependencies.${mod_id}]]
 modId = "iceandfire"
 mandatory = false
 # The original and Community Edition share this ID but use different version schemes.
@@ -164,6 +169,11 @@ versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "pneumaticcraft"
+mandatory = false
+versionRange = "(,0),[0,)"
+
+[[dependencies.${mod_id}]]
+modId = "tacz"
 mandatory = false
 versionRange = "(,0),[0,)"
 

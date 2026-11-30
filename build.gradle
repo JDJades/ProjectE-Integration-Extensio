@@ -41,6 +41,7 @@ minecraft {
 
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            args '--mixin.config', "${mod_id}.mixins.json"
 
             mods {
                 "${mod_id}" {
@@ -184,6 +185,7 @@ dependencies {
     implementation fg.deobf("curse.maven:extended-crafting-268387:${version_extendedcrafting}")
     implementation fg.deobf("curse.maven:farmers-delight-398521:${version_farmersdelight}")
     implementation fg.deobf("curse.maven:farming-for-blockheads-261924:${version_farmingforblockheads}")
+    compileOnly fg.deobf("curse.maven:goety-586095:${version_goety}")
     //implementation fg.deobf("curse.maven:ftb-industrial-contraptions-539097:${version_ftb_industrial_contraptions}")
     // Both editions register the same mod ID. Select only one for the development runtime.
     if (providers.gradleProperty('iceandfire_community').getOrElse('true').toBoolean()) {
@@ -217,6 +219,7 @@ dependencies {
     //implementation fg.deobf("com.teamcofh:thermal_integration:${mc_version}-${version_thermalintegration}")
     //implementation fg.deobf("com.teamcofh:thermal_locomotion:${mc_version}-${version_thermallocomotion}")
     //implementation fg.deobf("slimeknights.tconstruct:TConstruct:${version_tinkers}")
+    compileOnly fg.deobf("curse.maven:timeless-and-classics-zero-1028108:${version_tacz}")
     implementation fg.deobf("com.hrznstudio:titanium:${version_titanium}")
     implementation fg.deobf("curse.maven:touhou_little_maid-355044:${version_touhou_little_maid}")
     //implementation fg.deobf("curse.maven:woot-244049:${version_woot}")
@@ -248,7 +251,8 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'    : project.name,
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'MixinConfigs'            : "${mod_id}.mixins.json"
         ])
     }
 

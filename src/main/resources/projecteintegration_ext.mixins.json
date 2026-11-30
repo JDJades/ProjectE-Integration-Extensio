@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.wjx.neoforge.projecteintegration_ext.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "NBTManagerPersistentEMCMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
