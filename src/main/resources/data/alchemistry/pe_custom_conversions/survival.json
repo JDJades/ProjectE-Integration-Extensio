@@ -1,0 +1,29 @@
+{
+  "groups": {
+    "reactor_glass": {
+      "comment": "Estimate 16 reactor glass from 16 lead atoms and 16 silicon dioxide. A lead ingot supplies the lead, and one quartz supplies enough silicon dioxide both for the glass and for the oxygen in the lead oxide.",
+      "conversions": [
+        {
+          "count": 16,
+          "ingredients": {
+            "#forge:ingots/lead": 1,
+            "minecraft:quartz": 1
+          },
+          "output": "alchemistry:reactor_glass"
+        }
+      ]
+    },
+    "fission_core": {
+      "comment": "Use the expected survival material cost. Cobbled deepslate rolls twice with yttrium weight 1 of 76. The six yttrium ingots require 96 atoms in total.",
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:cobbled_deepslate": 3648,
+            "minecraft:blaze_rod": 3
+          },
+          "output": "alchemistry:fission_core"
+        }
+      ]
+    }
+  }
+}

@@ -28,6 +28,8 @@ import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSOutput;
 import moze_intel.projecte.api.data.CustomConversionBuilder;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
 import vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe;
@@ -36,6 +38,9 @@ import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
 import vectorwing.farmersdelight.common.tag.ForgeTags;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class FarmersDelightAddon {
     public static final String MODID = "farmersdelight";
 
@@ -43,8 +48,6 @@ public class FarmersDelightAddon {
         return "FarmersDelight" + name + "Mapper";
     }
 
-    // TODO: Cooking pot seems to implement special logic, figure out what this means
-    // Never played with this mod before.
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)
     public static class FDCookingPotMapper extends ARecipeTypeMapper<CookingPotRecipe> {
         @Override
@@ -55,6 +58,20 @@ public class FarmersDelightAddon {
         @Override
         public boolean canHandle(RecipeType<?> recipeType) {
             return recipeType == ModRecipeTypes.COOKING.get();
+        }
+
+        @Override
+        protected List<Ingredient> getIngredients(CookingPotRecipe recipe) {
+            ItemStack container = recipe.getOutputContainer();
+            if (container.isEmpty()) {
+                return super.getIngredients(recipe);
+            }
+
+            List<Ingredient> ingredients = new ArrayList<>(super.getIngredients(recipe));
+            ItemStack servingContainers = container.copy();
+            servingContainers.setCount(recipe.getResultItem(registryAccess).getCount());
+            ingredients.add(Ingredient.of(servingContainers));
+            return ingredients;
         }
     }
 

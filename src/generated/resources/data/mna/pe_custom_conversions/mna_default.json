@@ -2,8 +2,33 @@
   "comment": "Default conversions for Mana and Artifice",
   "values": {
     "before": {
+      "mna:astro_blade": 32768,
       "mna:chimerite_gem": 96,
-      "mna:vinteum_dust": 32
-    }
+      "mna:fluid_jug_infinite_lava": 16384,
+      "mna:guide_book": 128,
+      "mna:hat_fez": 256,
+      "mna:hat_large_witch": 256,
+      "mna:hat_styled_skull": 256,
+      "mna:hat_tall_cowboy": 256,
+      "mna:mark_of_the_council": 128,
+      "mna:mark_of_the_fey": 128,
+      "mna:mark_of_the_nether": 128,
+      "mna:mark_of_the_undead": 128,
+      "mna:mithions_magnificent_mbag": 16384,
+      "mna:pumpkin_staff": 4096,
+      "mna:runic_malus": 16384,
+      "mna:strange_record": 2048,
+      "mna:vinteum_dust": 32,
+      "mna:wand_clone": 4096
+    },
+    "conversion": [
+      {
+        "count": 2,
+        "ingredients": [
+          "minecraft:leather"
+        ],
+        "output": "mna:vellum"
+      }
+    ]
   }
 }

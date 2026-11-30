@@ -1,0 +1,57 @@
+{
+  "comment": "White rock and burnt glass require elemental infusion. Include the infusion cost so their slabs and panes have a positive whole EMC value at the original output counts.",
+  "values": {
+    "before": {
+      "elementalcraft:whiterock": 2,
+      "elementalcraft:burnt_glass": 3
+    }
+  },
+  "groups": {
+    "source_displacement": {
+      "comment": "The broken plate is the reusable body left after extracting a source. Its crafting materials exclude the pristine gem spent on extraction.",
+      "conversions": [
+        {
+          "ingredients": {
+            "elementalcraft:whiterock": 3,
+            "#forge:ingots/swift_alloy": 2,
+            "elementalcraft:purecrystal": 1
+          },
+          "output": "elementalcraft:broken_source_displacement_plate"
+        }
+      ]
+    },
+    "natural_source_seeds": {
+      "comment": "A natural seed consumes an artificial seed and one captured natural source. Use the matching pristine gem spent to refill the reusable displacement plate for the capture cost.",
+      "conversions": [
+        {
+          "ingredients": [
+            "elementalcraft:artificial_air_source_seed",
+            "#elementalcraft:gems/pristine_air"
+          ],
+          "output": "elementalcraft:natural_air_source_seed"
+        },
+        {
+          "ingredients": [
+            "elementalcraft:artificial_earth_source_seed",
+            "#elementalcraft:gems/pristine_earth"
+          ],
+          "output": "elementalcraft:natural_earth_source_seed"
+        },
+        {
+          "ingredients": [
+            "elementalcraft:artificial_fire_source_seed",
+            "#elementalcraft:gems/pristine_fire"
+          ],
+          "output": "elementalcraft:natural_fire_source_seed"
+        },
+        {
+          "ingredients": [
+            "elementalcraft:artificial_water_source_seed",
+            "#elementalcraft:gems/pristine_water"
+          ],
+          "output": "elementalcraft:natural_water_source_seed"
+        }
+      ]
+    }
+  }
+}

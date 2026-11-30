@@ -2,15 +2,48 @@
   "comment": "Default conversions for Natures Aura",
   "values": {
     "before": {
+      "naturesaura:aura_bloom": 4,
+      "naturesaura:aura_cactus": 8,
+      "naturesaura:aura_mushroom": 16,
+      "naturesaura:birth_spirit": 8,
+      "naturesaura:crimson_aura_mushroom": 8,
       "naturesaura:end_flower": 32,
-      "naturesaura:gold_leaf": 2
+      "naturesaura:gold_leaf": 2,
+      "naturesaura:infused_stone": 2,
+      "naturesaura:nether_grass": 2,
+      "naturesaura:nether_wart_mushroom": 64,
+      "naturesaura:warped_aura_mushroom": 8
     },
     "conversion": [
       {
         "ingredients": [
           "naturesaura:bottle_two_the_rebottling"
         ],
+        "output": "naturesaura:vacuum_bottle"
+      },
+      {
+        "ingredients": [
+          "naturesaura:bottle_two_the_rebottling"
+        ],
         "output": "naturesaura:aura_bottle"
+      },
+      {
+        "ingredients": [
+          "naturesaura:bottle_two_the_rebottling"
+        ],
+        "output": "naturesaura:aura_bottle{stored_type:\"naturesaura:overworld\"}"
+      },
+      {
+        "ingredients": [
+          "naturesaura:bottle_two_the_rebottling"
+        ],
+        "output": "naturesaura:aura_bottle{stored_type:\"naturesaura:nether\"}"
+      },
+      {
+        "ingredients": [
+          "naturesaura:bottle_two_the_rebottling"
+        ],
+        "output": "naturesaura:aura_bottle{stored_type:\"naturesaura:end\"}"
       }
     ]
   }

@@ -1,0 +1,57 @@
+{
+  "values": {
+    "before": {
+      "farmersdelight:sandy_shrub": 1
+    }
+  },
+  "groups": {
+    "composting": {
+      "comment": "Organic compost matures into rich soil in the world.",
+      "conversions": [
+        {
+          "ingredients": [
+            "farmersdelight:organic_compost"
+          ],
+          "output": "farmersdelight:rich_soil"
+        }
+      ]
+    },
+    "servings": {
+      "comment": "Each feast yields four servings. Serving each portion consumes one bowl.",
+      "conversions": [
+        {
+          "count": 4,
+          "ingredients": {
+            "farmersdelight:honey_glazed_ham_block": 1,
+            "minecraft:bowl": 4
+          },
+          "output": "farmersdelight:honey_glazed_ham"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "farmersdelight:roast_chicken_block": 1,
+            "minecraft:bowl": 4
+          },
+          "output": "farmersdelight:roast_chicken"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "farmersdelight:shepherds_pie_block": 1,
+            "minecraft:bowl": 4
+          },
+          "output": "farmersdelight:shepherds_pie"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "farmersdelight:stuffed_pumpkin_block": 1,
+            "minecraft:bowl": 4
+          },
+          "output": "farmersdelight:stuffed_pumpkin"
+        }
+      ]
+    }
+  }
+}

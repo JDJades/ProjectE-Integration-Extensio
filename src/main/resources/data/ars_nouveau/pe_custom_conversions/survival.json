@@ -1,0 +1,61 @@
+{
+  "comment": "Use vanilla berry and renewable tree crop values as references for Source Berries and Archwood pods.",
+  "values": {
+    "before": {
+      "ars_nouveau:sourceberry_bush": 16,
+      "ars_nouveau:bastion_pod": 32,
+      "ars_nouveau:bombegranate_pod": 32,
+      "ars_nouveau:frostaya_pod": 32,
+      "ars_nouveau:mendosteen_pod": 32
+    }
+  },
+  "groups": {
+    "awakening_charms": {
+      "comment": "Awakening yields one Bookwyrm Charm per Book and Quill offered. It creates one Amethyst Golem by consuming a budding amethyst, for which a regular amethyst block is the cost reference. Dispelling the golem yields its charm.",
+      "conversions": [
+        {
+          "ingredients": ["minecraft:writable_book"],
+          "output": "ars_nouveau:bookwyrm_charm"
+        },
+        {
+          "ingredients": ["ars_nouveau:ritual_awakening", "minecraft:amethyst_block"],
+          "output": "ars_nouveau:amethyst_golem_charm"
+        }
+      ]
+    },
+    "firework_glyphs": {
+      "comment": "A basic firework star consumes one gunpowder and one dye. Use a red star as the ingredient cost without assigning the firework variant an EMC value.",
+      "conversions": [
+        {
+          "ingredients": [
+            "minecraft:gunpowder",
+            "#forge:dyes/red"
+          ],
+          "output": "FAKE|basic_red_firework_star"
+        },
+        {
+          "ingredients": [
+            "FAKE|basic_red_firework_star"
+          ],
+          "output": "ars_nouveau:glyph_aoe"
+        },
+        {
+          "ingredients": {
+            "FAKE|basic_red_firework_star": 1,
+            "ars_nouveau:fire_essence": 1,
+            "minecraft:firework_rocket": 2
+          },
+          "output": "ars_nouveau:glyph_firework"
+        },
+        {
+          "ingredients": {
+            "FAKE|basic_red_firework_star": 1,
+            "ars_nouveau:manipulation_essence": 1,
+            "minecraft:tnt": 5
+          },
+          "output": "ars_nouveau:burst"
+        }
+      ]
+    }
+  }
+}

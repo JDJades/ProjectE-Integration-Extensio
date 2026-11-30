@@ -1,0 +1,243 @@
+{
+  "values": {
+    "before": {
+      "immersiveengineering:seed": 16,
+      "#forge:dusts/saltpeter": 8
+    }
+  },
+  "groups": {
+    "fluid_processing": {
+      "comment": "Use fermenter, squeezer, refinery and mixer yields. Silver plate and saltpeter serve as reusable catalysts in the refinery.",
+      "conversions": [
+        {
+          "count": 100,
+          "ingredients": [
+            "minecraft:glow_berries"
+          ],
+          "output": "FLUID|immersiveengineering:ethanol"
+        },
+        {
+          "count": 120,
+          "ingredients": [
+            "immersiveengineering:seed"
+          ],
+          "output": "FLUID|immersiveengineering:plantoil"
+        },
+        {
+          "count": 8,
+          "ingredients": {
+            "FLUID|immersiveengineering:ethanol": 8
+          },
+          "output": "FLUID|immersiveengineering:acetaldehyde"
+        },
+        {
+          "count": 8,
+          "ingredients": {
+            "FLUID|immersiveengineering:acetaldehyde": 12,
+            "FLUID|immersiveengineering:creosote": 8
+          },
+          "output": "FLUID|immersiveengineering:phenolic_resin"
+        },
+        {
+          "count": 16,
+          "ingredients": {
+            "FLUID|immersiveengineering:plantoil": 8,
+            "FLUID|immersiveengineering:ethanol": 8
+          },
+          "output": "FLUID|immersiveengineering:biodiesel"
+        },
+        {
+          "count": 500,
+          "ingredients": {
+            "FLUID|#minecraft:water": 500,
+            "#forge:sand": 2,
+            "#forge:gravel": 1,
+            "#forge:clay": 1
+          },
+          "output": "FLUID|immersiveengineering:concrete"
+        },
+        {
+          "count": 500,
+          "ingredients": {
+            "FLUID|immersiveengineering:ethanol": 500,
+            "#forge:dusts/sulfur": 1,
+            "#forge:dusts/copper": 1
+          },
+          "output": "FLUID|immersiveengineering:herbicide"
+        }
+      ]
+    },
+    "filled_buckets": {
+      "comment": "Fill one empty bucket with 1000 mB of fluid.",
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|immersiveengineering:acetaldehyde": 1000
+          },
+          "output": "immersiveengineering:acetaldehyde_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|immersiveengineering:biodiesel": 1000
+          },
+          "output": "immersiveengineering:biodiesel_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|immersiveengineering:concrete": 1000
+          },
+          "output": "immersiveengineering:concrete_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|immersiveengineering:creosote": 1000
+          },
+          "output": "immersiveengineering:creosote_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|immersiveengineering:ethanol": 1000
+          },
+          "output": "immersiveengineering:ethanol_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|immersiveengineering:herbicide": 1000
+          },
+          "output": "immersiveengineering:herbicide_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|immersiveengineering:phenolic_resin": 1000
+          },
+          "output": "immersiveengineering:phenolic_resin_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|immersiveengineering:plantoil": 1000
+          },
+          "output": "immersiveengineering:plantoil_bucket"
+        }
+      ]
+    },
+    "bottling": {
+      "comment": "The bottling machine returns the mold. Include the resin or plant oil and other consumed materials.",
+      "conversions": [
+        {
+          "count": 4,
+          "ingredients": {
+            "FLUID|immersiveengineering:phenolic_resin": 4000
+          },
+          "output": "immersiveengineering:duroplast"
+        },
+        {
+          "ingredients": {
+            "FLUID|immersiveengineering:phenolic_resin": 250
+          },
+          "output": "immersiveengineering:plate_duroplast"
+        },
+        {
+          "count": 2,
+          "ingredients": {
+            "FLUID|immersiveengineering:phenolic_resin": 250,
+            "#forge:nuggets/copper": 3
+          },
+          "output": "immersiveengineering:empty_shell"
+        },
+        {
+          "ingredients": {
+            "FLUID|immersiveengineering:plantoil": 125,
+            "#forge:fabric_hemp": 1
+          },
+          "output": "immersiveengineering:ersatz_leather"
+        },
+        {
+          "ingredients": {
+            "FLUID|immersiveengineering:phenolic_resin": 500,
+            "#forge:dusts/aluminum": 6,
+            "#forge:fiber_hemp": 8
+          },
+          "output": "immersiveengineering:grindingdisk"
+        }
+      ]
+    },
+    "molds": {
+      "comment": "Each metal press mold takes three steel plates and a reusable wirecutter.",
+      "conversions": [
+        {
+          "ingredients": {
+            "#forge:plates/steel": 3
+          },
+          "output": "immersiveengineering:mold_bullet_casing"
+        },
+        {
+          "ingredients": {
+            "#forge:plates/steel": 3
+          },
+          "output": "immersiveengineering:mold_gear"
+        },
+        {
+          "ingredients": {
+            "#forge:plates/steel": 3
+          },
+          "output": "immersiveengineering:mold_packing_4"
+        },
+        {
+          "ingredients": {
+            "#forge:plates/steel": 3
+          },
+          "output": "immersiveengineering:mold_packing_9"
+        },
+        {
+          "ingredients": {
+            "#forge:plates/steel": 3
+          },
+          "output": "immersiveengineering:mold_plate"
+        },
+        {
+          "ingredients": {
+            "#forge:plates/steel": 3
+          },
+          "output": "immersiveengineering:mold_rod"
+        },
+        {
+          "ingredients": {
+            "#forge:plates/steel": 3
+          },
+          "output": "immersiveengineering:mold_unpacking"
+        },
+        {
+          "ingredients": {
+            "#forge:plates/steel": 3
+          },
+          "output": "immersiveengineering:mold_wire"
+        }
+      ]
+    },
+    "graphite": {
+      "comment": "The squeezer compresses eight coke dust into one HOP graphite dust. The blueprint assembles a fresh graphite electrode from four ingots.",
+      "conversions": [
+        {
+          "ingredients": {
+            "#forge:dusts/coal_coke": 8
+          },
+          "output": "immersiveengineering:dust_hop_graphite"
+        },
+        {
+          "ingredients": {
+            "#forge:ingots/hop_graphite": 4
+          },
+          "output": "immersiveengineering:graphite_electrode{graphDmg:0}"
+        }
+      ]
+    }
+  }
+}

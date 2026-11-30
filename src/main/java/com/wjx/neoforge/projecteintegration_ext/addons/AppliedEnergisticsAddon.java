@@ -24,11 +24,14 @@ package com.wjx.neoforge.projecteintegration_ext.addons;
 
 import appeng.api.ids.AEBlockIds;
 import appeng.api.ids.AEItemIds;
+import appeng.recipes.handlers.ChargerRecipe;
 import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipe;
+import appeng.recipes.transform.TransformRecipe;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.AConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSOutput;
 import moze_intel.projecte.api.data.CustomConversionBuilder;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
 import net.minecraft.world.item.Item;
@@ -88,6 +91,38 @@ public class AppliedEnergisticsAddon {
                 return Collections.singletonList(recipe.getMiddleInput());
             }
             return super.getIngredients(recipe);
+        }
+    }
+
+    @RecipeTypeMapper(requiredMods = MODID, priority = 1)
+    public static class AEChargerMapper extends ARecipeTypeMapper<ChargerRecipe> {
+        @Override
+        public String getName() {
+            return NAME("Charger");
+        }
+
+        @Override
+        public boolean canHandle(RecipeType<?> recipeType) {
+            return recipeType == ChargerRecipe.TYPE;
+        }
+    }
+
+    @RecipeTypeMapper(requiredMods = MODID, priority = 1)
+    public static class AETransformMapper extends ARecipeTypeMapper<TransformRecipe> {
+        @Override
+        public String getName() {
+            return NAME("Transform");
+        }
+
+        @Override
+        public boolean canHandle(RecipeType<?> recipeType) {
+            return recipeType == TransformRecipe.TYPE;
+        }
+
+        @Override
+        public NSSOutput getOutput(TransformRecipe recipe) {
+            // Explosion transformations stamp matching IDs on the resulting quantum singularities.
+            return recipe.circumstance.isFluid() ? super.getOutput(recipe) : NSSOutput.EMPTY;
         }
     }
 

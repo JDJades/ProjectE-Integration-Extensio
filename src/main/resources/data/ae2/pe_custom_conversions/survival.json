@@ -1,0 +1,91 @@
+{
+  "comment": "The condenser can use renewable water. Use the minimum positive EMC for a matter ball and scale the singularity by the 256 to 256000 condensation ratio.",
+  "values": {
+    "before": {
+      "ae2:matter_ball": 1,
+      "ae2:singularity": 1000
+    }
+  },
+  "groups": {
+    "cable_anchor": {
+      "comment": "One metal ingot makes four anchors with a reusable cutting knife.",
+      "conversions": [
+        {
+          "count": 4,
+          "ingredients": [
+            "#ae2:metal_ingots"
+          ],
+          "output": "ae2:cable_anchor"
+        }
+      ]
+    },
+    "quartz_growth": {
+      "comment": "A Certus bud below full growth drops one dust without Silk Touch. A mature cluster can drop up to seven crystals with Fortune III.",
+      "conversions": [
+        {
+          "ingredients": [
+            "ae2:certus_quartz_dust"
+          ],
+          "output": "ae2:small_quartz_bud"
+        },
+        {
+          "ingredients": [
+            "ae2:certus_quartz_dust"
+          ],
+          "output": "ae2:medium_quartz_bud"
+        },
+        {
+          "ingredients": [
+            "ae2:certus_quartz_dust"
+          ],
+          "output": "ae2:large_quartz_bud"
+        },
+        {
+          "ingredients": {
+          "ae2:certus_quartz_crystal": 7
+          },
+          "output": "ae2:quartz_cluster"
+        }
+      ]
+    },
+    "p2p_tunnels": {
+      "comment": "Attunement changes an ME tunnel to another type without consuming the trigger item.",
+      "conversions": [
+        {
+          "ingredients": ["ae2:me_p2p_tunnel"],
+          "output": "ae2:fe_p2p_tunnel"
+        },
+        {
+          "ingredients": ["ae2:me_p2p_tunnel"],
+          "output": "ae2:fluid_p2p_tunnel"
+        },
+        {
+          "ingredients": ["ae2:me_p2p_tunnel"],
+          "output": "ae2:item_p2p_tunnel"
+        },
+        {
+          "ingredients": ["ae2:me_p2p_tunnel"],
+          "output": "ae2:light_p2p_tunnel"
+        },
+        {
+          "ingredients": ["ae2:me_p2p_tunnel"],
+          "output": "ae2:redstone_p2p_tunnel"
+        }
+      ]
+    },
+    "mysterious_cube": {
+      "comment": "The cube drops itself with Silk Touch or all four Inscriber presses without Silk Touch.",
+      "conversions": [
+        {
+          "ingredients": [
+            "ae2:calculation_processor_press",
+            "ae2:engineering_processor_press",
+            "ae2:logic_processor_press",
+            "ae2:silicon_press"
+          ],
+          "output": "ae2:mysterious_cube"
+        }
+      ]
+    }
+  }
+}

@@ -38,6 +38,7 @@ import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvide
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
 import moze_intel.projecte.api.data.CustomConversionBuilder;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
+import moze_intel.projecte.api.nss.NSSItem;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -150,20 +151,20 @@ public class ManaAndArtificeAddon {
     }
 
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)
-    public static class MAARunescribingRecipeMapper extends ARecipeTypeMapper<RunescribingRecipe> {
+    public static class MAARunePatternRecipeMapper extends ARecipeTypeMapper<RunescribingRecipe> {
         @Override
         public String getName() {
-            return NAME("Runescribing");
-        }
-
-        @Override
-        public boolean isAvailable() {
-            return false;
+            return NAME("RunePattern");
         }
 
         @Override
         public boolean canHandle(RecipeType<?> iRecipeType) {
             return iRecipeType == RecipeInit.RUNESCRIBING_TYPE.get();
+        }
+
+        @Override
+        protected List<Ingredient> getIngredients(RunescribingRecipe recipe) {
+            return List.of(Ingredient.of(ItemInit.RUNE_PATTERN.get()));
         }
     }
 
@@ -194,7 +195,26 @@ public class ManaAndArtificeAddon {
         public void convert(CustomConversionBuilder builder) {
             builder.comment("Default conversions for Mana and Artifice")
                     .before(ItemInit.VINTEUM_DUST.get(), 32)
-                    .before(ItemInit.CHIMERITE_GEM.get(), 96);
+                    .before(ItemInit.CHIMERITE_GEM.get(), 96)
+                    // Faction mob drops and structure or boss loot.
+                    .before(ItemInit.MARK_OF_THE_COUNCIL.get(), 128)
+                    .before(ItemInit.MARK_OF_THE_FEY.get(), 128)
+                    .before(ItemInit.MARK_OF_THE_NETHER.get(), 128)
+                    .before(ItemInit.MARK_OF_THE_UNDEAD.get(), 128)
+                    .before(ItemInit.GUIDE_BOOK.get(), 128)
+                    .before(ItemInit.HAT_FEZ.get(), 256)
+                    .before(ItemInit.HAT_LARGE_WITCH.get(), 256)
+                    .before(ItemInit.HAT_STYLED_SKULL.get(), 256)
+                    .before(ItemInit.HAT_TALL_COWBOY.get(), 256)
+                    .before(ItemInit.DANCE_MIX.get(), 2048)
+                    .before(ItemInit.WAND_CLONE.get(), 4096)
+                    .before(NSSItem.createItem(new ResourceLocation(MODID, "pumpkin_staff")), 4096)
+                    .before(ItemInit.FLUID_JUG_INFINITE_LAVA.get(), 16384)
+                    .before(ItemInit.MITHIONS_MAGNIFICENT_MBAG.get(), 16384)
+                    .before(NSSItem.createItem(ItemInit.RUNIC_MALUS.getId()), 16384)
+                    .before(ItemInit.ASTRO_BLADE.get(), 32768)
+                    // A leather processed in a water cauldron yields two sheets.
+                    .conversion(ItemInit.VELLUM.get(), 2).ingredient(Items.LEATHER).end();
         }
     }
 

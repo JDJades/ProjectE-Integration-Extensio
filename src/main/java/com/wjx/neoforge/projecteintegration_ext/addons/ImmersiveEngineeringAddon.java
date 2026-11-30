@@ -72,6 +72,30 @@ public class ImmersiveEngineeringAddon {
     }
 
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)
+    public static class IEBlueprintMapper extends SizedInputMapper<BlueprintCraftingRecipe> {
+        @Override
+        public String getName() {
+            return NAME("Blueprint");
+        }
+
+        @Override
+        public boolean canHandle(RecipeType<?> recipeType) {
+            return recipeType == IERecipeTypes.BLUEPRINT.get();
+        }
+
+        @Override
+        protected List<IngredientWithSize> getSizedIngredients(BlueprintCraftingRecipe recipe) {
+            return List.of(recipe.inputs);
+        }
+
+        @Override
+        public NSSOutput getOutput(BlueprintCraftingRecipe recipe) {
+            ItemStack output = recipe.output.get();
+            return output.hasTag() ? NSSOutput.EMPTY : new NSSOutput(output);
+        }
+    }
+
+    @RecipeTypeMapper(requiredMods = MODID, priority = 1)
     public static class IEAlloyMapper extends SizedInputMapper<AlloyRecipe> {
         @Override
         public String getName() {
@@ -307,7 +331,6 @@ public class ImmersiveEngineeringAddon {
     }
 
         /*
-        BlueprintCraftingRecipe
         BottlingMachineRecipe
         FermenterRecipe
         RefineryRecipe

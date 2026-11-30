@@ -1,10 +1,36 @@
 {
-  "comment": "Default conversions for Occultism",
+  "comment": "Default conversions for Occultism. Datura seeds are obtained from grass and the fruit is a renewable crop, priced like wheat seeds and wheat. The dragon head comes from End ships and is consumed by the tier 4 storage stabilizer ritual. Iesnium is rounded down to an exact multiple of nine for its nugget recipe.",
+  "groups": {
+    "metal_dusts": {
+      "comment": "Grinding ingots produces one dust without a crusher tier multiplier. Occultism's dusts have their ingots' value even when the output tag resolves to another mod's dust.",
+      "conversions": [
+        {
+          "output": "occultism:copper_dust",
+          "ingredients": ["#forge:ingots/copper"]
+        },
+        {
+          "output": "occultism:gold_dust",
+          "ingredients": ["#forge:ingots/gold"]
+        },
+        {
+          "output": "occultism:iron_dust",
+          "ingredients": ["#forge:ingots/iron"]
+        },
+        {
+          "output": "occultism:silver_dust",
+          "ingredients": ["#forge:ingots/silver"]
+        }
+      ]
+    }
+  },
   "values": {
     "before": {
       "occultism:tallow": 16,
       "occultism:afrit_essence": 64,
-      "#forge:ingots/iesnium": 512
+      "#forge:ingots/iesnium": 504,
+      "occultism:datura_seeds": 16,
+      "occultism:datura": 24,
+      "minecraft:dragon_head": 4096
     }
   }
 }

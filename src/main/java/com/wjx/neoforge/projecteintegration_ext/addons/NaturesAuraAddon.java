@@ -25,6 +25,7 @@ package com.wjx.neoforge.projecteintegration_ext.addons;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.AConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSOutput;
 import de.ellpeck.naturesaura.blocks.ModBlocks;
 import de.ellpeck.naturesaura.items.ModItems;
 import de.ellpeck.naturesaura.recipes.AltarRecipe;
@@ -33,6 +34,9 @@ import de.ellpeck.naturesaura.recipes.OfferingRecipe;
 import de.ellpeck.naturesaura.recipes.TreeRitualRecipe;
 import moze_intel.projecte.api.data.CustomConversionBuilder;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
+import moze_intel.projecte.api.nss.NSSItem;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 
@@ -49,6 +53,8 @@ public class NaturesAuraAddon {
 
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)
     public static class NAAltarMapper extends ARecipeTypeMapper<AltarRecipe> {
+        private static final ResourceLocation INFUSED_STONE_RECIPE = new ResourceLocation(MODID, "altar/infused_stone");
+
         @Override
         public String getName() {
             return NAME("Altar");
@@ -57,6 +63,15 @@ public class NaturesAuraAddon {
         @Override
         public boolean canHandle(RecipeType<?> recipeType) {
             return recipeType == ModRecipes.ALTAR_TYPE;
+        }
+
+        @Override
+        public NSSOutput getOutput(AltarRecipe recipe) {
+            if (recipe.getId().equals(INFUSED_STONE_RECIPE) && recipe.output.is(ModBlocks.INFUSED_STONE.asItem())) {
+                // The default stone price includes the aura infusion.
+                return NSSOutput.EMPTY;
+            }
+            return super.getOutput(recipe);
         }
 
         @Override
@@ -97,8 +112,7 @@ public class NaturesAuraAddon {
         }
 
         @Override
-        protected List<Ingredient> getIngredients(TreeRitualRecipe recipe) { // TODO: Token of ____ seems to be broken...
-            // TODO: Find out why tokens are being trash, I suspect it the the aura bottles not playing nice!
+        protected List<Ingredient> getIngredients(TreeRitualRecipe recipe) {
             ArrayList<Ingredient> ingredients = new ArrayList<>(recipe.ingredients.length + 17);
             ingredients.add(recipe.saplingType);
             ingredients.addAll(List.of(recipe.ingredients));
@@ -114,7 +128,24 @@ public class NaturesAuraAddon {
             builder.comment("Default conversions for Natures Aura")
                     .before(ModItems.GOLD_LEAF, 2)
                     .before(ModBlocks.END_FLOWER, 32)
+                    .before(ModItems.BIRTH_SPIRIT, 8)
+                    .before(ModBlocks.AURA_BLOOM, 4)
+                    .before(ModBlocks.AURA_CACTUS, 8)
+                    .before(ModBlocks.AURA_MUSHROOM, 16)
+                    .before(ModBlocks.CRIMSON_AURA_MUSHROOM, 8)
+                    .before(ModBlocks.WARPED_AURA_MUSHROOM, 8)
+                    .before(ModBlocks.NETHER_GRASS, 2)
+                    .before(ModBlocks.NETHER_WART_MUSHROOM, 64)
+                    .before(ModBlocks.INFUSED_STONE, 2)
+                    .conversion(ModItems.VACUUM_BOTTLE).ingredient(ModItems.BOTTLE_TWO_THE_REBOTTLING).end()
                     .conversion(ModItems.AURA_BOTTLE).ingredient(ModItems.BOTTLE_TWO_THE_REBOTTLING).end();
+
+            for (String dimension : List.of("overworld", "nether", "end")) {
+                CompoundTag bottleTag = new CompoundTag();
+                bottleTag.putString("stored_type", MODID + ":" + dimension);
+                builder.conversion(NSSItem.createItem(ModItems.AURA_BOTTLE, bottleTag), 1)
+                        .ingredient(ModItems.BOTTLE_TWO_THE_REBOTTLING).end();
+            }
         }
     }
 }

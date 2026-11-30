@@ -22,14 +22,21 @@
 
 package com.wjx.neoforge.projecteintegration_ext.addons;
 
+import com.klikli_dev.occultism.common.item.spirit.BookOfCallingItem;
 import com.klikli_dev.occultism.crafting.recipe.CrushingRecipe;
 import com.klikli_dev.occultism.crafting.recipe.RitualRecipe;
 import com.klikli_dev.occultism.crafting.recipe.SpiritFireRecipe;
 import com.klikli_dev.occultism.crafting.recipe.SpiritTradeRecipe;
 import com.klikli_dev.occultism.registry.OccultismRecipes;
+import com.klikli_dev.occultism.registry.OccultismRituals;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class OccultismAddon {
     public static final String MODID = "occultism";
@@ -74,6 +81,30 @@ public class OccultismAddon {
         @Override
         public boolean canHandle(RecipeType<?> recipeType) {
             return recipeType == OccultismRecipes.RITUAL_TYPE.get();
+        }
+
+        @Override
+        public boolean convertRecipe(RitualRecipe recipe) {
+            ResourceLocation ritualType = recipe.getRitualType();
+            boolean craftsItem = OccultismRituals.CRAFT_RITUAL.getId().equals(ritualType)
+                    || OccultismRituals.CRAFT_WITH_SPIRIT_NAME_RITUAL.getId().equals(ritualType);
+            boolean createsCallingBook = OccultismRituals.SUMMON_SPIRIT_WITH_JOB_RITUAL.getId().equals(ritualType)
+                    && recipe.getResultItem(registryAccess).getItem() instanceof BookOfCallingItem;
+            // Summon displays can show an entity or its loot without crafting that item.
+            if ((!craftsItem && !createsCallingBook) || recipe.requiresSacrifice() || recipe.requiresItemUse()) {
+                return false;
+            }
+            return super.convertRecipe(recipe);
+        }
+
+        @Override
+        protected List<Ingredient> getIngredients(RitualRecipe recipe) {
+            List<Ingredient> ingredients = new ArrayList<>(recipe.getIngredients());
+            // Crafting and summoning a spirit with a calling book consume the activation item.
+            if (!recipe.getActivationItem().isEmpty()) {
+                ingredients.add(recipe.getActivationItem());
+            }
+            return ingredients;
         }
     }
 

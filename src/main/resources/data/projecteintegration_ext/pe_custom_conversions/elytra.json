@@ -1,0 +1,8 @@
+{
+  "comment": "Elytra are obtained from End ships. Use the same treasure tier as the heart of the sea.",
+  "values": {
+    "before": {
+      "minecraft:elytra": 32768
+    }
+  }
+}

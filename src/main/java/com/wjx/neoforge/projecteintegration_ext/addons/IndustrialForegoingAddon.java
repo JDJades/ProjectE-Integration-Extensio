@@ -22,10 +22,13 @@
 
 package com.wjx.neoforge.projecteintegration_ext.addons;
 
+import com.buuz135.industrial.item.addon.RangeAddonItem;
+import com.buuz135.industrial.item.infinity.ItemInfinity;
 import com.buuz135.industrial.module.ModuleCore;
 import com.buuz135.industrial.recipe.CrusherRecipe;
 import com.buuz135.industrial.recipe.DissolutionChamberRecipe;
 import com.buuz135.industrial.recipe.StoneWorkGenerateRecipe;
+import com.hrznstudio.titanium.item.AugmentWrapper;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.AConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
@@ -95,6 +98,10 @@ public class IndustrialForegoingAddon {
         @Override
         public NSSOutput getOutput(DissolutionChamberRecipe recipe) {
             if (!recipe.output.isEmpty() && (recipe.outputFluid == null || recipe.outputFluid.isEmpty())) {
+                if (recipe.output.getItem() instanceof ItemInfinity && recipe.output.hasTag()) {
+                    // Keep the factory's empty tool and let ProjectE fall back to its base price for other states.
+                    return mapOutput(recipe.output, new ItemStack(recipe.output.getItem(), recipe.output.getCount()));
+                }
                 return super.getOutput(recipe);
             }
             return mapOutputs(recipe.output, recipe.outputFluid);
@@ -119,6 +126,17 @@ public class IndustrialForegoingAddon {
         protected List<Ingredient> getIngredients(DissolutionChamberRecipe recipe) {
             ArrayList<Ingredient> list = new ArrayList<>(recipe.input.length);
             for (Ingredient.Value input : recipe.input) {
+                if (recipe.output.getItem() instanceof ItemInfinity && input instanceof Ingredient.ItemValue
+                        && input.getItems().size() == 1) {
+                    ItemStack stack = input.getItems().iterator().next();
+                    if (stack.is(ModuleCore.RANGE_ADDONS[11].get()) && !stack.hasTag()) {
+                        // Infinity recipes name the item, while the chamber produces the tagged augment.
+                        ItemStack rangeAddon = stack.copy();
+                        AugmentWrapper.setType(rangeAddon, RangeAddonItem.RANGE, 11);
+                        list.add(Ingredient.of(rangeAddon));
+                        continue;
+                    }
+                }
                 list.add(Ingredient.of(input.getItems().stream()));
             }
             return list;
