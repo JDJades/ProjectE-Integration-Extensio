@@ -24,8 +24,10 @@ package com.wjx.neoforge.projecteintegration_ext.addons;
 
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.AConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvider;
+import com.thevortex.allthemodium.registry.ItemRegistry;
 import com.thevortex.allthemodium.registry.ModRegistry;
 import moze_intel.projecte.api.data.CustomConversionBuilder;
+import net.minecraft.world.item.Items;
 
 public class AllTheModiumAddon {
     @ConversionProvider("allthemodium")
@@ -34,9 +36,40 @@ public class AllTheModiumAddon {
         public void convert(CustomConversionBuilder builder) {
             builder.comment("Default conversions for Allthemodium")
                     .before(ModRegistry.ALLTHEMODIUM_INGOT.get(), 122800)
+                    // Use whole nugget values for the two new metal tiers.
+                    .before(ModRegistry.VIBRANIUM_INGOT.get(), 245_700)
+                    .before(ModRegistry.UNOBTAINIUM_INGOT.get(), 491_400)
                     .before(ModRegistry.ANCIENT_CAVEVINES_PLANT_.get(), 16)
                     .before(ModRegistry.ANCIENT_SOULBERRY.get(), 16)
-                    .before(ModRegistry.ANCIENT_STONE.get(), 8);
+                    .before(ModRegistry.ANCIENT_STONE.get(), 8)
+                    .before(ModRegistry.ANCIENT_DIRT.get(), 1)
+                    .before(ModRegistry.ANCIENT_GRASS.get(), 1)
+                    .before(ModRegistry.ANCIENT_LEAVES.get(), 1)
+                    .before(ModRegistry.DEMONIC_LEAVES.get(), 1)
+                    .before(ModRegistry.SOUL_LEAVES.get(), 1)
+                    .before(ModRegistry.PIGLICH_HEART.get(), 65_536);
+
+            builder.group("template_copying")
+                    .comment("Copying yields one extra template for seven ingots and one block.")
+                    .conversion(ModRegistry.ATM_SMITHING.get())
+                    .ingredient(Items.NETHERITE_INGOT, 7).ingredient(Items.DEEPSLATE).end()
+                    .conversion(ModRegistry.VIB_SMITHING.get())
+                    .ingredient(ModRegistry.ALLTHEMODIUM_INGOT.get(), 7).ingredient(ModRegistry.ANCIENT_STONE.get()).end()
+                    .conversion(ModRegistry.UNO_SMITHING.get())
+                    .ingredient(ModRegistry.VIBRANIUM_INGOT.get(), 7).ingredient(Items.END_STONE).end();
+
+            builder.group("hammered_stone_bricks")
+                    .comment("The ore hammer returns with reduced durability. Use the value of the consumed brick.")
+                    .conversion(ModRegistry.ANCIENT_CRACKED_STONE_BRICKS.get())
+                    .ingredient(ModRegistry.ANCIENT_STONE_BRICKS.get()).end()
+                    .conversion(ModRegistry.ANCIENT_CHISELED_STONE_BRICKS.get())
+                    .ingredient(ModRegistry.ANCIENT_CRACKED_STONE_BRICKS.get()).end();
+
+            builder.group("material_equivalents")
+                    .comment("Each dust smelts into one ingot. A soul lava bucket has the value of a lava bucket.")
+                    .conversion(ModRegistry.VIBRANIUM_DUST.get()).ingredient(ModRegistry.VIBRANIUM_INGOT.get()).end()
+                    .conversion(ModRegistry.UNOBTAINIUM_DUST.get()).ingredient(ModRegistry.UNOBTAINIUM_INGOT.get()).end()
+                    .conversion(ItemRegistry.SOUL_LAVA_BUCKET.get()).ingredient(Items.LAVA_BUCKET).end();
         }
     }
 }

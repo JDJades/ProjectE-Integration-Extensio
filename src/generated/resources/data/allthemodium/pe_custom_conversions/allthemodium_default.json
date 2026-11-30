@@ -1,11 +1,87 @@
 {
   "comment": "Default conversions for Allthemodium",
+  "groups": {
+    "hammered_stone_bricks": {
+      "comment": "The ore hammer returns with reduced durability. Use the value of the consumed brick.",
+      "conversions": [
+        {
+          "ingredients": [
+            "allthemodium:ancient_stone_bricks"
+          ],
+          "output": "allthemodium:ancient_cracked_stone_bricks"
+        },
+        {
+          "ingredients": [
+            "allthemodium:ancient_cracked_stone_bricks"
+          ],
+          "output": "allthemodium:ancient_chiseled_stone_bricks"
+        }
+      ]
+    },
+    "material_equivalents": {
+      "comment": "Each dust smelts into one ingot. A soul lava bucket has the value of a lava bucket.",
+      "conversions": [
+        {
+          "ingredients": [
+            "allthemodium:vibranium_ingot"
+          ],
+          "output": "allthemodium:vibranium_dust"
+        },
+        {
+          "ingredients": [
+            "allthemodium:unobtainium_ingot"
+          ],
+          "output": "allthemodium:unobtainium_dust"
+        },
+        {
+          "ingredients": [
+            "minecraft:lava_bucket"
+          ],
+          "output": "allthemodium:soul_lava_bucket"
+        }
+      ]
+    },
+    "template_copying": {
+      "comment": "Copying yields one extra template for seven ingots and one block.",
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:deepslate": 1,
+            "minecraft:netherite_ingot": 7
+          },
+          "output": "allthemodium:allthemodium_upgrade_smithing_template"
+        },
+        {
+          "ingredients": {
+            "allthemodium:allthemodium_ingot": 7,
+            "allthemodium:ancient_stone": 1
+          },
+          "output": "allthemodium:vibranium_upgrade_smithing_template"
+        },
+        {
+          "ingredients": {
+            "allthemodium:vibranium_ingot": 7,
+            "minecraft:end_stone": 1
+          },
+          "output": "allthemodium:unobtainium_upgrade_smithing_template"
+        }
+      ]
+    }
+  },
   "values": {
     "before": {
       "allthemodium:allthemodium_ingot": 122800,
       "allthemodium:ancient_cavevines_plant": 16,
+      "allthemodium:ancient_dirt": 1,
+      "allthemodium:ancient_grass": 1,
+      "allthemodium:ancient_leaves": 1,
       "allthemodium:ancient_soulberries": 16,
-      "allthemodium:ancient_stone": 8
+      "allthemodium:ancient_stone": 8,
+      "allthemodium:demonic_leaves": 1,
+      "allthemodium:piglich_heart": 65536,
+      "allthemodium:soul_leaves": 1,
+      "allthemodium:unobtainium_ingot": 491400,
+      "allthemodium:vibranium_ingot": 245700
     }
   }
 }
