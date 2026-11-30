@@ -356,8 +356,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [3.0.0-OLD]
 ### Added
 - Added Intellij files
-- Support for Chisel
-    - Maps all groups registered, takes the first item in group as the primary
 - Support for Galaticraft and Galaticraft-Planets
     - Circuit Fabricator, Compressor and NASA workbench
     - Set EMC for Meteoric Iron Raw (512), Desh Ore (256), Dense Ice (1) Ilmenite Ore (1024)
@@ -404,7 +402,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Config names now escape extra characters
 - Change ArmorPlus Plugin to use addRecipe not AddConversion
 - Change the order mappers are added in Artisan Worktables
-- Change Chisel Group Name
 - Split the tables into two for Extended Crafting
 - Rename Mixer to FluidMixer in Embers plugin
 - ImmersiveEngineeringPlugin: Rename Multiblock to MultiBlock, fixed Enginner type

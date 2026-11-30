@@ -125,7 +125,7 @@ dependencies {
 
     // ======================= [ Runtime Mods ] =======================
     implementation fg.deobf("smashingmods:alchemylib:${version_alchemylib}")
-    runtimeOnly fg.deobf("curse.maven:alltheores-405593:${version_alltheores}")
+    //runtimeOnly fg.deobf("curse.maven:alltheores-405593:${version_alltheores}")
     runtimeOnly fg.deobf("dev.architectury:architectury-forge:${version_architectury}")
     runtimeOnly fg.deobf("curse.maven:athena-841890:${version_athena}")
     runtimeOnly fg.deobf("curse.maven:balm-531761:${version_balm}")
@@ -153,63 +153,61 @@ dependencies {
     //runtimeOnly fg.deobf("curse.maven:structure-gel-api-378802:${version_structuregelapi}")
 
     // ======================= [ Optional Mods ] =======================
+    // Keep integration APIs available for compilation without loading those mods at runtime.
     compileOnly fg.deobf("mezz.jei:jei-${mc_version}-common-api:${version_jei}")
     compileOnly fg.deobf("mezz.jei:jei-${mc_version}-forge-api:${version_jei}")
     runtimeOnly fg.deobf("mezz.jei:jei-${mc_version}-forge:${version_jei}")
 
-    implementation fg.deobf("curse.maven:alexcaves-924854:${version_alexcaves}")
-    implementation fg.deobf("curse.maven:allthemodium-364466:${version_allthemodium}")
-    implementation fg.deobf("appeng:appliedenergistics2-forge:${version_appliedenergistics}")
-    implementation fg.deobf("smashingmods:alchemistry:${version_alchemistry}")
+    compileOnly fg.deobf("curse.maven:alexcaves-924854:${version_alexcaves}")
+    compileOnly fg.deobf("curse.maven:allthemodium-364466:${version_allthemodium}")
+    compileOnly fg.deobf("appeng:appliedenergistics2-forge:${version_appliedenergistics}")
+    compileOnly fg.deobf("smashingmods:alchemistry:${version_alchemistry}")
     //implementation fg.deobf("curse.maven:astralsorcery-241721:${version_astralsorcery}")
-    implementation fg.deobf("curse.maven:ars-nouveau-401955:${version_arsnouveau}")
-    implementation fg.deobf("curse.maven:blood-magic-224791:${version_bloodmagic}")
+    compileOnly fg.deobf("curse.maven:ars-nouveau-401955:${version_arsnouveau}")
+    compileOnly fg.deobf("curse.maven:blood-magic-224791:${version_bloodmagic}")
     //implementation fg.deobf("curse.maven:blue-skies-312918:${version_blueskies}")
     compileOnly fg.deobf("curse.maven:blue-skies-312918:${version_blueskies}")
-    implementation fg.deobf("vazkii.botania:Botania:${version_botania}")
-    implementation fg.deobf("curse.maven:chipped-456956:${version_chipped}")
+    compileOnly fg.deobf("vazkii.botania:Botania:${version_botania}")
+    compileOnly fg.deobf("curse.maven:chipped-456956:${version_chipped}")
     //implementation fg.deobf("com.teamcofh:cofh_core:${mc_version}-${version_cofhcore}")
     //implementation fg.deobf("curse.maven:compactcrafting-429735:${version_compactcrafting}")
-    implementation fg.deobf("curse.maven:corail-woodcutter-331983:${version_corail_woodcutter}")
-    implementation(fg.deobf("com.simibubi.create:create-${mc_version}:${version_create}:slim") { transitive = false })
+    compileOnly fg.deobf("curse.maven:corail-woodcutter-331983:${version_corail_woodcutter}")
+    compileOnly(fg.deobf("com.simibubi.create:create-${mc_version}:${version_create}:slim") { transitive = false })
     implementation fg.deobf("net.createmod.ponder:Ponder-Forge-${mc_version}:${version_ponder}")
     compileOnly fg.deobf("dev.engine-room.flywheel:flywheel-forge-api-${mc_version}:${version_flywheel}")
     runtimeOnly fg.deobf("dev.engine-room.flywheel:flywheel-forge-${mc_version}:${version_flywheel}")
     implementation fg.deobf("com.tterrag.registrate:Registrate:${version_registrate}")
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
     implementation "io.github.llamalad7:mixinextras-forge:0.4.1"
-    implementation fg.deobf("com.brandon3055.draconicevolution:Draconic-Evolution:${mc_version}-${version_draconicevolution}:universal")
-    implementation fg.deobf("curse.maven:elemental-craft-395158:${version_elementalcraft}")
-    implementation fg.deobf("curse.maven:evilcraft-74610:${version_evilcraft}")
-    implementation fg.deobf("novamachina.exnihilosequentia:exnihilosequentia:${version_exnihilo_sequentia}")
-    implementation fg.deobf("curse.maven:extended-crafting-268387:${version_extendedcrafting}")
-    implementation fg.deobf("curse.maven:farmers-delight-398521:${version_farmersdelight}")
-    implementation fg.deobf("curse.maven:farming-for-blockheads-261924:${version_farmingforblockheads}")
+    compileOnly fg.deobf("com.brandon3055.draconicevolution:Draconic-Evolution:${mc_version}-${version_draconicevolution}:universal")
+    compileOnly fg.deobf("curse.maven:elemental-craft-395158:${version_elementalcraft}")
+    compileOnly fg.deobf("curse.maven:evilcraft-74610:${version_evilcraft}")
+    compileOnly fg.deobf("novamachina.exnihilosequentia:exnihilosequentia:${version_exnihilo_sequentia}")
+    compileOnly fg.deobf("curse.maven:extended-crafting-268387:${version_extendedcrafting}")
+    compileOnly fg.deobf("curse.maven:farmers-delight-398521:${version_farmersdelight}")
+    compileOnly fg.deobf("curse.maven:farming-for-blockheads-261924:${version_farmingforblockheads}")
     compileOnly fg.deobf("curse.maven:goety-586095:${version_goety}")
     //implementation fg.deobf("curse.maven:ftb-industrial-contraptions-539097:${version_ftb_industrial_contraptions}")
-    // Both editions register the same mod ID. Select only one for the development runtime.
-    if (providers.gradleProperty('iceandfire_community').getOrElse('true').toBoolean()) {
-        runtimeOnly fg.deobf("curse.maven:iceandfire-ce-1040076:${version_iceandfire_ce}")
-        runtimeOnly fg.deobf("curse.maven:jupiter-1072905:${version_jupiter}")
-        runtimeOnly fg.deobf("curse.maven:uranus-1010827:${version_uranus}")
-    } else {
-        runtimeOnly fg.deobf("curse.maven:ice-and-fire-264231:${version_iceandfire}")
-    }
-    implementation fg.deobf("blusunrize.immersiveengineering:ImmersiveEngineering:${version_immersiveengineering}")
-    implementation fg.deobf("com.buuz135:industrial-foregoing:${version_industrialforegoing}")
-    implementation fg.deobf("curse.maven:mana-and-artifice-406360:${version_manaandartifice}")
+    // Both editions share a mod ID; uncomment one when its runtime is needed.
+    //runtimeOnly fg.deobf("curse.maven:iceandfire-ce-1040076:${version_iceandfire_ce}")
+    //runtimeOnly fg.deobf("curse.maven:jupiter-1072905:${version_jupiter}")
+    //runtimeOnly fg.deobf("curse.maven:uranus-1010827:${version_uranus}")
+    //runtimeOnly fg.deobf("curse.maven:ice-and-fire-264231:${version_iceandfire}")
+    compileOnly fg.deobf("blusunrize.immersiveengineering:ImmersiveEngineering:${version_immersiveengineering}")
+    compileOnly fg.deobf("com.buuz135:industrial-foregoing:${version_industrialforegoing}")
+    compileOnly fg.deobf("curse.maven:mana-and-artifice-406360:${version_manaandartifice}")
     //implementation fg.deobf("curse.maven:mrcrayfishs-vehicle-mod-286660:${version_mrcrayfishs_vehicle_mod}")
-    implementation fg.deobf("curse.maven:mystical-agriculture-246640:${version_mysticalagriculture}")
-    implementation fg.deobf("de.ellpeck.naturesaura:NaturesAura:${version_naturesaura}", {
+    compileOnly fg.deobf("curse.maven:mystical-agriculture-246640:${version_mysticalagriculture}")
+    compileOnly fg.deobf("de.ellpeck.naturesaura:NaturesAura:${version_naturesaura}", {
         exclude group: '*'
     })
-    implementation fg.deobf("com.klikli_dev:occultism-${version_occultism}", { // WARNING/NOTE: runData doesn't work with occultism
+    compileOnly fg.deobf("com.klikli_dev:occultism-${version_occultism}", { // WARNING/NOTE: runData doesn't work with occultism
         exclude group: '*'
     })
     //implementation fg.deobf("curse.maven:pams-harvestcraft-2-food-core-372534:${version_pamsharvestcraftfoodcore}")
     //implementation fg.deobf("curse.maven:pams-harvestcraft-2-crops-361385:${version_pamsharvestcraftcrops}")
     //implementation fg.deobf("curse.maven:pams-harvestcraft-2-food-extended-402231:${version_pamsharvestcraftfoodextended}")
-    implementation fg.deobf("me.desht.pneumaticcraft:pneumaticcraft-repressurized:${version_pneumaticcraft}")
+    compileOnly fg.deobf("me.desht.pneumaticcraft:pneumaticcraft-repressurized:${version_pneumaticcraft}")
     //implementation fg.deobf("vazkii.psi:Psi:${version_psi}")
     //implementation fg.deobf("com.teamcofh:thermal_core:${mc_version}-${version_thermal_core}")
     //implementation fg.deobf("com.teamcofh:thermal_cultivation:${mc_version}-${version_thermalcultivation}")
@@ -221,7 +219,7 @@ dependencies {
     //implementation fg.deobf("slimeknights.tconstruct:TConstruct:${version_tinkers}")
     compileOnly fg.deobf("curse.maven:timeless-and-classics-zero-1028108:${version_tacz}")
     implementation fg.deobf("com.hrznstudio:titanium:${version_titanium}")
-    implementation fg.deobf("curse.maven:touhou_little_maid-355044:${version_touhou_little_maid}")
+    compileOnly fg.deobf("curse.maven:touhou_little_maid-355044:${version_touhou_little_maid}")
     //implementation fg.deobf("curse.maven:woot-244049:${version_woot}")
 }
 
