@@ -1,12 +1,12 @@
 {
-  "comment": "Fix gold nugget EMC to one ninth of the gold ingot value.",
+  "comment": "Use two ingots for eighteen nuggets to keep the one-ninth EMC ratio and avoid ProjectE deduplicating this override against the vanilla recipe.",
   "values": {
     "conversion": [
       {
-        "count": 9,
-        "ingredients": [
-          "minecraft:gold_ingot"
-        ],
+        "count": 18,
+        "ingredients": {
+          "minecraft:gold_ingot": 2
+        },
         "output": "minecraft:gold_nugget"
       }
     ]
