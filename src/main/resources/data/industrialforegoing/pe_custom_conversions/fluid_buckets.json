@@ -1,0 +1,108 @@
+{
+  "comment": "Derive Industrial Foregoing bucket values from an empty bucket and 1000 mB of source fluid.",
+  "groups": {
+    "biofuel": {
+      "comment": "One wheat seed and 80 mB of water yield 80 mB of biofuel in the bioreactor at minimum efficiency.",
+      "conversions": [
+        {
+          "count": 80,
+          "ingredients": {
+            "minecraft:wheat_seeds": 1,
+            "FLUID|#minecraft:water": 80
+          },
+          "output": "FLUID|industrialforegoing:biofuel"
+        }
+      ]
+    },
+    "essence": {
+      "comment": "Use one lapis lazuli as an enchanting cost reference for the 250 mB used to make one experience bottle.",
+      "conversions": [
+        {
+          "count": 250,
+          "ingredients": ["minecraft:lapis_lazuli"],
+          "output": "FLUID|industrialforegoing:essence"
+        }
+      ]
+    },
+    "meat": {
+      "comment": "A full-health zombie yields 400 mB of liquid meat in the slaughter factory or one rotten flesh on average when killed normally.",
+      "conversions": [
+        {
+          "count": 400,
+          "ingredients": ["minecraft:rotten_flesh"],
+          "output": "FLUID|industrialforegoing:meat"
+        }
+      ]
+    },
+    "sludge": {
+      "comment": "The sludge refiner uses 500 mB per operation. Use clay, the highest-EMC output in the default sludge tag, as the cost reference.",
+      "conversions": [
+        {
+          "count": 500,
+          "ingredients": ["minecraft:clay"],
+          "output": "FLUID|industrialforegoing:sludge"
+        }
+      ]
+    },
+    "fluid_buckets": {
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|industrialforegoing:biofuel": 1000
+          },
+          "output": "industrialforegoing:biofuel_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|industrialforegoing:essence": 1000
+          },
+          "output": "industrialforegoing:essence_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|industrialforegoing:ether_gas": 1000
+          },
+          "output": "industrialforegoing:ether_gas_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|industrialforegoing:latex": 1000
+          },
+          "output": "industrialforegoing:latex_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|industrialforegoing:meat": 1000
+          },
+          "output": "industrialforegoing:meat_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|industrialforegoing:pink_slime": 1000
+          },
+          "output": "industrialforegoing:pink_slime_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|industrialforegoing:sewage": 1000
+          },
+          "output": "industrialforegoing:sewage_bucket"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|industrialforegoing:sludge": 1000
+          },
+          "output": "industrialforegoing:sludge_bucket"
+        }
+      ]
+    }
+  }
+}
