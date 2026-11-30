@@ -32,8 +32,10 @@ import moze_intel.projecte.api.nss.NSSFluid;
 import moze_intel.projecte.api.nss.NormalizedSimpleStack;
 import moze_intel.projecte.emc.IngredientMap;
 import net.minecraft.util.Tuple;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraftforge.common.Tags;
 import org.cyclops.evilcraft.RegistryEntries;
 import org.cyclops.evilcraft.core.recipe.type.RecipeBloodInfuser;
 import org.cyclops.evilcraft.core.recipe.type.RecipeEnvironmentalAccumulator;
@@ -96,7 +98,38 @@ public class EvilCraftAddon {
         public void convert(CustomConversionBuilder builder) {
             builder.comment("Default conversions for EvilCraft")
                     .before(RegistryEntries.FLUID_BLOOD.getSource(), 1)
-                    .before(RegistryEntries.FLUID_BLOOD.getFlowing(), 1);
+                    .before(RegistryEntries.FLUID_BLOOD.getFlowing(), 1)
+                    .before(RegistryEntries.ITEM_DARK_GEM, 64)
+                    .before(RegistryEntries.ITEM_DARK_GEM_CRUSHED, 128)
+                    .before("evilcraft:ender_tear", 1024)
+                    .before("evilcraft:environmental_accumulation_core", 4096)
+                    .before(RegistryEntries.ITEM_FLESH_WEREWOLF, 64)
+                    .before(RegistryEntries.ITEM_ORIGINS_OF_DARKNESS, 128)
+                    .before(RegistryEntries.ITEM_POISON_SAC, 48)
+                    .before(RegistryEntries.BLOCK_UNDEAD_LEAVES, 8)
+                    .before(RegistryEntries.BLOCK_UNDEAD_LOG, 32)
+                    .before("evilcraft:vengeance_essence", 128);
+
+            builder.conversion(RegistryEntries.ITEM_BUCKET_BLOOD)
+                    .ingredient(Items.BUCKET).ingredient(RegistryEntries.FLUID_BLOOD.getSource(), 1000).end()
+                    .conversion("evilcraft:condensed_blood")
+                    .ingredient(RegistryEntries.FLUID_BLOOD.getSource(), 500).end()
+                    .conversion(RegistryEntries.BLOCK_HARDENED_BLOOD)
+                    .ingredient(RegistryEntries.FLUID_BLOOD.getSource(), 1000).end()
+                    .conversion(RegistryEntries.BLOCK_UNDEAD_LOG_STRIPPED)
+                    .ingredient(RegistryEntries.BLOCK_UNDEAD_LOG).end()
+                    .conversion(RegistryEntries.ITEM_WEREWOLF_BONE).ingredient(Items.BONE_MEAL, 15).end()
+                    .conversion(RegistryEntries.ITEM_WEREWOLF_FUR).ingredient(Items.LEATHER, 5).end();
+
+            // Weather can be captured from the world using the ordinary container.
+            // Give the plain crafting outputs values without mapping the captured weather states.
+            builder.conversion("evilcraft:bucket_eternal_water", 4)
+                    .ingredient(RegistryEntries.ITEM_DARK_GEM, 3).ingredient("evilcraft:weather_container").end()
+                    .conversion(RegistryEntries.BLOCK_ETERNAL_WATER, 4)
+                    .ingredient(Tags.Items.GLASS_PANES, 7).ingredient("evilcraft:dark_block")
+                    .ingredient("evilcraft:weather_container").end()
+                    .conversion(RegistryEntries.ITEM_LIGHTNING_GRENADE, 8)
+                    .ingredient(Tags.Items.ENDER_PEARLS, 8).ingredient("evilcraft:weather_container").end();
         }
     }
 }

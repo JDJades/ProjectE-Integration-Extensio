@@ -1,0 +1,177 @@
+{
+  "comment": "AllTheOres survival materials. Iridium is restricted to mountains and rarer than platinum, so use roughly twice the EMC of platinum, rounded down to a multiple of nine for nuggets.",
+  "groups": {
+    "metal_dusts": {
+      "comment": "Ore hammers grind ingots into dust and are reused. Iridium dust has the value of the ingot it smelts into.",
+      "conversions": [
+        {
+          "output": "alltheores:copper_dust",
+          "ingredients": ["minecraft:copper_ingot"]
+        },
+        {
+          "output": "alltheores:gold_dust",
+          "ingredients": ["minecraft:gold_ingot"]
+        },
+        {
+          "output": "alltheores:iron_dust",
+          "ingredients": ["minecraft:iron_ingot"]
+        },
+        {
+          "output": "alltheores:iridium_dust",
+          "ingredients": ["alltheores:iridium_ingot"]
+        },
+        {
+          "output": "alltheores:lead_dust",
+          "ingredients": ["#forge:ingots/lead"]
+        },
+        {
+          "output": "alltheores:netherite_dust",
+          "ingredients": ["minecraft:netherite_ingot"]
+        },
+        {
+          "output": "alltheores:nickel_dust",
+          "ingredients": ["#forge:ingots/nickel"]
+        },
+        {
+          "output": "alltheores:platinum_dust",
+          "ingredients": ["#forge:ingots/platinum"]
+        },
+        {
+          "output": "alltheores:silver_dust",
+          "ingredients": ["#forge:ingots/silver"]
+        },
+        {
+          "output": "alltheores:tin_dust",
+          "ingredients": ["#forge:ingots/tin"]
+        }
+      ]
+    },
+    "hammered_parts": {
+      "comment": "Each recipe uses two ingots or gems and returns the ore hammer with reduced durability.",
+      "conversions": [
+        {
+          "output": "alltheores:aluminum_plate",
+          "ingredients": { "#forge:ingots/aluminum": 2 }
+        },
+        {
+          "output": "alltheores:aluminum_rod",
+          "ingredients": { "#forge:ingots/aluminum": 2 }
+        },
+        {
+          "output": "alltheores:constantan_plate",
+          "ingredients": { "#forge:ingots/constantan": 2 }
+        },
+        {
+          "output": "alltheores:copper_plate",
+          "ingredients": { "#forge:ingots/copper": 2 }
+        },
+        {
+          "output": "alltheores:diamond_plate",
+          "ingredients": { "#forge:gems/diamond": 2 }
+        },
+        {
+          "output": "alltheores:diamond_rod",
+          "ingredients": { "#forge:gems/diamond": 2 }
+        },
+        {
+          "output": "alltheores:electrum_plate",
+          "ingredients": { "#forge:ingots/electrum": 2 }
+        },
+        {
+          "output": "alltheores:enderium_plate",
+          "ingredients": { "#forge:ingots/enderium": 2 }
+        },
+        {
+          "output": "alltheores:enderium_rod",
+          "ingredients": { "#forge:ingots/enderium": 2 }
+        },
+        {
+          "output": "alltheores:gold_plate",
+          "ingredients": { "#forge:ingots/gold": 2 }
+        },
+        {
+          "output": "alltheores:iridium_plate",
+          "ingredients": { "#forge:ingots/iridium": 2 }
+        },
+        {
+          "output": "alltheores:iridium_rod",
+          "ingredients": { "#forge:ingots/iridium": 2 }
+        },
+        {
+          "output": "alltheores:iron_plate",
+          "ingredients": { "#forge:ingots/iron": 2 }
+        },
+        {
+          "output": "alltheores:iron_rod",
+          "ingredients": { "#forge:ingots/iron": 2 }
+        },
+        {
+          "output": "alltheores:lead_plate",
+          "ingredients": { "#forge:ingots/lead": 2 }
+        },
+        {
+          "output": "alltheores:lumium_plate",
+          "ingredients": { "#forge:ingots/lumium": 2 }
+        },
+        {
+          "output": "alltheores:lumium_rod",
+          "ingredients": { "#forge:ingots/lumium": 2 }
+        },
+        {
+          "output": "alltheores:nickel_plate",
+          "ingredients": { "#forge:ingots/nickel": 2 }
+        },
+        {
+          "output": "alltheores:signalum_plate",
+          "ingredients": { "#forge:ingots/signalum": 2 }
+        },
+        {
+          "output": "alltheores:signalum_rod",
+          "ingredients": { "#forge:ingots/signalum": 2 }
+        },
+        {
+          "output": "alltheores:silver_plate",
+          "ingredients": { "#forge:ingots/silver": 2 }
+        },
+        {
+          "output": "alltheores:steel_plate",
+          "ingredients": { "#forge:ingots/steel": 2 }
+        },
+        {
+          "output": "alltheores:steel_rod",
+          "ingredients": { "#forge:ingots/steel": 2 }
+        },
+        {
+          "output": "alltheores:uranium_plate",
+          "ingredients": { "#forge:ingots/uranium": 2 }
+        }
+      ]
+    },
+    "hammered_alloys": {
+      "comment": "The reusable ore hammer blends the consumed ingredients into enderium and steel dust.",
+      "conversions": [
+        {
+          "output": "alltheores:enderium_dust",
+          "count": 4,
+          "ingredients": {
+            "alltheores:lead_dust": 3,
+            "#forge:dusts/platinum": 1,
+            "minecraft:ender_pearl": 2
+          }
+        },
+        {
+          "output": "alltheores:steel_dust",
+          "ingredients": {
+            "alltheores:iron_dust": 1,
+            "minecraft:coal": 4
+          }
+        }
+      ]
+    }
+  },
+  "values": {
+    "before": {
+      "alltheores:iridium_ingot": 8190
+    }
+  }
+}

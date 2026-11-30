@@ -3,7 +3,81 @@
   "values": {
     "before": {
       "FLUID|evilcraft:blood": 1,
-      "FLUID|evilcraft:blood_flowing": 1
-    }
+      "FLUID|evilcraft:blood_flowing": 1,
+      "evilcraft:dark_gem": 64,
+      "evilcraft:dark_gem_crushed": 128,
+      "evilcraft:ender_tear": 1024,
+      "evilcraft:environmental_accumulation_core": 4096,
+      "evilcraft:flesh_werewolf": 64,
+      "evilcraft:origins_of_darkness": 128,
+      "evilcraft:poison_sac": 48,
+      "evilcraft:undead_leaves": 8,
+      "evilcraft:undead_log": 32,
+      "evilcraft:vengeance_essence": 128
+    },
+    "conversion": [
+      {
+        "ingredients": {
+          "FLUID|evilcraft:blood": 1000,
+          "minecraft:bucket": 1
+        },
+        "output": "evilcraft:bucket_blood"
+      },
+      {
+        "ingredients": {
+          "FLUID|evilcraft:blood": 500
+        },
+        "output": "evilcraft:condensed_blood"
+      },
+      {
+        "ingredients": {
+          "FLUID|evilcraft:blood": 1000
+        },
+        "output": "evilcraft:hardened_blood"
+      },
+      {
+        "ingredients": [
+          "evilcraft:undead_log"
+        ],
+        "output": "evilcraft:undead_log_stripped"
+      },
+      {
+        "ingredients": {
+          "minecraft:bone_meal": 15
+        },
+        "output": "evilcraft:werewolf_bone"
+      },
+      {
+        "ingredients": {
+          "minecraft:leather": 5
+        },
+        "output": "evilcraft:werewolf_fur"
+      },
+      {
+        "count": 4,
+        "ingredients": {
+          "evilcraft:dark_gem": 3,
+          "evilcraft:weather_container": 1
+        },
+        "output": "evilcraft:bucket_eternal_water"
+      },
+      {
+        "count": 4,
+        "ingredients": {
+          "#forge:glass_panes": 7,
+          "evilcraft:dark_block": 1,
+          "evilcraft:weather_container": 1
+        },
+        "output": "evilcraft:eternal_water"
+      },
+      {
+        "count": 8,
+        "ingredients": {
+          "#forge:ender_pearls": 8,
+          "evilcraft:weather_container": 1
+        },
+        "output": "evilcraft:lightning_grenade"
+      }
+    ]
   }
 }

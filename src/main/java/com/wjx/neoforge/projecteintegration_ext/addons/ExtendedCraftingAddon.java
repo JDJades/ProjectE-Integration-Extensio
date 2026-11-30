@@ -23,18 +23,25 @@
 package com.wjx.neoforge.projecteintegration_ext.addons;
 
 import com.blakebr0.extendedcrafting.api.crafting.ICompressorRecipe;
+import com.blakebr0.extendedcrafting.api.crafting.IFluxCrafterRecipe;
 import com.blakebr0.extendedcrafting.config.ModConfigs;
 import com.blakebr0.extendedcrafting.init.ModRecipeTypes;
+import com.wjx.neoforge.projecteintegration_ext.api.Utils;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSInput;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
+import moze_intel.projecte.api.nss.NSSFake;
+import moze_intel.projecte.api.nss.NSSItem;
 import moze_intel.projecte.api.nss.NormalizedSimpleStack;
 import moze_intel.projecte.emc.IngredientMap;
 import moze_intel.projecte.emc.mappers.recipe.BaseRecipeTypeMapper;
 import net.minecraft.util.Tuple;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class ExtendedCraftingAddon {
@@ -80,6 +87,61 @@ public class ExtendedCraftingAddon {
         @Override
         public boolean canHandle(RecipeType<?> recipeType) {
             return recipeType == ModRecipeTypes.ENDER_CRAFTER.get() && ModConfigs.ENABLE_ENDER_CRAFTER.get();
+        }
+    }
+
+    @RecipeTypeMapper(requiredMods = MODID, priority = 1)
+    public static class ECFluxCrafterMapper extends ARecipeTypeMapper<IFluxCrafterRecipe> {
+        @Override
+        public String getName() {
+            return NAME("FluxCrafter");
+        }
+
+        @Override
+        public boolean canHandle(RecipeType<?> recipeType) {
+            return recipeType == ModRecipeTypes.FLUX_CRAFTER.get() && ModConfigs.ENABLE_FLUX_CRAFTER.get();
+        }
+
+        @Override
+        public NSSInput getInput(IFluxCrafterRecipe recipe) {
+            IngredientMap<NormalizedSimpleStack> ingredientMap = new IngredientMap<>();
+            List<Tuple<NormalizedSimpleStack, List<IngredientMap<NormalizedSimpleStack>>>> fakeGroupMap = new ArrayList<>();
+            List<Ingredient> ingredients = recipe.getIngredients();
+            for (int slot = 0; slot < ingredients.size(); slot++) {
+                Ingredient ingredient = ingredients.get(slot);
+                if (ingredient == Ingredient.EMPTY) {
+                    continue;
+                }
+
+                ItemStack[] matches = Utils.getMatchingStacks(ingredient, recipeID.toString());
+                if (matches == null) {
+                    return null;
+                }
+                List<NSSItem> options = Arrays.stream(matches)
+                        .filter(stack -> !stack.isEmpty())
+                        .map(NSSItem::createItem)
+                        .distinct()
+                        .toList();
+                if (options.isEmpty()) {
+                    return null;
+                }
+                if (options.size() == 1) {
+                    ingredientMap.addIngredient(options.get(0), 1);
+                    continue;
+                }
+
+                // The Flux Crafter consumes whole inputs, so these alternatives need their own EMC group.
+                NormalizedSimpleStack group = NSSFake.create(MODID + "_flux_" + recipeID + "_" + slot);
+                List<IngredientMap<NormalizedSimpleStack>> optionMaps = new ArrayList<>();
+                for (NSSItem option : options) {
+                    IngredientMap<NormalizedSimpleStack> optionMap = new IngredientMap<>();
+                    optionMap.addIngredient(option, 1);
+                    optionMaps.add(optionMap);
+                }
+                ingredientMap.addIngredient(group, 1);
+                fakeGroupMap.add(new Tuple<>(group, optionMaps));
+            }
+            return new NSSInput(ingredientMap, fakeGroupMap, !ingredientMap.getMap().isEmpty());
         }
     }
 

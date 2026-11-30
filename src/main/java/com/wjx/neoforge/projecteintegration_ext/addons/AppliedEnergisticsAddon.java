@@ -22,6 +22,7 @@
 
 package com.wjx.neoforge.projecteintegration_ext.addons;
 
+import appeng.api.ids.AEBlockIds;
 import appeng.api.ids.AEItemIds;
 import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipe;
@@ -34,6 +35,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -94,6 +96,7 @@ public class AppliedEnergisticsAddon {
         static final RegistryObject<Item> CERTUS_QUARTZ_CRYSTAL = RegistryObject.create(AEItemIds.CERTUS_QUARTZ_CRYSTAL, ForgeRegistries.ITEMS);
         static final RegistryObject<Item> CERTUS_QUARTZ_CRYSTAL_CHARGED = RegistryObject.create(AEItemIds.CERTUS_QUARTZ_CRYSTAL_CHARGED, ForgeRegistries.ITEMS);
         static final RegistryObject<Item> FLUIX_DUST = RegistryObject.create(AEItemIds.FLUIX_DUST, ForgeRegistries.ITEMS);
+        static final RegistryObject<Block> SKY_STONE = RegistryObject.create(AEBlockIds.SKY_STONE_BLOCK, ForgeRegistries.BLOCKS);
         //static final RegistryObject<Item> FLUIX_CRYSTAL = RegistryObject.create(AEItemIds.FLUIX_CRYSTAL, ForgeRegistries.ITEMS);
         //static final RegistryObject<Item> NETHER_QUARTZ_SEED = RegistryObject.create(AEItemIds.NETHER_QUARTZ_SEED, ForgeRegistries.ITEMS);
         //static final RegistryObject<Item> FLUIX_CRYSTAL_SEED = RegistryObject.create(AEItemIds.FLUIX_CRYSTAL_SEED, ForgeRegistries.ITEMS);
@@ -103,6 +106,7 @@ public class AppliedEnergisticsAddon {
         public void convert(CustomConversionBuilder builder) {
             builder.comment("Set defaults conversions for Applied Energistics")
                     .before(CERTUS_QUARTZ_CRYSTAL.get(), 256)
+                    .before(SKY_STONE.get(), 64)
                     .conversion(CERTUS_QUARTZ_CRYSTAL_CHARGED.get()).ingredient(CERTUS_QUARTZ_CRYSTAL.get()).end()
                     .conversion(FLUIX_DUST.get(), 2).ingredient(CERTUS_QUARTZ_CRYSTAL_CHARGED.get()).ingredient(Tags.Items.DUSTS_REDSTONE).ingredient(Items.QUARTZ).end();
             //.conversion(Items.QUARTZ).ingredient(NETHER_QUARTZ_SEED).end()

@@ -2,7 +2,8 @@
   "comment": "Set defaults conversions for Applied Energistics",
   "values": {
     "before": {
-      "ae2:certus_quartz_crystal": 256
+      "ae2:certus_quartz_crystal": 256,
+      "ae2:sky_stone_block": 64
     },
     "conversion": [
       {

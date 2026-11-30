@@ -22,11 +22,13 @@
 
 package com.wjx.neoforge.projecteintegration_ext.addons;
 
+import com.blakebr0.mysticalagriculture.api.crafting.IAwakeningRecipe;
 import com.blakebr0.mysticalagriculture.api.crafting.IInfusionRecipe;
 import com.blakebr0.mysticalagriculture.api.crafting.IReprocessorRecipe;
 import com.blakebr0.mysticalagriculture.init.ModBlocks;
 import com.blakebr0.mysticalagriculture.init.ModItems;
 import com.blakebr0.mysticalagriculture.init.ModRecipeTypes;
+import com.blakebr0.mysticalagriculture.lib.ModCrops;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.AConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
@@ -51,6 +53,19 @@ public class MysticalAgricultureAddon {
     }
 
     @RecipeTypeMapper(requiredMods = MODID, priority = 1)
+    public static class MAAwakeningMapper extends ARecipeTypeMapper<IAwakeningRecipe> {
+        @Override
+        public String getName() {
+            return "MysticalAgricultureAwakeningMapper";
+        }
+
+        @Override
+        public boolean canHandle(RecipeType<?> recipeType) {
+            return recipeType == ModRecipeTypes.AWAKENING.get();
+        }
+    }
+
+    @RecipeTypeMapper(requiredMods = MODID, priority = 1)
     public static class MAReprocessorMapper extends ARecipeTypeMapper<IReprocessorRecipe> {
         @Override
         public String getName() {
@@ -68,10 +83,31 @@ public class MysticalAgricultureAddon {
         @Override
         public void convert(CustomConversionBuilder builder) {
             builder.comment("default conversions for Mystical Agriculture")
+                    .before(ModItems.COGNIZANT_DUST.get(), 8192)
+                    .before(ModItems.FERTILIZED_ESSENCE.get(), 32)
                     .before(ModItems.PROSPERITY_SHARD.get(), 128)
                     .before(ModItems.INFERIUM_ESSENCE.get(), 32)
                     .before(ModItems.SOULIUM_DUST.get(), 128)
-                    .before(ModBlocks.SOULSTONE_COBBLE.get(), 16);
+                    .before(ModBlocks.SOULSTONE_COBBLE.get(), 16)
+                    // Harvest values reflect essence recipe yields and the availability of their products.
+                    .before(ModCrops.BLAZE.getEssenceItem(), 1152)
+                    .before(ModCrops.CHICKEN.getEssenceItem(), 128)
+                    .before(ModCrops.COW.getEssenceItem(), 128)
+                    .before(ModCrops.CREEPER.getEssenceItem(), 384)
+                    .before(ModCrops.ENDERMAN.getEssenceItem(), 512)
+                    .before(ModCrops.EXPERIENCE.getEssenceItem(), 128)
+                    .before(ModCrops.FISH.getEssenceItem(), 128)
+                    .before(ModCrops.GHAST.getEssenceItem(), 1024)
+                    .before(ModCrops.PIG.getEssenceItem(), 128)
+                    .before(ModCrops.RABBIT.getEssenceItem(), 128)
+                    .before(ModCrops.SHEEP.getEssenceItem(), 128)
+                    .before(ModCrops.SKELETON.getEssenceItem(), 216)
+                    .before(ModCrops.SLIME.getEssenceItem(), 96)
+                    .before(ModCrops.SPIDER.getEssenceItem(), 64)
+                    .before(ModCrops.SQUID.getEssenceItem(), 32)
+                    .before(ModCrops.TURTLE.getEssenceItem(), 48)
+                    .before(ModCrops.WITHER_SKELETON.getEssenceItem(), 1024)
+                    .before(ModCrops.ZOMBIE.getEssenceItem(), 128);
         }
     }
 }

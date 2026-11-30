@@ -3,7 +3,8 @@
   "values": {
     "before": {
       "create:blaze_burner": 1793,
-      "create:experience_nugget": 16
+      "create:experience_nugget": 16,
+      "create:limestone": 16
     }
   }
 }

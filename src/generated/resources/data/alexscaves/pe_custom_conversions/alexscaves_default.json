@@ -1,10 +1,427 @@
 {
   "comment": "Default conversions for Alex's Caves",
+  "groups": {
+    "cave_paintings": {
+      "comment": "A charcoal draws one regular painting or a nine-block mystery mural. Value each part of the mural at the underlying stone cost.",
+      "conversions": [
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_ambersol"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_dark"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_dino_nuggets"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_enderman"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_footprint"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_footprints"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_grottoceratops"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_grottoceratops_friend"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_pewen"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_portal"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_relicheirus"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_relicheirus_slash"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_subterranodon"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_subterranodon_ride"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_tree_stars"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_tremorsaurus"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_tremorsaurus_friend"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_trilocaris"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_vallumraptor_chest"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone",
+            "minecraft:charcoal"
+          ],
+          "output": "alexscaves:cave_painting_vallumraptor_friend"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone"
+          ],
+          "output": "alexscaves:cave_painting_mystery_1"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone"
+          ],
+          "output": "alexscaves:cave_painting_mystery_2"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone"
+          ],
+          "output": "alexscaves:cave_painting_mystery_3"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone"
+          ],
+          "output": "alexscaves:cave_painting_mystery_4"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone"
+          ],
+          "output": "alexscaves:cave_painting_mystery_5"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone"
+          ],
+          "output": "alexscaves:cave_painting_mystery_6"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone"
+          ],
+          "output": "alexscaves:cave_painting_mystery_7"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone"
+          ],
+          "output": "alexscaves:cave_painting_mystery_8"
+        },
+        {
+          "ingredients": [
+            "alexscaves:smooth_limestone"
+          ],
+          "output": "alexscaves:cave_painting_mystery_9"
+        }
+      ]
+    },
+    "mob_buckets": {
+      "comment": "Use a filled bucket and the creature loot. A Gossamer Worm can drop up to nine bioluminescence with Looting III.",
+      "conversions": [
+        {
+          "ingredients": [
+            "alexscaves:trilocaris_tail",
+            "minecraft:water_bucket"
+          ],
+          "output": "alexscaves:trilocaris_bucket"
+        },
+        {
+          "ingredients": [
+            "alexscaves:acid_bucket",
+            "alexscaves:radgill"
+          ],
+          "output": "alexscaves:radgill_bucket"
+        },
+        {
+          "ingredients": [
+            "alexscaves:lanternfish",
+            "minecraft:water_bucket"
+          ],
+          "output": "alexscaves:lanternfish_bucket"
+        },
+        {
+          "ingredients": [
+            "alexscaves:tripodfish",
+            "minecraft:water_bucket"
+          ],
+          "output": "alexscaves:tripodfish_bucket"
+        },
+        {
+          "ingredients": [
+            "alexscaves:sea_pig",
+            "minecraft:water_bucket"
+          ],
+          "output": "alexscaves:sea_pig_bucket"
+        },
+        {
+          "ingredients": {
+            "alexscaves:bioluminesscence": 9,
+            "minecraft:water_bucket": 1
+          },
+          "output": "alexscaves:gossamer_worm_bucket"
+        }
+      ]
+    },
+    "sulfur_crystals": {
+      "comment": "Use the maximum dust yield from mining each crystal with Fortune III.",
+      "conversions": [
+        {
+          "ingredients": {
+            "alexscaves:sulfur_dust": 4
+          },
+          "output": "alexscaves:sulfur_bud_small"
+        },
+        {
+          "ingredients": {
+            "alexscaves:sulfur_dust": 4
+          },
+          "output": "alexscaves:sulfur_bud_medium"
+        },
+        {
+          "ingredients": {
+            "alexscaves:sulfur_dust": 4
+          },
+          "output": "alexscaves:sulfur_bud_large"
+        },
+        {
+          "ingredients": {
+            "alexscaves:sulfur_dust": 5
+          },
+          "output": "alexscaves:sulfur_cluster"
+        }
+      ]
+    },
+    "world_interactions": {
+      "comment": "Scrap metal gives its one-to-one smelting input a value when raw iron has none. Acid rusts metal in place. Amber Curiosity replaces one amber block when mined.",
+      "conversions": [
+        {
+          "ingredients": [
+            "alexscaves:scrap_metal"
+          ],
+          "output": "alexscaves:metal_swarf"
+        },
+        {
+          "ingredients": [
+            "alexscaves:scrap_metal"
+          ],
+          "output": "alexscaves:rusty_scrap_metal"
+        },
+        {
+          "ingredients": [
+            "alexscaves:metal_barrel"
+          ],
+          "output": "alexscaves:rusty_barrel"
+        },
+        {
+          "ingredients": [
+            "alexscaves:metal_rebar"
+          ],
+          "output": "alexscaves:rusty_rebar"
+        },
+        {
+          "ingredients": [
+            "alexscaves:metal_scaffolding"
+          ],
+          "output": "alexscaves:rusty_scaffolding"
+        },
+        {
+          "ingredients": [
+            "alexscaves:amber"
+          ],
+          "output": "alexscaves:amber_curiosity"
+        },
+        {
+          "ingredients": [
+            "minecraft:lava_bucket"
+          ],
+          "output": "alexscaves:acid_bucket"
+        },
+        {
+          "ingredients": [
+            "minecraft:ochre_froglight"
+          ],
+          "output": "alexscaves:carmine_froglight"
+        },
+        {
+          "ingredients": {
+            "alexscaves:galena": 1,
+            "minecraft:diamond": 7
+          },
+          "output": "alexscaves:polarity_armor_trim_smithing_template"
+        }
+      ]
+    }
+  },
   "values": {
     "before": {
+      "alexscaves:abyssmarine": 4,
+      "alexscaves:ambersol": 128,
+      "alexscaves:archaic_vine": 4,
+      "alexscaves:atlatitan_egg": 1024,
+      "alexscaves:baleen_bone": 64,
+      "alexscaves:bioluminesscence": 24,
+      "alexscaves:bone_worms": 16,
+      "alexscaves:cave_book": 320,
+      "alexscaves:charred_remnant": 128,
+      "alexscaves:corrodent_teeth": 128,
+      "alexscaves:curly_fern": 32,
+      "alexscaves:cycad": 16,
+      "alexscaves:dark_tatters": 32,
+      "alexscaves:depth_charge": 384,
+      "alexscaves:desolate_dagger": 1024,
+      "alexscaves:dinosaur_chop": 96,
+      "alexscaves:disc_fragment_fusion": 2048,
+      "alexscaves:diving_boots": 768,
+      "alexscaves:diving_chestplate": 1536,
+      "alexscaves:diving_helmet": 1024,
+      "alexscaves:diving_leggings": 1280,
+      "alexscaves:dusk_anemone": 32,
+      "alexscaves:enigmatic_engine": 8192,
+      "alexscaves:ferrouslime_ball": 32,
+      "alexscaves:fiddlehead": 16,
+      "alexscaves:fissile_core": 1024,
+      "alexscaves:flood_basalt": 4,
+      "alexscaves:flytrap": 16,
       "alexscaves:galena": 4,
+      "alexscaves:game_controller": 1024,
+      "alexscaves:gazing_pearl": 128,
+      "alexscaves:geothermal_vent": 24,
+      "alexscaves:glow_ink_bomb": 512,
+      "alexscaves:green_soylent": 64,
+      "alexscaves:grottoceratops_egg": 512,
+      "alexscaves:guano": 16,
+      "alexscaves:heart_of_iron": 4096,
+      "alexscaves:heavy_bone": 384,
+      "alexscaves:heavyweight": 1024,
+      "alexscaves:immortal_embryo": 32768,
+      "alexscaves:ink_bomb": 256,
+      "alexscaves:lanternfish": 64,
+      "alexscaves:limestone": 4,
+      "alexscaves:magic_conch": 4096,
+      "alexscaves:marine_snow": 8,
+      "alexscaves:midnight_anemone": 32,
+      "alexscaves:moth_dust": 24,
+      "alexscaves:muck": 8,
+      "alexscaves:mussel": 64,
+      "alexscaves:notor_gizmo": 256,
+      "alexscaves:occult_gem": 1024,
+      "alexscaves:ortholance": 4096,
+      "alexscaves:pearl": 64,
+      "alexscaves:pewen_branch": 8,
+      "alexscaves:pewen_pines": 8,
+      "alexscaves:pine_nuts": 8,
+      "alexscaves:ping_pong_sponge": 32,
+      "alexscaves:pure_darkness": 4096,
+      "alexscaves:radgill": 64,
+      "alexscaves:radon_bottle": 64,
       "alexscaves:raw_azure_neodymium": 32,
-      "alexscaves:raw_scarlet_neodymium": 32
+      "alexscaves:raw_scarlet_neodymium": 32,
+      "alexscaves:relicheirus_egg": 1024,
+      "alexscaves:scrap_metal": 144,
+      "alexscaves:sea_glass_shards": 16,
+      "alexscaves:sea_pig": 64,
+      "alexscaves:sea_staff": 8192,
+      "alexscaves:spelunkery_table": 1024,
+      "alexscaves:subterranodon_egg": 512,
+      "alexscaves:tectonic_shard": 8192,
+      "alexscaves:telecore": 512,
+      "alexscaves:thornwood_branch": 8,
+      "alexscaves:tough_hide": 96,
+      "alexscaves:toxic_paste": 16,
+      "alexscaves:tree_star": 16,
+      "alexscaves:tremorsaurus_egg": 2048,
+      "alexscaves:trilocaris_tail": 64,
+      "alexscaves:tripodfish": 64,
+      "alexscaves:tube_worm": 16,
+      "alexscaves:twilight_anemone": 32,
+      "alexscaves:underweed": 8,
+      "alexscaves:vallumraptor_egg": 512,
+      "alexscaves:vesper_wing": 128
     }
   }
 }
