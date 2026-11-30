@@ -24,16 +24,46 @@ package com.wjx.neoforge.projecteintegration_ext.addons;
 
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
 import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
+import com.electronwill.nightconfig.core.file.CommentedFileConfig;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.AConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvider;
 import moze_intel.projecte.api.data.ConversionGroupBuilder;
 import moze_intel.projecte.api.data.CustomConversionBuilder;
+import moze_intel.projecte.api.mapper.EMCMapper;
+import moze_intel.projecte.api.mapper.IEMCMapper;
+import moze_intel.projecte.api.mapper.collector.IMappingCollector;
+import moze_intel.projecte.api.nss.NSSItem;
+import moze_intel.projecte.api.nss.NormalizedSimpleStack;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.server.ReloadableServerResources;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.Items;
 
 import java.util.List;
 
 public class AlexCavesAddon {
     public static final String MODID = "alexscaves";
+
+    // ProjectE runs lower-priority mappers last. Setting a before value also clears the blacklist's final zero.
+    @EMCMapper(requiredMods = MODID, priority = -1)
+    public static final class UraniumMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
+        @Override
+        public String getName() {
+            return "AlexCavesUraniumMapper";
+        }
+
+        @Override
+        public String getDescription() {
+            return "Gives Alex's Caves uranium EMC as an exception to the raw ore blacklist.";
+        }
+
+        @Override
+        public void addMappings(IMappingCollector<NormalizedSimpleStack, Long> collector, CommentedFileConfig config,
+                                ReloadableServerResources resources, RegistryAccess registryAccess, ResourceManager resourceManager) {
+            // Nine shards make one uranium. Each shard smelts from waste made with nine 16-EMC toxic paste.
+            collector.setValueBefore(NSSItem.createItem(ACItemRegistry.URANIUM.get()), 1_296L);
+        }
+    }
 
     @ConversionProvider(MODID)
     public static final class ATMConversionProvider extends AConversionProvider {
