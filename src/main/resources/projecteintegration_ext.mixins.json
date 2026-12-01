@@ -4,6 +4,7 @@
   "package": "com.wjx.neoforge.projecteintegration_ext.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "EMCMappingHandlerRechiseledMixin",
     "NBTManagerPersistentEMCMixin"
   ],
   "injectors": {

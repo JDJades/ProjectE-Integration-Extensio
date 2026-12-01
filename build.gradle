@@ -152,6 +152,11 @@ dependencies {
     implementation fg.deobf("net.tslat.smartbrainlib:SmartBrainLib-neoforge-${mc_version}:${version_smartbrainlib}")
     //runtimeOnly fg.deobf("curse.maven:structure-gel-api-378802:${version_structuregelapi}")
 
+    runtimeOnly fg.deobf("curse.maven:rechiseled-558998:${version_rechiseled}")
+    runtimeOnly fg.deobf("curse.maven:fusion-connected-textures-854949:${version_fusion}")
+    runtimeOnly fg.deobf("curse.maven:supermartijn642s-core-lib-454372:${version_supermartijn642_core_lib}")
+    runtimeOnly fg.deobf("curse.maven:supermartijn642s-config-lib-438332:${version_supermartijn642_config_lib}")
+
     // ======================= [ Optional Mods ] =======================
     // Keep integration APIs available for compilation without loading those mods at runtime.
     compileOnly fg.deobf("mezz.jei:jei-${mc_version}-common-api:${version_jei}")
@@ -169,6 +174,7 @@ dependencies {
     compileOnly fg.deobf("curse.maven:blue-skies-312918:${version_blueskies}")
     compileOnly fg.deobf("vazkii.botania:Botania:${version_botania}")
     compileOnly fg.deobf("curse.maven:chipped-456956:${version_chipped}")
+    compileOnly fg.deobf("curse.maven:rechiseled-558998:${version_rechiseled}")
     //implementation fg.deobf("com.teamcofh:cofh_core:${mc_version}-${version_cofhcore}")
     //implementation fg.deobf("curse.maven:compactcrafting-429735:${version_compactcrafting}")
     compileOnly fg.deobf("curse.maven:corail-woodcutter-331983:${version_corail_woodcutter}")
