@@ -1,0 +1,80 @@
+{
+  "comment": "Survival EMC for the Apotheosis 1.20.1-7.4.8 enchantment module. The Warden drops one tendril with a chance of a second. Use a higher value than for the sculk catalyst, which also generates naturally.",
+  "values": {
+    "before": {
+      "apotheosis:warden_tendril": 16384
+    }
+  },
+  "groups": {
+    "infusion": {
+      "comment": "Infusion consumes one input and three lapis lazuli. Use the material cost of each batch as the EMC basis. Experience is renewable and has no direct ProjectE value. The library upgrade prices the empty item.",
+      "conversions": [
+        {
+          "output": "apotheosis:infused_breath",
+          "count": 3,
+          "ingredients": {
+            "minecraft:dragon_breath": 1,
+            "minecraft:lapis_lazuli": 3
+          }
+        },
+        {
+          "output": "apotheosis:infused_hellshelf",
+          "ingredients": {
+            "apotheosis:hellshelf": 1,
+            "minecraft:lapis_lazuli": 3
+          }
+        },
+        {
+          "output": "apotheosis:infused_seashelf",
+          "ingredients": {
+            "apotheosis:seashelf": 1,
+            "minecraft:lapis_lazuli": 3
+          }
+        },
+        {
+          "output": "apotheosis:deepshelf",
+          "ingredients": {
+            "apotheosis:dormant_deepshelf": 1,
+            "minecraft:lapis_lazuli": 3
+          }
+        },
+        {
+          "output": "apotheosis:improved_scrap_tome",
+          "count": 4,
+          "ingredients": {
+            "apotheosis:scrap_tome": 1,
+            "minecraft:lapis_lazuli": 3
+          }
+        },
+        {
+          "output": "apotheosis:extraction_tome",
+          "count": 4,
+          "ingredients": {
+            "apotheosis:improved_scrap_tome": 1,
+            "minecraft:lapis_lazuli": 3
+          }
+        },
+        {
+          "output": "apotheosis:ender_library",
+          "ingredients": {
+            "apotheosis:library": 1,
+            "minecraft:lapis_lazuli": 3
+          }
+        }
+      ]
+    },
+    "gilded_blackstone": {
+      "comment": "Use the maximum drop of five gold nuggets as the crafting cost for each gilded blackstone in a tier-two rectifier.",
+      "conversions": [
+        {
+          "output": "apotheosis:rectifier_t2",
+          "ingredients": {
+            "minecraft:amethyst_block": 4,
+            "minecraft:gold_nugget": 20,
+            "apotheosis:rectifier": 1
+          }
+        }
+      ]
+    }
+  }
+}

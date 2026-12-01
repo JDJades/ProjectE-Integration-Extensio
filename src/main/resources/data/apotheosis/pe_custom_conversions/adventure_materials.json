@@ -1,0 +1,14 @@
+{
+  "comment": "Start at 256 EMC for Mysterious Scrap Metal and triple the value at each rarity tier to match the Gem Cutting Table's substitution ratio. Gem Dust is valued at one quarter of a diamond.",
+  "values": {
+    "before": {
+      "apotheosis:common_material": 256,
+      "apotheosis:uncommon_material": 768,
+      "apotheosis:rare_material": 2304,
+      "apotheosis:epic_material": 6912,
+      "apotheosis:mythic_material": 20736,
+      "apotheosis:ancient_material": 62208,
+      "apotheosis:gem_dust": 2048
+    }
+  }
+}

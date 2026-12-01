@@ -1,0 +1,173 @@
+{
+  "comment": "Seed survival materials and dungeon loot. Golden Oak overrides the generic log value: a block yields one Skyroot log or wood and up to eight Golden Amber with Fortune III. Four logs craft into three wood.",
+  "values": {
+    "before": {
+      "aether:aether_dirt": 1,
+      "aether:holystone": 2,
+      "aether:quicksoil": 4,
+      "aether:cold_aercloud": 4,
+      "aether:aerogel": 8,
+      "aether:carved_stone": 8,
+      "aether:angelic_stone": 12,
+      "aether:hellfire_stone": 16,
+      "aether:ambrosium_shard": 32,
+      "aether:golden_amber": 32,
+      "aether:zanite_gemstone": 256,
+      "aether:enchanted_gravitite": 8192,
+      "FAKE|aether_icestone_material": 16,
+      "aether:berry_bush_stem": 16,
+      "aether:blue_berry": 16,
+      "aether:white_apple": 64,
+      "aether:aechor_petal": 32,
+      "aether:swet_ball": 32,
+      "aether:blue_gummy_swet": 64,
+      "aether:golden_gummy_swet": 64,
+      "aether:blue_moa_egg": 256,
+      "aether:white_moa_egg": 512,
+      "aether:black_moa_egg": 1024,
+      "aether:candy_cane": 16,
+      "aether:gingerbread_man": 32,
+      "aether:candy_cane_sword": 512,
+      "aether:present": 512,
+      "aether:swet_cape": 256,
+      "aether:chainmail_gloves": 512,
+      "aether:lightning_knife": 512,
+      "aether:victory_medal": 1024,
+      "aether:agility_cape": 4096,
+      "aether:cloud_staff": 4096,
+      "aether:flaming_sword": 8192,
+      "aether:golden_feather": 8192,
+      "aether:iron_bubble": 8192,
+      "aether:phoenix_bow": 8192,
+      "aether:sentry_boots": 8192,
+      "aether:shield_of_repulsion": 8192,
+      "aether:hammer_of_kingbdogz": 16384,
+      "aether:holy_sword": 16384,
+      "aether:invisibility_cloak": 16384,
+      "aether:lightning_sword": 16384,
+      "aether:pig_slayer": 16384,
+      "aether:regeneration_stone": 16384,
+      "aether:valkyrie_lance": 16384,
+      "aether:vampire_blade": 16384,
+      "aether:valkyrie_cape": 32768,
+      "aether:life_shard": 65536,
+      "aether:sun_altar": 65536,
+      "aether:bronze_dungeon_key": 16384,
+      "aether:silver_dungeon_key": 32768,
+      "aether:gold_dungeon_key": 65536,
+      "aether:neptune_boots": 8192,
+      "aether:neptune_chestplate": 16384,
+      "aether:neptune_gloves": 4096,
+      "aether:neptune_helmet": 10240,
+      "aether:neptune_leggings": 14336,
+      "aether:valkyrie_axe": 24576,
+      "aether:valkyrie_hoe": 16384,
+      "aether:valkyrie_pickaxe": 24576,
+      "aether:valkyrie_shovel": 8192,
+      "aether:valkyrie_boots": 16384,
+      "aether:valkyrie_chestplate": 32768,
+      "aether:valkyrie_gloves": 8192,
+      "aether:valkyrie_helmet": 20480,
+      "aether:valkyrie_leggings": 28672,
+      "aether:phoenix_boots": 16384,
+      "aether:phoenix_chestplate": 32768,
+      "aether:phoenix_gloves": 8192,
+      "aether:phoenix_helmet": 20480,
+      "aether:phoenix_leggings": 28672
+    }
+  },
+  "groups": {
+    "world_interactions": {
+      "comment": "Grass spreads from nearby blocks. Enchanting it consumes an Ambrosium Shard. A berry bush can be harvested for up to six berries with Fortune III and has a harvestable stem.",
+      "conversions": [
+        {
+          "ingredients": ["aether:aether_dirt"],
+          "output": "aether:aether_grass_block"
+        },
+        {
+          "ingredients": ["aether:aether_grass_block", "aether:ambrosium_shard"],
+          "output": "aether:enchanted_aether_grass_block"
+        },
+        {
+          "ingredients": {
+            "aether:berry_bush_stem": 1,
+            "aether:blue_berry": 6
+          },
+          "output": "aether:berry_bush"
+        }
+      ]
+    },
+    "icestone_working": {
+      "comment": "Use Icestone's reference cost for the Freezer and stonecutting outputs without making the ore block transmutable.",
+      "conversions": [
+        {
+          "ingredients": {
+            "aether:holystone": 5,
+            "aether:skyroot_planks": 3,
+            "FAKE|aether_icestone_material": 1
+          },
+          "output": "aether:freezer"
+        },
+        {
+          "ingredients": ["FAKE|aether_icestone_material"],
+          "output": "aether:icestone_slab",
+          "count": 2
+        },
+        {
+          "ingredients": ["FAKE|aether_icestone_material"],
+          "output": "aether:icestone_stairs"
+        },
+        {
+          "ingredients": ["FAKE|aether_icestone_material"],
+          "output": "aether:icestone_wall"
+        }
+      ]
+    },
+    "skyroot_buckets": {
+      "comment": "Filling a Skyroot Bucket with water, milk, poison or powder snow preserves the value of the reusable bucket.",
+      "conversions": [
+        {
+          "ingredients": ["aether:skyroot_bucket"],
+          "output": "aether:skyroot_water_bucket"
+        },
+        {
+          "ingredients": ["aether:skyroot_bucket"],
+          "output": "aether:skyroot_milk_bucket"
+        },
+        {
+          "ingredients": ["aether:skyroot_bucket"],
+          "output": "aether:skyroot_poison_bucket"
+        },
+        {
+          "ingredients": ["aether:skyroot_bucket"],
+          "output": "aether:skyroot_powder_snow_bucket"
+        }
+      ]
+    },
+    "phoenix_quenching": {
+      "comment": "Cooling equipped Phoenix armor in water converts each piece into its Obsidian counterpart.",
+      "conversions": [
+        {
+          "ingredients": ["aether:phoenix_boots"],
+          "output": "aether:obsidian_boots"
+        },
+        {
+          "ingredients": ["aether:phoenix_chestplate"],
+          "output": "aether:obsidian_chestplate"
+        },
+        {
+          "ingredients": ["aether:phoenix_gloves"],
+          "output": "aether:obsidian_gloves"
+        },
+        {
+          "ingredients": ["aether:phoenix_helmet"],
+          "output": "aether:obsidian_helmet"
+        },
+        {
+          "ingredients": ["aether:phoenix_leggings"],
+          "output": "aether:obsidian_leggings"
+        }
+      ]
+    }
+  }
+}

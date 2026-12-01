@@ -40,6 +40,11 @@ mandatory = false
 versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
+modId = "aether"
+mandatory = false
+versionRange = "(,0),[0,)"
+
+[[dependencies.${mod_id}]]
 modId = "alexscaves"
 mandatory = false
 versionRange = "(,0),[0,)"
@@ -174,6 +179,11 @@ versionRange = "(,0),[0,)"
 
 [[dependencies.${mod_id}]]
 modId = "tacz"
+mandatory = false
+versionRange = "(,0),[0,)"
+
+[[dependencies.${mod_id}]]
+modId = "tetra"
 mandatory = false
 versionRange = "(,0),[0,)"
 

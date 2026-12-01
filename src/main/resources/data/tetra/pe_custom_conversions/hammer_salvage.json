@@ -1,0 +1,21 @@
+{
+  "comment": "Use default ProjectE vanilla metal values and Fortune III. One piece of scrap can yield up to four gold ingots.",
+  "values": {
+    "before": {
+      "tetra:metal_scrap": 8192
+    }
+  },
+  "groups": {
+    "forge_hammer_salvage": {
+      "comment": "Breaking either half of the assembled hammer rolls for up to seven pieces of scrap or one iron block. The scrap drop has the higher default EMC.",
+      "conversions": [
+        {
+          "ingredients": {
+            "tetra:metal_scrap": 7
+          },
+          "output": "tetra:hammer_base"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "comment": "Iron's Spells 'n Spellbooks 1.20.1-3.4.0.9. Seed gathered materials and unmodified loot or trade items. Standard crafting recipes derive their EMC from the ingredients.",
+  "values": {
+    "before": {
+      "irons_spellbooks:arcane_essence": 48,
+      "irons_spellbooks:blood_vial": 32,
+      "irons_spellbooks:common_ink": 64,
+      "irons_spellbooks:frozen_bone": 144,
+      "irons_spellbooks:hogskin": 64,
+      "irons_spellbooks:blank_rune": 256,
+      "irons_spellbooks:lightning_bottle": 1024,
+      "irons_spellbooks:dragonskin": 1280,
+      "irons_spellbooks:cinder_essence": 2048,
+      "irons_spellbooks:ruined_book": 2048,
+      "irons_spellbooks:ancient_knowledge_fragment": 4096,
+      "irons_spellbooks:permafrost_shard": 4096,
+      "irons_spellbooks:arcane_salvage": 12288,
+      "irons_spellbooks:pedestal": 128,
+      "irons_spellbooks:fire_ale": 256,
+      "irons_spellbooks:netherward_tincture": 4096,
+      "irons_spellbooks:silver_ring": 4096,
+      "irons_spellbooks:invisibility_ring": 16384,
+      "irons_spellbooks:rotten_spell_book": 2048,
+      "irons_spellbooks:villager_spell_book": 12288,
+      "irons_spellbooks:blaze_spell_book": 16384,
+      "irons_spellbooks:evoker_spell_book": 49152,
+      "irons_spellbooks:necronomicon_spell_book": 65536,
+      "irons_spellbooks:tarnished_helmet": 4096,
+      "irons_spellbooks:keeper_flamberge": 24576,
+      "irons_spellbooks:magehunter": 32768,
+      "irons_spellbooks:blood_staff": 32768,
+      "irons_spellbooks:hither_thither_wand": 262144,
+      "FAKE|irons_spellbooks_experience_bottle": 1024
+    }
+  },
+  "groups": {
+    "missing_vanilla_ingredients": {
+      "comment": "Use the value of one smelted ingot for raw iron and a loot-based estimate for a Bottle o' Enchanting. An amethyst cluster yields up to sixteen shards with Fortune III. These references apply to the Iron's Spellbooks conversions.",
+      "conversions": [
+        {
+          "ingredients": {"minecraft:amethyst_shard": 16},
+          "output": "FAKE|irons_spellbooks_amethyst_cluster"
+        },
+        {
+          "ingredients": ["#forge:ingots/iron", "#forge:gems/amethyst"],
+          "output": "irons_spellbooks:shriving_stone"
+        },
+        {
+          "ingredients": ["FAKE|irons_spellbooks_experience_bottle", "irons_spellbooks:arcane_salvage"],
+          "output": "irons_spellbooks:emerald_stoneplate_ring"
+        },
+        {
+          "ingredients": {
+            "irons_spellbooks:rotten_spell_book": 1,
+            "irons_spellbooks:magic_cloth": 2,
+            "FAKE|irons_spellbooks_amethyst_cluster": 1,
+            "minecraft:honey_bottle": 1,
+            "minecraft:spore_blossom": 1,
+            "minecraft:glow_ink_sac": 1
+          },
+          "output": "irons_spellbooks:druidic_spell_book"
+        }
+      ]
+    },
+    "lightning_rod_staff": {
+      "comment": "Using an Energized Core on a lightning rod during a thunderstorm consumes both to yield the staff.",
+      "conversions": [
+        {
+          "ingredients": ["irons_spellbooks:energized_core", "minecraft:lightning_rod"],
+          "output": "irons_spellbooks:lightning_rod"
+        }
+      ]
+    },
+    "alchemist_cauldron": {
+      "comment": "The cauldron returns a bottle when a liquid is poured in and uses a bottle for each extracted result. The net bottle cost depends on the batch sizes.",
+      "conversions": [
+        {
+          "ingredients": {"irons_spellbooks:common_ink": 4, "minecraft:copper_ingot": 1, "minecraft:glass_bottle": -3},
+          "output": "irons_spellbooks:uncommon_ink"
+        },
+        {
+          "ingredients": {"irons_spellbooks:uncommon_ink": 4, "minecraft:iron_ingot": 1, "minecraft:glass_bottle": -3},
+          "output": "irons_spellbooks:rare_ink"
+        },
+        {
+          "ingredients": {"irons_spellbooks:rare_ink": 4, "minecraft:gold_ingot": 1, "minecraft:glass_bottle": -3},
+          "output": "irons_spellbooks:epic_ink"
+        },
+        {
+          "ingredients": {"irons_spellbooks:epic_ink": 4, "minecraft:amethyst_shard": 1, "minecraft:glass_bottle": -3},
+          "output": "irons_spellbooks:legendary_ink"
+        },
+        {
+          "ingredients": {"minecraft:potion{Potion:\"minecraft:strong_healing\"}": 2, "minecraft:oak_log": 1, "minecraft:glass_bottle": -1},
+          "output": "irons_spellbooks:oakskin_elixir"
+        },
+        {
+          "ingredients": {"irons_spellbooks:oakskin_elixir": 2, "minecraft:amethyst_shard": 1, "minecraft:glass_bottle": -1},
+          "output": "irons_spellbooks:greater_oakskin_elixir"
+        },
+        {
+          "ingredients": {"minecraft:potion{Potion:\"minecraft:strong_healing\"}": 4, "minecraft:amethyst_shard": 1, "minecraft:glass_bottle": -3},
+          "output": "irons_spellbooks:greater_healing_potion"
+        },
+        {
+          "ingredients": {"minecraft:potion{Potion:\"minecraft:long_invisibility\"}": 4, "irons_spellbooks:shriving_stone": 1, "minecraft:glass_bottle": -3},
+          "output": "irons_spellbooks:invisibility_elixir"
+        },
+        {
+          "ingredients": {"irons_spellbooks:invisibility_elixir": 1, "FAKE|irons_spellbooks_amethyst_cluster": 1, "minecraft:glass_bottle": 3},
+          "output": "irons_spellbooks:greater_invisibility_elixir",
+          "count": 4
+        },
+        {
+          "ingredients": {"minecraft:potion{Potion:\"irons_spellbooks:instant_mana_three\"}": 4, "minecraft:ender_pearl": 1, "minecraft:glass_bottle": -3},
+          "output": "irons_spellbooks:evasion_elixir"
+        },
+        {
+          "ingredients": {"irons_spellbooks:evasion_elixir": 1, "minecraft:dragon_breath": 1, "minecraft:glass_bottle": 3},
+          "output": "irons_spellbooks:greater_evasion_elixir",
+          "count": 4
+        }
+      ]
+    },
+    "mana_brewing": {
+      "comment": "ProjectE maps the earlier mana potions through brewing. Supply the amethyst cluster cost for Mana IV using a three-bottle brewing stand batch.",
+      "conversions": [
+        {
+          "ingredients": {"minecraft:potion{Potion:\"irons_spellbooks:instant_mana_three\"}": 3, "FAKE|irons_spellbooks_amethyst_cluster": 1},
+          "output": "minecraft:potion{Potion:\"irons_spellbooks:instant_mana_four\"}",
+          "count": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "comment": "Survival items from Tetra 6.17.0. Salvage costs use vanilla outputs, default ProjectE values and Fortune III.",
+  "values": {
+    "before": {
+      "tetra:dragon_sinew": 16384,
+      "tetra:combustion_chamber": 8192,
+      "tetra:lubricant_dispenser": 4096,
+      "tetra:planar_stabilizer": 8192
+    }
+  },
+  "groups": {
+    "geode_and_gem_salvage": {
+      "comment": "Shattering each pristine gem can return the amounts below. Opening the dropped Geode item can yield one pristine emerald or up to four vanilla emeralds.",
+      "conversions": [
+        {
+          "ingredients": { "minecraft:amethyst_shard": 4 },
+          "output": "tetra:pristine_amethyst"
+        },
+        {
+          "ingredients": { "minecraft:lapis_lazuli": 14 },
+          "output": "tetra:pristine_lapis"
+        },
+        {
+          "ingredients": { "minecraft:diamond": 4 },
+          "output": "tetra:pristine_diamond"
+        },
+        {
+          "ingredients": { "minecraft:emerald": 4 },
+          "output": "tetra:pristine_emerald"
+        },
+        {
+          "ingredients": [ "tetra:pristine_emerald" ],
+          "output": "tetra:geode"
+        }
+      ]
+    },
+    "forged_part_salvage": {
+      "comment": "Use the most valuable vanilla drop from each part's salvage action, including the prying action for the Quick Latch.",
+      "conversions": [
+        {
+          "ingredients": { "minecraft:iron_ingot": 4 },
+          "output": "tetra:forged_mesh"
+        },
+        {
+          "ingredients": { "minecraft:iron_ingot": 4 },
+          "output": "tetra:forged_beam"
+        },
+        {
+          "ingredients": { "minecraft:iron_ingot": 4 },
+          "output": "tetra:forged_bolt"
+        },
+        {
+          "ingredients": { "minecraft:iron_ingot": 4 },
+          "output": "tetra:vent_plate"
+        },
+        {
+          "ingredients": { "minecraft:gold_nugget": 14 },
+          "output": "tetra:quick_latch"
+        },
+        {
+          "ingredients": { "tetra:metal_scrap": 11 },
+          "output": "tetra:earthpiercer"
+        },
+        {
+          "ingredients": { "tetra:metal_scrap": 15 },
+          "output": "tetra:stonecutter"
+        }
+      ]
+    },
+    "forged_block_salvage": {
+      "comment": "Silk Touch drops these blocks. Their costs cover the maximum scrap from breaking them without Silk Touch.",
+      "conversions": [
+        {
+          "ingredients": { "tetra:metal_scrap": 13 },
+          "output": "tetra:forged_workbench"
+        },
+        {
+          "ingredients": { "tetra:metal_scrap": 7 },
+          "output": "tetra:forged_pillar"
+        },
+        {
+          "ingredients": { "tetra:metal_scrap": 7 },
+          "output": "tetra:forged_platform"
+        },
+        {
+          "ingredients": { "tetra:metal_scrap": 5 },
+          "output": "tetra:forged_platform_slab"
+        },
+        {
+          "ingredients": { "tetra:metal_scrap": 7 },
+          "output": "tetra:forged_wall"
+        }
+      ]
+    }
+  }
+}
