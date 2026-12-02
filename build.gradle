@@ -14,6 +14,11 @@ base {
 // Mojang ships Java 17 to end users in 1.18+, so your mod should target Java 17.
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
+sourceSets {
+    fantasyEndingDevFix
+    esotericSpellsDevFix
+}
+
 //println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
 minecraft {
     // You must be aware of the Mojang license when using the 'official' mappings.
@@ -46,6 +51,16 @@ minecraft {
             mods {
                 "${mod_id}" {
                     source sourceSets.main
+                }
+                if (version_fantasy_ending == '7642083') {
+                    pei_fantasy_ending_dev_fix {
+                        source sourceSets.fantasyEndingDevFix
+                    }
+                }
+                if (version_esoteric_spells == '9901168') {
+                    pei_esoteric_spells_dev_fix {
+                        source sourceSets.esotericSpellsDevFix
+                    }
                 }
             }
         }

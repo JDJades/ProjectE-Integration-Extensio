@@ -1,0 +1,116 @@
+{
+  "comment": "T.O Magic 'n Extras 7.2.0. Seed boss drops, world loot and structure blocks. Standard crafting and smithing recipes propagate their ingredient costs.",
+  "values": {
+    "before": {
+      "traveloptics:runed_purpur_block": 192,
+      "traveloptics:duskwood_bookshelf": 512,
+      "traveloptics:void_manuscript": 1024,
+      "traveloptics:ancient_experiment_log_seventeen": 4096,
+      "traveloptics:catalytic_aqua_gel": 4096,
+      "traveloptics:catalytic_fire_gel": 4096,
+      "traveloptics:catalytic_nature_gel": 4096,
+      "traveloptics:hullbreaker_scales": 4096,
+      "traveloptics:obsidian_bookshelf": 4096,
+      "traveloptics:resonant_scrap": 4096,
+      "traveloptics:end_eruption_bomb": 8192,
+      "traveloptics:dorsal_of_ruined_reverie": 8192,
+      "traveloptics:kyrexi_claws": 8192,
+      "traveloptics:scale_of_ruined_reverie": 8192,
+      "traveloptics:frosted_cryostorm_bracelet": 16384,
+      "traveloptics:verdant_spellweave_ingot": 16384,
+      "traveloptics:withered_chlorosis_bracelet": 16384,
+      "traveloptics:amulet_of_spectral_shift": 24576,
+      "traveloptics:nightstalkers_band": 24576,
+      "traveloptics:shattered_hydrocharge_bracelet": 24576,
+      "traveloptics:void_spellweave_ingot": 24576,
+      "traveloptics:abyssal_spellweave_ingot": 32768,
+      "traveloptics:desert_jewel_fragment": 32768,
+      "traveloptics:eldritch_echo": 32768,
+      "traveloptics:eldritch_upgrade_orb": 32768,
+      "traveloptics:last_glow": 32768,
+      "traveloptics:mechanized_catalyst": 32768,
+      "traveloptics:pyro_spellweave_ingot": 32768,
+      "traveloptics:tremor_core": 32768,
+      "traveloptics:waning_trilune_accord": 32768,
+      "traveloptics:abyssal_tentacle": 49152,
+      "traveloptics:catalytic_weapon_parts": 49152,
+      "traveloptics:echo_winglet": 49152,
+      "traveloptics:flame_tempered_handguard": 49152,
+      "traveloptics:lightning_spellweave_ingot": 49152,
+      "traveloptics:pocket_black_hole": 49152,
+      "traveloptics:codex_of_the_crushing_depths": 65536,
+      "traveloptics:cradle_of_will": 65536,
+      "traveloptics:tome_of_abyssal_flora": 65536,
+      "traveloptics:withered_excrucis": 65536,
+      "traveloptics:archive_of_abyssal_secrets": 98304,
+      "traveloptics:gauntlet_of_extinction": 98304,
+      "traveloptics:harbingers_wrath": 98304,
+      "traveloptics:infernal_devastator": 98304,
+      "traveloptics:scourge_of_the_sands": 98304,
+      "traveloptics:abyssal_tidecaller": 131072,
+      "traveloptics:chronicles_of_the_firelord": 131072,
+      "traveloptics:cursed_wraithblade": 131072,
+      "traveloptics:flames_of_eldritch": 131072,
+      "traveloptics:the_accused_codex": 131072,
+      "traveloptics:voidstrike_reaper": 131072,
+      "traveloptics:staff_of_the_storm_empress": 196608,
+      "traveloptics:stellothorn": 196608,
+      "traveloptics:lament_of_the_moon": 262144,
+      "traveloptics:reckoning_of_the_eternal_hunger": 262144,
+      "FAKE|traveloptics_toxic_cave_map": 8192,
+      "FAKE|traveloptics_sunken_fate": 24576,
+      "FAKE|traveloptics_wrong_direction_four": 65536
+    }
+  },
+  "groups": {
+    "special_crafting_ingredients": {
+      "comment": "The Eye uses a Toxic Caves map made after researching the matching tablet. The cost represents that map only in this conversion.",
+      "conversions": [
+        {
+          "ingredients": [
+            "FAKE|traveloptics_toxic_cave_map",
+            "alexscaves:pearl",
+            "minecraft:blaze_powder",
+            "minecraft:ender_eye",
+            "minecraft:poisonous_potato"
+          ],
+          "output": "traveloptics:eye_of_moonlight"
+        }
+      ]
+    },
+    "mage_trades": {
+      "comment": "Use the lower base price for repeatable trade offers. The lore costs represent the specific story rewards accepted by the mages.",
+      "conversions": [
+        {
+          "ingredients": {"alexscaves:toxic_paste": 3, "minecraft:glass_bottle": 1},
+          "output": "traveloptics:bottled_raincloud"
+        },
+        {
+          "ingredients": ["FAKE|traveloptics_sunken_fate"],
+          "output": "traveloptics:guide_to_watery_whispers"
+        },
+        {
+          "ingredients": {"minecraft:painting": 1, "traveloptics:void_manuscript": 15},
+          "output": "traveloptics:painting_eldritch_mage"
+        },
+        {
+          "ingredients": {"minecraft:painting": 1, "traveloptics:void_manuscript": 20},
+          "output": "traveloptics:painting_moonless_night"
+        },
+        {
+          "ingredients": ["FAKE|traveloptics_wrong_direction_four", "traveloptics:waning_trilune_accord"],
+          "output": "traveloptics:necklace_of_trilune_accord"
+        }
+      ]
+    },
+    "tremorzilla_reward": {
+      "comment": "The owner spends one Tremor Core on a tamed baby Tremorzilla to receive the base staff once. The other forms use the normal crafting recipes.",
+      "conversions": [
+        {
+          "ingredients": ["traveloptics:tremor_core"],
+          "output": "traveloptics:titanlord_scepter"
+        }
+      ]
+    }
+  }
+}

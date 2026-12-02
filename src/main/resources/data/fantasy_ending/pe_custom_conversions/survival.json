@@ -1,0 +1,43 @@
+{
+  "comment": "Fantasy Ending 2.7.20. Seed the flowers harvested after the Ultimate Order Manager kills a mob and account for acquisitions outside ordinary crafting.",
+  "values": {
+    "before": {
+      "fantasy_ending:flower_of_overwhelming_0": 64,
+      "fantasy_ending:flower_of_overwhelming_1": 64,
+      "fantasy_ending:flower_of_overwhelming_2": 64
+    }
+  },
+  "groups": {
+    "void_gold": {
+      "comment": "Each gold ingot thrown into the void has a base one-percent chance of yielding one DreamShadow Metal. Round the expected 100 ingots down to 99 so the EMC also divides evenly into nine nuggets at the default gold ingot price.",
+      "conversions": [
+        {
+          "ingredients": {"minecraft:gold_ingot": 99},
+          "output": "fantasy_ending:dream_shadow_metal"
+        }
+      ]
+    },
+    "flower_ceremony": {
+      "comment": "The ceremony turns one Golden Feather into one Magic Feather. Each of the eight surrounding flowers has a one-in-eight chance of being consumed. All three flower variants have the same EMC.",
+      "conversions": [
+        {
+          "ingredients": ["fantasy_ending:golden_feather", "fantasy_ending:flower_of_overwhelming_0"],
+          "output": "fantasy_ending:magic_feather"
+        }
+      ]
+    },
+    "ultimate_order_manager_summon": {
+      "comment": "A craftable survival boss summon priced from the four Nether Stars, four DreamShadow Metal and FantasyEnding Ingot it consumes.",
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:nether_star": 4,
+            "fantasy_ending:dream_shadow_metal": 4,
+            "fantasy_ending:fantasy_ending_ingot": 1
+          },
+          "output": "fantasy_ending:uom_spawn_egg"
+        }
+      ]
+    }
+  }
+}

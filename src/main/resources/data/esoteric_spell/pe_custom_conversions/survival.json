@@ -1,0 +1,23 @@
+{
+  "comment": "The Rising Inolia Ring is the reward for the trial started with the Origin Tome. The harder Origin Trial requires wearing that ring and rewards the Rising Zeroing Ring.",
+  "values": {
+    "before": {
+      "esoteric_spell:rising_inolia_ring": 524288,
+      "esoteric_spell:rising_zeroing_ring": 1048576
+    }
+  },
+  "groups": {
+    "sorcerer_trade": {
+      "comment": "Use the Esoteric Sorcerer's base trade for the spell slot upgrade.",
+      "conversions": [
+        {
+          "ingredients": {
+            "irons_spellbooks:lesser_spell_slot_upgrade": 6,
+            "irons_spellbooks:blank_rune": 3
+          },
+          "output": "esoteric_spell:esoteric_spell_slot_upgrade"
+        }
+      ]
+    }
+  }
+}

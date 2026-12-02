@@ -1,0 +1,9 @@
+modLoader = "lowcodefml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "pei_fantasy_ending_dev_fix"
+version = "1"
+displayName = "PEI Fantasy Ending Development Fix"
+description = "Works around Fantasy Ending 2.7.20 startup issues in the development environment."

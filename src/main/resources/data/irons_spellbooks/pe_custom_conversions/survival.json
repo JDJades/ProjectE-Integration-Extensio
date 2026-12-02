@@ -1,5 +1,5 @@
 {
-  "comment": "Iron's Spells 'n Spellbooks 1.20.1-3.4.0.9. Seed gathered materials and unmodified loot or trade items. Standard crafting recipes derive their EMC from the ingredients.",
+  "comment": "Iron's Spells 'n Spellbooks survival values. Divine Soulshard is a Fire Boss drop. Pyrium Ingot is Citadel Vault loot and blasts into five ancient debris at 12288 EMC each. Standard crafting recipes derive their EMC from the ingredients.",
   "values": {
     "before": {
       "irons_spellbooks:arcane_essence": 48,
@@ -15,6 +15,8 @@
       "irons_spellbooks:ancient_knowledge_fragment": 4096,
       "irons_spellbooks:permafrost_shard": 4096,
       "irons_spellbooks:arcane_salvage": 12288,
+      "irons_spellbooks:divine_soulshard": 32768,
+      "irons_spellbooks:pyrium_ingot": 61440,
       "irons_spellbooks:pedestal": 128,
       "irons_spellbooks:fire_ale": 256,
       "irons_spellbooks:netherward_tincture": 4096,
