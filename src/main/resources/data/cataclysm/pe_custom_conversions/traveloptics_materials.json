@@ -1,5 +1,5 @@
 {
-  "comment": "Cataclysm 3.31 drops and structure loot used by T.O Magic. Ancient metal, black steel and lacrima drop from regular mobs or elites. Harbinger drops a block that unpacks to nine witherite ingots. Maledictus and Scylla give three to four of their rare materials; Ignis drops one ingot. The other values cover equipment drops, archaeology and elite drops used directly in recipes.",
+  "comment": "Cataclysm 3.31 drops and structure loot used by T.O Magic. Ancient metal, black steel and lacrima drop from regular mobs or elites. Harbinger drops a block that unpacks to nine witherite ingots. Maledictus and Scylla give three to four of their rare materials, and Ignis drops three ingots.",
   "values": {
     "before": {
       "cataclysm:amethyst_crab_meat": 128,
@@ -11,21 +11,11 @@
       "cataclysm:coral_chunk": 8192,
       "cataclysm:necklace_of_the_desert": 4096,
       "cataclysm:void_core": 8192,
-      "cataclysm:lava_power_cell": 2048,
+      "cataclysm:lava_power_cell": 3072,
       "cataclysm:witherite_block": 36864,
       "cataclysm:cursium_ingot": 12288,
       "cataclysm:essence_of_the_storm": 16384,
       "cataclysm:ignitium_ingot": 32768
-    }
-  },
-  "groups": {
-    "amethyst_blessing": {
-      "conversions": [
-        {
-          "ingredients": ["cataclysm:amethyst_crab_meat"],
-          "output": "cataclysm:blessed_amethyst_crab_meat"
-        }
-      ]
     }
   }
 }
