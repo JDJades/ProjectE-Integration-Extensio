@@ -71,6 +71,7 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
     mavenCentral()
+    maven { name 'MinecraftForge'; url 'https://maven.minecraftforge.net/'; content { includeGroup 'net.minecraftforge' } }
     maven { name 'Create'; url 'https://maven.createmod.net'; content { includeGroup 'com.simibubi.create'; includeGroup 'net.createmod.ponder'; includeGroup 'dev.engine-room.flywheel' } }
     maven { name 'RegistrateMirror'; url 'https://maven.ithundxr.dev/mirror'; content { includeGroup 'com.tterrag.registrate' } }
     maven { name 'ForgeConfigAPIPort'; url 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'; content { includeGroup 'fuzs.forgeconfigapiport' } }
@@ -118,7 +119,7 @@ repositories {
 }
 
 dependencies {
-    minecraft "net.neoforged:forge:${mc_version}-${forge_version}"
+    minecraft "net.minecraftforge:forge:${mc_version}-${forge_version}"
 
     // ======================= [ Required Mods ] =======================
     implementation fg.deobf("curse.maven:projecte-226410:${version_projecte}")
@@ -131,20 +132,29 @@ dependencies {
     runtimeOnly fg.deobf("curse.maven:apothic-attributes-898963:${version_apothic_attributes}")
     runtimeOnly fg.deobf("dev.architectury:architectury-forge:${version_architectury}")
     runtimeOnly fg.deobf("curse.maven:athena-841890:${version_athena}")
+    runtimeOnly fg.deobf("curse.maven:arcanemag-1612220:${version_arcane_mag}")
+    runtimeOnly fg.deobf("curse.maven:alexs-caves-924854:${version_alexcaves}")
     runtimeOnly fg.deobf("curse.maven:balm-531761:${version_balm}")
     runtimeOnly fg.deobf("com.brandon3055.brandonscore:BrandonsCore:${mc_version}-${version_brandonscore}:universal")
     runtimeOnly fg.deobf("top.theillusivec4.caelus:caelus-forge:${version_caelus}")
     runtimeOnly fg.deobf("smashingmods:chemlib:${version_chemlib}")
     runtimeOnly fg.deobf("curse.maven:citadel-331936:${version_citadel}")
+    runtimeOnly fg.deobf("curse.maven:lendercataclysm-551586:${version_cataclysm}")
     runtimeOnly fg.deobf("io.codechicken:CodeChickenLib:${mc_version}-${version_codechickenlib}:universal")
     //runtimeOnly fg.deobf("team.chisel.ctm:CTM:${version_ctm}")
     runtimeOnly fg.deobf("curse.maven:cucumber-272335:${version_cucumber}")
     runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${version_curios}")
     runtimeOnly fg.deobf("curse.maven:cyclops-core-232758:${version_cyclopscore}")
     runtimeOnly fg.deobf("sirttas.dpanvil:DPAnvil:${version_datapackanvil}")
+    runtimeOnly fg.deobf("curse.maven:endinglibrary-1471165:${version_ending_library}")
+    runtimeOnly fg.deobf("curse.maven:es-esoteric-spells-irons-spells-addon-1654809:${version_esoteric_spells}")
+    runtimeOnly fg.deobf("curse.maven:fantasy-ending-1420337:${version_fantasy_ending}")
     //runtimeOnly fg.deobf("curse.maven:ftb-library-404465:${version_ftb_library}")
     runtimeOnly fg.deobf("software.bernie.geckolib:geckolib-forge-${version_geckolib}")
+    runtimeOnly fg.deobf("curse.maven:gtbcs-spelllib-1194714:${version_gtbc_spell_lib}")
+    runtimeOnly fg.deobf("curse.maven:irons-lib-1492763:${version_irons_lib}")
     runtimeOnly fg.deobf("curse.maven:irons-spells-n-spellbooks-855414:${version_irons_spellbooks}")
+    runtimeOnly fg.deobf("curse.maven:lionfish-api-1001614:${version_lionfish_api}")
     //implementation fg.deobf("slimeknights.mantle:Mantle:${version_mantle}")
     compileOnly fg.deobf("com.klikli_dev:modonomicon-${mc_version}-common:${version_modonomicon}")
     implementation fg.deobf("com.klikli_dev:modonomicon-${mc_version}-forge:${version_modonomicon}")
@@ -156,6 +166,8 @@ dependencies {
     runtimeOnly fg.deobf("vazkii.patchouli:Patchouli:${version_patchouli}")
     runtimeOnly fg.deobf("curse.maven:placebo-283644:${version_placebo}")
     runtimeOnly fg.deobf("curse.maven:playeranimator-658587:${version_playeranimator}")
+    runtimeOnly fg.deobf("curse.maven:timeless-and-classics-zero-1028108:${version_tacz}")
+    runtimeOnly fg.deobf("curse.maven:to-tweaks-irons-spells-1046916:${version_to_magic}")
     implementation fg.deobf("curse.maven:resourceful-lib-570073:${version_resourceful_lib}")
     implementation fg.deobf("net.tslat.smartbrainlib:SmartBrainLib-neoforge-${mc_version}:${version_smartbrainlib}")
     //runtimeOnly fg.deobf("curse.maven:structure-gel-api-378802:${version_structuregelapi}")
