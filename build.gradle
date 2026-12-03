@@ -17,6 +17,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 sourceSets {
     fantasyEndingDevFix
     esotericSpellsDevFix
+    wizardTerraCuriosDevFix
 }
 
 //println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
@@ -60,6 +61,11 @@ minecraft {
                 if (version_esoteric_spells == '9901168') {
                     pei_esoteric_spells_dev_fix {
                         source sourceSets.esotericSpellsDevFix
+                    }
+                }
+                if (version_wizard_terra_curios == '9253438') {
+                    pei_wizard_terra_curios_dev_fix {
+                        source sourceSets.wizardTerraCuriosDevFix
                     }
                 }
             }
@@ -140,6 +146,10 @@ dependencies {
     implementation fg.deobf("curse.maven:projecte-226410:${version_projecte}")
 
     // ======================= [ Runtime Mods ] =======================
+    runtimeOnly fg.deobf("curse.maven:te-terra-equipment-1548352:${version_terra_equipment}")
+    runtimeOnly fg.deobf("curse.maven:wtc-wizard-terra-curios-new-1547782:${version_wizard_terra_curios}")
+    runtimeOnly fg.deobf("curse.maven:terra-curio-1027625:${version_terra_curio}")
+    runtimeOnly fg.deobf("curse.maven:terra-entity-1173196:${version_terra_entity}")
     //runtimeOnly fg.deobf("curse.maven:aether-255308:${version_aether}")
     //runtimeOnly fg.deobf("curse.maven:alltheores-405593:${version_alltheores}")
     //runtimeOnly fg.deobf("curse.maven:apotheosis-313970:${version_apotheosis}")
@@ -157,14 +167,14 @@ dependencies {
     //runtimeOnly fg.deobf("io.codechicken:CodeChickenLib:${mc_version}-${version_codechickenlib}:universal")
     //runtimeOnly fg.deobf("team.chisel.ctm:CTM:${version_ctm}")
     //runtimeOnly fg.deobf("curse.maven:cucumber-272335:${version_cucumber}")
-    //runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${version_curios}")
+    runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${version_curios}")
     //runtimeOnly fg.deobf("curse.maven:cyclops-core-232758:${version_cyclopscore}")
     //runtimeOnly fg.deobf("sirttas.dpanvil:DPAnvil:${version_datapackanvil}")
     //runtimeOnly fg.deobf("curse.maven:endinglibrary-1471165:${version_ending_library}")
     //runtimeOnly fg.deobf("curse.maven:es-esoteric-spells-irons-spells-addon-1654809:${version_esoteric_spells}")
     //runtimeOnly fg.deobf("curse.maven:fantasy-ending-1420337:${version_fantasy_ending}")
     //runtimeOnly fg.deobf("curse.maven:ftb-library-404465:${version_ftb_library}")
-    //runtimeOnly fg.deobf("software.bernie.geckolib:geckolib-forge-${version_geckolib}")
+    runtimeOnly fg.deobf("software.bernie.geckolib:geckolib-forge-${version_geckolib}")
     //runtimeOnly fg.deobf("curse.maven:gtbcs-spelllib-1194714:${version_gtbc_spell_lib}")
     //runtimeOnly fg.deobf("curse.maven:irons-lib-1492763:${version_irons_lib}")
     //runtimeOnly fg.deobf("curse.maven:irons-spells-n-spellbooks-855414:${version_irons_spellbooks}")
@@ -172,7 +182,7 @@ dependencies {
     //implementation fg.deobf("slimeknights.mantle:Mantle:${version_mantle}")
     compileOnly fg.deobf("com.klikli_dev:modonomicon-${mc_version}-common:${version_modonomicon}")
     compileOnly fg.deobf("com.klikli_dev:modonomicon-${mc_version}-forge:${version_modonomicon}")
-    runtimeOnly fg.deobf("curse.maven:mutil-351914:${version_mutil}")
+    //runtimeOnly fg.deobf("curse.maven:mutil-351914:${version_mutil}")
     //runtimeOnly fg.deobf("curse.maven:myrtrees-546151:${version_myrtrees}")
     compileOnly fg.deobf("novamachina.novacore:novacore:${version_novacore}")
     //runtimeOnly fg.deobf("curse.maven:obfuscate-289380:${version_obfuscate}")
@@ -186,7 +196,7 @@ dependencies {
     compileOnly fg.deobf("net.tslat.smartbrainlib:SmartBrainLib-neoforge-${mc_version}:${version_smartbrainlib}")
     //runtimeOnly fg.deobf("curse.maven:sona-survival-101-1023345:${version_sona}")
     //runtimeOnly fg.deobf("curse.maven:structure-gel-api-378802:${version_structuregelapi}")
-    runtimeOnly fg.deobf("curse.maven:tetra-289712:${version_tetra}")
+    //runtimeOnly fg.deobf("curse.maven:tetra-289712:${version_tetra}")
 
     //runtimeOnly fg.deobf("curse.maven:rechiseled-558998:${version_rechiseled}")
     //runtimeOnly fg.deobf("curse.maven:fusion-connected-textures-854949:${version_fusion}")

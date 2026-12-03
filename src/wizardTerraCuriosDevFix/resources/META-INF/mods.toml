@@ -1,0 +1,9 @@
+modLoader = "lowcodefml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "pei_wizard_terra_curios_dev_fix"
+version = "1"
+displayName = "PEI Wizard Terra Curios Development Fix"
+description = "Uses defaults for Wizard Terra Curios 1.6.52 values read before config loading."

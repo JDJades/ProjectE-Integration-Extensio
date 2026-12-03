@@ -1,0 +1,8 @@
+{
+  "comment": "The Soul of Flight used in Terra Equipment's Soaring Potion has a 35% chance to drop from the Wither in Wizard Terra Curios New 1.6.52.",
+  "values": {
+    "before": {
+      "wizard_terra_cuiros:soul_of_flight": 49152
+    }
+  }
+}

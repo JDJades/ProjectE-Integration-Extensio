@@ -1,0 +1,59 @@
+{
+  "comment": "Seed materials obtained by mining and smelting in Terra Equipment 1.1.4. The parallel deepslate metal tiers cost more as their veins get deeper, and chlorophyte also requires a jungle. Crimtane, demonite and hellstone ingot values divide evenly into nine nuggets.",
+  "values": {
+    "before": {
+      "terra_equipment:amethyst": 256,
+      "terra_equipment:amber": 384,
+      "terra_equipment:cold_crystal": 384,
+      "terra_equipment:gelstone": 128,
+      "terra_equipment:heim": 192,
+      "terra_equipment:jade": 256,
+      "terra_equipment:opal": 384,
+      "terra_equipment:ruby": 256,
+      "terra_equipment:sapphire": 256,
+      "terra_equipment:spore_root": 32,
+      "terra_equipment:sturdy_fossil": 256,
+      "terra_equipment:topaz": 256,
+      "terra_equipment:winter_marrow": 256,
+      "terra_equipment:crimtane_ingot": 432,
+      "terra_equipment:demonite_ingot": 432,
+      "terra_equipment:hellstone_ingot": 864,
+      "terra_equipment:cobalt_ingot": 512,
+      "terra_equipment:palladium_ingot": 512,
+      "terra_equipment:mythril_ingot": 768,
+      "terra_equipment:orichalcum_ingot": 768,
+      "terra_equipment:adamantite_ingot": 1024,
+      "terra_equipment:titanium_ingot": 1024,
+      "terra_equipment:chlorophyte_ingot": 1536
+    }
+  },
+  "groups": {
+    "potion_ingredients": {
+      "comment": "A reusable water source fills one empty bottle. For potions that consume unpriced raw iron or amethyst clusters, use the equivalent smelted iron or up to sixteen amethyst shards from Fortune III.",
+      "conversions": [
+        {
+          "output": "terra_equipment:bottled_water",
+          "ingredients": ["terra_equipment:bottle"]
+        },
+        {
+          "output": "terra_equipment:iron_skin_potion",
+          "ingredients": ["terra_equipment:bottled_water", "minecraft:sunflower", "minecraft:iron_ingot"]
+        },
+        {
+          "output": "terra_equipment:endurance_potion",
+          "ingredients": ["terra_equipment:bottled_water", "minecraft:iron_block", "minecraft:azure_bluet"]
+        },
+        {
+          "output": "terra_equipment:lifeforce_potion",
+          "ingredients": {
+            "terra_equipment:bottled_water": 1,
+            "minecraft:amethyst_shard": 16,
+            "minecraft:blue_orchid": 1,
+            "minecraft:cornflower": 1,
+            "minecraft:kelp": 1
+          }
+        }
+      ]
+    }
+  }
+}
