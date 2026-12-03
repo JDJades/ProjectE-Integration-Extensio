@@ -21,6 +21,14 @@ Extensio targets **Minecraft 1.20.1**, **Forge 47.x**, and **Java 17**. Install 
 
 See the [integration source code](src/main/java/com/wjx/neoforge/projecteintegration_ext/addons), [handwritten data](src/main/resources/data), and [generated data](src/generated/resources/data) for coverage.
 
+### Per-mod switches
+
+Extensio creates `config/projecteintegration_ext_enable_mod.toml` on startup. Set a mod ID under `[mods]`, for example `create = false`, then restart the game or server. All switches default to enabled.
+
+Disabling a mod skips Extensio's bundled EMC values, recipe mappers, and NBT support for it. ProjectE, other mods, and external data packs can still assign EMC to those items. The `minecraft` switch controls Extensio's vanilla adjustments, and `projecteintegration_ext` controls its shared metal tag values.
+
+ProjectE recalculates EMC and skips its pregenerated cache while any switch is off.
+
 ## Building from source
 
 Use JDK 17 and the Gradle Wrapper. The development environment uses Forge 47.4.20.

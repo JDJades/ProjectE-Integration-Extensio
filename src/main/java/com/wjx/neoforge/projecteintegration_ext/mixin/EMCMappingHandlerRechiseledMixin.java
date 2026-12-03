@@ -1,7 +1,6 @@
 package com.wjx.neoforge.projecteintegration_ext.mixin;
 
 import com.wjx.neoforge.projecteintegration_ext.addons.RechiseledAddon;
-import com.wjx.neoforge.projecteintegration_ext.config.EmcConfig;
 import moze_intel.projecte.api.mapper.generator.IValueGenerator;
 import moze_intel.projecte.api.nss.NormalizedSimpleStack;
 import moze_intel.projecte.emc.EMCMappingHandler;
@@ -21,7 +20,7 @@ public class EMCMappingHandlerRechiseledMixin {
             IValueGenerator<NormalizedSimpleStack, BigFraction> generator) {
         // Use the server's chiseling API when available. Modify the generated map before ProjectE drops zero values.
         var rechiseled = ModList.get().getModContainerById(RechiseledAddon.MOD_ID);
-        if (rechiseled.isEmpty() || !EmcConfig.RECHISELED_EMC.get()
+        if (rechiseled.isEmpty()
                 || rechiseled.get().getModInfo().getVersion().compareTo(new DefaultArtifactVersion("1.2.6")) < 0) {
             return generator;
         }

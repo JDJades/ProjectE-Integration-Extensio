@@ -25,6 +25,7 @@ package com.wjx.neoforge.projecteintegration_ext.datagen;
 import com.wjx.neoforge.projecteintegration_ext.PEIntegration;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.AConversionProvider;
 import com.wjx.neoforge.projecteintegration_ext.api.conversion.ConversionProvider;
+import com.wjx.neoforge.projecteintegration_ext.config.EmcModConfig;
 import moze_intel.projecte.api.data.CustomConversionBuilder;
 import moze_intel.projecte.api.data.CustomConversionProvider;
 import moze_intel.projecte.api.nss.NSSItem;
@@ -67,14 +68,12 @@ public class PEICustomConversionProvider extends CustomConversionProvider {
         Map<AConversionProvider, String> conversionProviders = new HashMap<>();
         for (ModFileScanData scanData : modList.getAllScanData()) {
             for (ModFileScanData.AnnotationData data : scanData.getAnnotations()) {
-                if (CONVERSION_PROVIDER_TYPE.equals(data.annotationType())) {
+                if (CONVERSION_PROVIDER_TYPE.equals(data.annotationType())
+                        && data.annotationData().get("value") instanceof String modId
+                        && EmcModConfig.isAddonEnabled(data, modId)) {
                     AConversionProvider provider = createInstance(data.memberName());
                     if (provider != null) {
-                        Map<String, Object> annotationData = data.annotationData();
-                        if (!annotationData.containsKey("value")) {
-                            continue;
-                        }
-                        conversionProviders.put(provider, (String) annotationData.get("value"));
+                        conversionProviders.put(provider, modId);
                     }
                 }
             }
@@ -96,7 +95,8 @@ public class PEICustomConversionProvider extends CustomConversionProvider {
         createConversionBuilder(new ResourceLocation(PEIntegration.MODID, "pei_metals"))
                 .before(ingotTag("zinc"), 128)
                 .before(ingotTag("cobalt"), 412)
-                .before(ingotTag("tungsten"), 356)
+                .before(ingotTag("tungsten"), 356);
+        createConversionBuilder(new ResourceLocation(PEIntegration.MODID, "water"))
                 .before(new FluidStack(Fluids.WATER, 250), 1);
 
         for (Map.Entry<AConversionProvider, String> entry : getConversionProviders().entrySet()) {

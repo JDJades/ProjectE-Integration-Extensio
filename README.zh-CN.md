@@ -21,6 +21,14 @@ Extensio 面向 **Minecraft 1.20.1**、**Forge 47.x** 和 **Java 17**。安装�
 
 具体覆盖范围见[兼容代码](src/main/java/com/wjx/neoforge/projecteintegration_ext/addons)、[手写数据](src/main/resources/data)和[生成数据](src/generated/resources/data)。
 
+### 按模组启停
+
+首次启动会生成 `config/projecteintegration_ext_enable_mod.toml`。在 `[mods]` 下按模组 ID 设置，例如 `create = false`，然后重启游戏或服务端。所有开关默认开启。
+
+关闭后，Extensio 会跳过该模组的内置 EMC 定价、配方映射和 NBT 兼容。ProjectE 自带的规则、其他模组和独立数据包仍可为相关物品提供 EMC。`minecraft` 控制 Extensio 的原版 EMC 调整，`projecteintegration_ext` 控制共享金属标签的定价。
+
+只要有一项关闭，ProjectE 就会重新计算 EMC，跳过预生成缓存。
+
 ## 从源码构建
 
 使用 JDK 17 和项目自带的 Gradle Wrapper。开发环境使用 Forge 47.4.20。

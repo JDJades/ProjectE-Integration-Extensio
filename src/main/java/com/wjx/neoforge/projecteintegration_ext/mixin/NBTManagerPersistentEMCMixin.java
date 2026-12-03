@@ -1,9 +1,11 @@
 package com.wjx.neoforge.projecteintegration_ext.mixin;
 
 import com.wjx.neoforge.projecteintegration_ext.config.EmcConfig;
+import com.wjx.neoforge.projecteintegration_ext.config.EmcModConfig;
 import moze_intel.projecte.api.ItemInfo;
 import moze_intel.projecte.emc.EMCMappingHandler;
 import moze_intel.projecte.emc.nbt.NBTManager;
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -26,7 +28,9 @@ public class NBTManagerPersistentEMCMixin {
 
     @Inject(at = @At("HEAD"), method = "getEmcValue(Lmoze_intel/projecte/api/ItemInfo;)J", cancellable = true, remap = false)
     private static void projecteintegration_ext$usePersistentValue(ItemInfo info, CallbackInfoReturnable<Long> cir) {
-        if (!EmcConfig.PERSISTENT_NBT_EMC_FALLBACK.get() || !info.hasNBT() || EMCMappingHandler.hasEmcValue(info)) {
+        if (!EmcConfig.PERSISTENT_NBT_EMC_FALLBACK.get() || !info.hasNBT()
+                || !EmcModConfig.isEnabled(BuiltInRegistries.ITEM.getKey(info.getItem()).getNamespace())
+                || EMCMappingHandler.hasEmcValue(info)) {
             return;
         }
 

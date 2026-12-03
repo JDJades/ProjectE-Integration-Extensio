@@ -1,6 +1,76 @@
 {
   "comment": "Default conversions for Alex's Caves",
   "groups": {
+    "candy_cavity_interactions": {
+      "comment": "Axes strip candy cane blocks and poles in place. Collect soda with a bucket or bottle, and capture each Sweetish Fish with a soda bucket.",
+      "conversions": [
+        {
+          "ingredients": [
+            "alexscaves:candy_cane_block"
+          ],
+          "output": "alexscaves:stripped_candy_cane_block"
+        },
+        {
+          "ingredients": [
+            "alexscaves:chiseled_candy_cane_block"
+          ],
+          "output": "alexscaves:stripped_candy_cane_block"
+        },
+        {
+          "ingredients": [
+            "alexscaves:candy_cane_pole"
+          ],
+          "output": "alexscaves:stripped_candy_cane_pole"
+        },
+        {
+          "ingredients": [
+            "minecraft:bucket"
+          ],
+          "output": "alexscaves:purple_soda_bucket"
+        },
+        {
+          "ingredients": [
+            "minecraft:glass_bottle"
+          ],
+          "output": "alexscaves:purple_soda_bottle"
+        },
+        {
+          "ingredients": [
+            "alexscaves:purple_soda_bucket",
+            "alexscaves:sweetish_fish_red"
+          ],
+          "output": "alexscaves:sweetish_fish_red_bucket"
+        },
+        {
+          "ingredients": [
+            "alexscaves:purple_soda_bucket",
+            "alexscaves:sweetish_fish_green"
+          ],
+          "output": "alexscaves:sweetish_fish_green_bucket"
+        },
+        {
+          "ingredients": [
+            "alexscaves:purple_soda_bucket",
+            "alexscaves:sweetish_fish_yellow"
+          ],
+          "output": "alexscaves:sweetish_fish_yellow_bucket"
+        },
+        {
+          "ingredients": [
+            "alexscaves:purple_soda_bucket",
+            "alexscaves:sweetish_fish_blue"
+          ],
+          "output": "alexscaves:sweetish_fish_blue_bucket"
+        },
+        {
+          "ingredients": [
+            "alexscaves:purple_soda_bucket",
+            "alexscaves:sweetish_fish_pink"
+          ],
+          "output": "alexscaves:sweetish_fish_pink_bucket"
+        }
+      ]
+    },
     "cave_paintings": {
       "comment": "A charcoal draws one regular painting or a nine-block mystery mural. Value each part of the mural at the underlying stone cost.",
       "conversions": [
@@ -200,6 +270,67 @@
         }
       ]
     },
+    "gingerbread_armor": {
+      "comment": "A Gingerbread Man consumes nine distinct treats from a Gingerbarrel to make a random armor piece. Use one valid set of treats for each possible result.",
+      "conversions": [
+        {
+          "ingredients": [
+            "alexscaves:candy_cane",
+            "alexscaves:gumball_pile",
+            "alexscaves:sundae",
+            "alexscaves:caramel_apple",
+            "alexscaves:hot_chocolate_bottle",
+            "alexscaves:frostmint",
+            "minecraft:cake",
+            "minecraft:cookie",
+            "minecraft:pumpkin_pie"
+          ],
+          "output": "alexscaves:gingerbread_helmet"
+        },
+        {
+          "ingredients": [
+            "alexscaves:candy_cane",
+            "alexscaves:gumball_pile",
+            "alexscaves:sundae",
+            "alexscaves:caramel_apple",
+            "alexscaves:hot_chocolate_bottle",
+            "alexscaves:frostmint",
+            "minecraft:cake",
+            "minecraft:cookie",
+            "minecraft:pumpkin_pie"
+          ],
+          "output": "alexscaves:gingerbread_chestplate"
+        },
+        {
+          "ingredients": [
+            "alexscaves:candy_cane",
+            "alexscaves:gumball_pile",
+            "alexscaves:sundae",
+            "alexscaves:caramel_apple",
+            "alexscaves:hot_chocolate_bottle",
+            "alexscaves:frostmint",
+            "minecraft:cake",
+            "minecraft:cookie",
+            "minecraft:pumpkin_pie"
+          ],
+          "output": "alexscaves:gingerbread_leggings"
+        },
+        {
+          "ingredients": [
+            "alexscaves:candy_cane",
+            "alexscaves:gumball_pile",
+            "alexscaves:sundae",
+            "alexscaves:caramel_apple",
+            "alexscaves:hot_chocolate_bottle",
+            "alexscaves:frostmint",
+            "minecraft:cake",
+            "minecraft:cookie",
+            "minecraft:pumpkin_pie"
+          ],
+          "output": "alexscaves:gingerbread_boots"
+        }
+      ]
+    },
     "mob_buckets": {
       "comment": "Use a filled bucket and the creature loot. A Gossamer Worm can drop up to nine bioluminescence with Looting III.",
       "conversions": [
@@ -345,9 +476,14 @@
       "alexscaves:atlatitan_egg": 1024,
       "alexscaves:baleen_bone": 64,
       "alexscaves:bioluminesscence": 24,
+      "alexscaves:block_of_chocolate": 4,
       "alexscaves:bone_worms": 16,
+      "alexscaves:cake_layer": 8,
+      "alexscaves:candy_cane": 16,
+      "alexscaves:caramel": 24,
       "alexscaves:cave_book": 320,
       "alexscaves:charred_remnant": 128,
+      "alexscaves:chocolate_ice_cream_scoop": 8,
       "alexscaves:corrodent_teeth": 128,
       "alexscaves:curly_fern": 32,
       "alexscaves:cycad": 16,
@@ -356,10 +492,12 @@
       "alexscaves:desolate_dagger": 1024,
       "alexscaves:dinosaur_chop": 96,
       "alexscaves:disc_fragment_fusion": 2048,
+      "alexscaves:disc_fragment_tasty": 2048,
       "alexscaves:diving_boots": 768,
       "alexscaves:diving_chestplate": 1536,
       "alexscaves:diving_helmet": 1024,
       "alexscaves:diving_leggings": 1280,
+      "alexscaves:dough_block": 8,
       "alexscaves:dusk_anemone": 32,
       "alexscaves:enigmatic_engine": 8192,
       "alexscaves:ferrouslime_ball": 32,
@@ -371,17 +509,22 @@
       "alexscaves:game_controller": 1024,
       "alexscaves:gazing_pearl": 128,
       "alexscaves:geothermal_vent": 24,
+      "alexscaves:giant_sweetberry": 32,
+      "alexscaves:gingerbread_crumbs": 16,
       "alexscaves:glow_ink_bomb": 512,
       "alexscaves:green_soylent": 64,
       "alexscaves:grottoceratops_egg": 512,
       "alexscaves:guano": 16,
+      "alexscaves:gumball_pile": 48,
       "alexscaves:heart_of_iron": 4096,
       "alexscaves:heavy_bone": 384,
       "alexscaves:heavyweight": 1024,
       "alexscaves:immortal_embryo": 32768,
       "alexscaves:ink_bomb": 256,
       "alexscaves:lanternfish": 64,
+      "alexscaves:licoroot_vine": 8,
       "alexscaves:limestone": 4,
+      "alexscaves:lollipop_bunch": 16,
       "alexscaves:magic_conch": 4096,
       "alexscaves:marine_snow": 8,
       "alexscaves:midnight_anemone": 32,
@@ -398,6 +541,7 @@
       "alexscaves:ping_pong_sponge": 32,
       "alexscaves:pure_darkness": 4096,
       "alexscaves:radgill": 64,
+      "alexscaves:radiant_essence": 512,
       "alexscaves:radon_bottle": 64,
       "alexscaves:raw_azure_neodymium": 32,
       "alexscaves:raw_scarlet_neodymium": 32,
@@ -406,8 +550,19 @@
       "alexscaves:sea_glass_shards": 16,
       "alexscaves:sea_pig": 64,
       "alexscaves:sea_staff": 8192,
+      "alexscaves:sharpened_candy_cane": 64,
       "alexscaves:spelunkery_table": 1024,
+      "alexscaves:sprinkles": 8,
       "alexscaves:subterranodon_egg": 512,
+      "alexscaves:sugar_staff": 4096,
+      "alexscaves:sweet_puff": 8,
+      "alexscaves:sweet_tooth": 1024,
+      "alexscaves:sweetberry_ice_cream_scoop": 8,
+      "alexscaves:sweetish_fish_blue": 48,
+      "alexscaves:sweetish_fish_green": 48,
+      "alexscaves:sweetish_fish_pink": 48,
+      "alexscaves:sweetish_fish_red": 48,
+      "alexscaves:sweetish_fish_yellow": 48,
       "alexscaves:tectonic_shard": 8192,
       "alexscaves:telecore": 512,
       "alexscaves:thornwood_branch": 8,
@@ -421,6 +576,7 @@
       "alexscaves:twilight_anemone": 32,
       "alexscaves:underweed": 8,
       "alexscaves:vallumraptor_egg": 512,
+      "alexscaves:vanilla_ice_cream_scoop": 8,
       "alexscaves:vesper_wing": 128
     }
   }

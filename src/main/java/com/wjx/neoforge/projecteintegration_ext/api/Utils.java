@@ -26,6 +26,7 @@ import com.wjx.neoforge.projecteintegration_ext.PEIntegration;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.ACustomRecipeMapper;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.CustomRecipeMapper;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSOutput;
+import com.wjx.neoforge.projecteintegration_ext.config.EmcModConfig;
 import moze_intel.projecte.api.mapper.collector.IMappingCollector;
 import moze_intel.projecte.api.mapper.recipe.INSSFakeGroupManager;
 import moze_intel.projecte.api.nss.NSSFluid;
@@ -85,6 +86,9 @@ public class Utils {
 
     public static boolean checkRequiredMod(ModFileScanData.AnnotationData data, String key) {
         String modId = getAnnotationData(data, key);
+        if (modId != null && !EmcModConfig.isAddonEnabled(data, modId)) {
+            return false;
+        }
         if (modId != null && !ModList.get().isLoaded(modId)) {
             PEIntegration.debugLog("Skipped checking class {}, as its required mod ({}) is not loaded.", data.memberName(), modId);
             return false;

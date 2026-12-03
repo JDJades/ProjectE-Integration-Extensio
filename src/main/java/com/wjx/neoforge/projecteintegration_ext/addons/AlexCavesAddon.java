@@ -167,6 +167,73 @@ public class AlexCavesAddon {
                     .before(ACBlockRegistry.UNDERWEED.get(), 8)
                     .before(ACItemRegistry.VESPER_WING.get(), 128);
 
+            // Candy Cavity terrain, forage and mob or chest loot
+            builder
+                    .before(ACBlockRegistry.BLOCK_OF_CHOCOLATE.get(), 4)
+                    .before(ACBlockRegistry.CAKE_LAYER.get(), 8)
+                    .before(ACBlockRegistry.DOUGH_BLOCK.get(), 8)
+                    .before(ACBlockRegistry.SWEET_PUFF.get(), 8)
+                    .before(ACBlockRegistry.SPRINKLES.get(), 8)
+                    .before(ACBlockRegistry.GIANT_SWEETBERRY.get(), 32)
+                    .before(ACBlockRegistry.LICOROOT_VINE.get(), 8)
+                    .before(ACBlockRegistry.LOLLIPOP_BUNCH.get(), 16)
+                    .before(ACBlockRegistry.CANDY_CANE.get(), 16)
+                    .before(ACItemRegistry.SHARPENED_CANDY_CANE.get(), 64)
+                    .before(ACItemRegistry.VANILLA_ICE_CREAM_SCOOP.get(), 8)
+                    .before(ACItemRegistry.CHOCOLATE_ICE_CREAM_SCOOP.get(), 8)
+                    .before(ACItemRegistry.SWEETBERRY_ICE_CREAM_SCOOP.get(), 8)
+                    .before(ACItemRegistry.SWEETISH_FISH_RED.get(), 48)
+                    .before(ACItemRegistry.SWEETISH_FISH_GREEN.get(), 48)
+                    .before(ACItemRegistry.SWEETISH_FISH_YELLOW.get(), 48)
+                    .before(ACItemRegistry.SWEETISH_FISH_BLUE.get(), 48)
+                    .before(ACItemRegistry.SWEETISH_FISH_PINK.get(), 48)
+                    .before(ACItemRegistry.CARAMEL.get(), 24)
+                    .before(ACItemRegistry.GINGERBREAD_CRUMBS.get(), 16)
+                    .before(ACItemRegistry.GUMBALL_PILE.get(), 48)
+                    .before(ACItemRegistry.RADIANT_ESSENCE.get(), 512)
+                    .before(ACItemRegistry.SWEET_TOOTH.get(), 1_024)
+                    .before(ACItemRegistry.SUGAR_STAFF.get(), 4_096)
+                    .before(ACItemRegistry.MUSIC_DISC_TASTY_FRAGMENT.get(), 2_048);
+
+            builder.group("candy_cavity_interactions")
+                    .comment("Axes strip candy cane blocks and poles in place. Collect soda with a bucket or bottle, and capture each Sweetish Fish with a soda bucket.")
+                    .conversion(ACBlockRegistry.STRIPPED_CANDY_CANE_BLOCK.get())
+                    .ingredient(ACBlockRegistry.CANDY_CANE_BLOCK.get()).end()
+                    .conversion(ACBlockRegistry.STRIPPED_CANDY_CANE_BLOCK.get())
+                    .ingredient(ACBlockRegistry.CHISELED_CANDY_CANE_BLOCK.get()).end()
+                    .conversion(ACBlockRegistry.STRIPPED_CANDY_CANE_POLE.get())
+                    .ingredient(ACBlockRegistry.CANDY_CANE_POLE.get()).end()
+                    .conversion(ACItemRegistry.PURPLE_SODA_BUCKET.get())
+                    .ingredient(Items.BUCKET).end()
+                    .conversion(ACItemRegistry.PURPLE_SODA_BOTTLE.get())
+                    .ingredient(Items.GLASS_BOTTLE).end()
+                    .conversion(ACItemRegistry.SWEETISH_FISH_RED_BUCKET.get())
+                    .ingredient(ACItemRegistry.PURPLE_SODA_BUCKET.get()).ingredient(ACItemRegistry.SWEETISH_FISH_RED.get()).end()
+                    .conversion(ACItemRegistry.SWEETISH_FISH_GREEN_BUCKET.get())
+                    .ingredient(ACItemRegistry.PURPLE_SODA_BUCKET.get()).ingredient(ACItemRegistry.SWEETISH_FISH_GREEN.get()).end()
+                    .conversion(ACItemRegistry.SWEETISH_FISH_YELLOW_BUCKET.get())
+                    .ingredient(ACItemRegistry.PURPLE_SODA_BUCKET.get()).ingredient(ACItemRegistry.SWEETISH_FISH_YELLOW.get()).end()
+                    .conversion(ACItemRegistry.SWEETISH_FISH_BLUE_BUCKET.get())
+                    .ingredient(ACItemRegistry.PURPLE_SODA_BUCKET.get()).ingredient(ACItemRegistry.SWEETISH_FISH_BLUE.get()).end()
+                    .conversion(ACItemRegistry.SWEETISH_FISH_PINK_BUCKET.get())
+                    .ingredient(ACItemRegistry.PURPLE_SODA_BUCKET.get()).ingredient(ACItemRegistry.SWEETISH_FISH_PINK.get()).end();
+
+            ConversionGroupBuilder gingerbreadArmor = builder.group("gingerbread_armor")
+                    .comment("A Gingerbread Man consumes nine distinct treats from a Gingerbarrel to make a random armor piece. Use one valid set of treats for each possible result.");
+            for (var piece : List.of(ACItemRegistry.GINGERBREAD_HELMET, ACItemRegistry.GINGERBREAD_CHESTPLATE,
+                    ACItemRegistry.GINGERBREAD_LEGGINGS, ACItemRegistry.GINGERBREAD_BOOTS)) {
+                gingerbreadArmor.conversion(piece.get())
+                        .ingredient(ACBlockRegistry.CANDY_CANE.get())
+                        .ingredient(ACItemRegistry.GUMBALL_PILE.get())
+                        .ingredient(ACItemRegistry.SUNDAE.get())
+                        .ingredient(ACItemRegistry.CARAMEL_APPLE.get())
+                        .ingredient(ACItemRegistry.HOT_CHOCOLATE_BOTTLE.get())
+                        .ingredient(ACBlockRegistry.FROSTMINT.get())
+                        .ingredient(Items.CAKE)
+                        .ingredient(Items.COOKIE)
+                        .ingredient(Items.PUMPKIN_PIE).end();
+            }
+
             // Underground cabins
             builder
                     .before(ACItemRegistry.CAVE_BOOK.get(), 320)

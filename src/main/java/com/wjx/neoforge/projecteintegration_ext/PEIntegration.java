@@ -4,6 +4,7 @@ import com.wjx.neoforge.projecteintegration_ext.addons.goety.GoetyIntegration;
 import com.wjx.neoforge.projecteintegration_ext.addons.minecraft.MinecraftIntegration;
 import com.wjx.neoforge.projecteintegration_ext.api.recipe.PEIRecipeMapper;
 import com.wjx.neoforge.projecteintegration_ext.config.EmcConfig;
+import com.wjx.neoforge.projecteintegration_ext.config.EmcModConfig;
 import moze_intel.projecte.config.ProjectEConfig;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
@@ -42,8 +43,10 @@ public class PEIntegration {
     }
 
     private void enqueueIMC(InterModEnqueueEvent event) {
-        MinecraftIntegration.sendIMC();
-        if (ModList.get().isLoaded(GoetyIntegration.MOD_ID)) {
+        if (EmcModConfig.isEnabled(MinecraftIntegration.MOD_ID)) {
+            MinecraftIntegration.sendIMC();
+        }
+        if (EmcModConfig.isEnabled(GoetyIntegration.MOD_ID) && ModList.get().isLoaded(GoetyIntegration.MOD_ID)) {
             GoetyIntegration.sendIMC();
         }
     }
