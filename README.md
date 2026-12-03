@@ -1,39 +1,40 @@
-# ProjectE-Integration (PEI)
-This mod will be the bridge between [ProjectE] and all ~~my~~ your favourite mods!
+# ProjectE Integration : Extensio
+
+**English** · [简体中文](README.zh-CN.md)
 
 [![Build](https://github.com/WJXhhh/ProjectE-Integration-Extensio/actions/workflows/build.yml/badge.svg?branch=1.20.x)](https://github.com/WJXhhh/ProjectE-Integration-Extensio/actions/workflows/build.yml)
-[![Downloads](http://cf.way2muchnoise.eu/projecte-integration.svg)](https://www.curseforge.com/minecraft/mc-mods/projecte-integration)
 
-PEI will be adding [ProjectE] conversion mapping support to these mods crafting mechanics.
-This means you will not have to manually set EMC for these mods recipes, instead, this mod will tell [ProjectE] about
-these recipes and what they mean. This means you can use [ProjectE] built-in commands to setEMC and reloadEMC on the
-fly without having to worry about having to manually set the EMC for all items affected.
+Extensio extends ProjectE's EMC mapping to recipes and items from other Minecraft mods. It is a fork of [ProjectE Integration by TagnumElite][upstream], maintained by WJXhhh.
 
-## Lore:
-This mod was inspired by [Expanded Equivalence] and was started because I tried to work on [Expanded Equivalence] by
-decided it would be better to make a separate mod that does everything without Core Modding.
+[CurseForge (pending approval)][curseforge] · [Report an issue][issues]
 
-## Build
+## Installation
 
-This branch targets Minecraft 1.20.1 and uses the NeoForge 47.1.96 development environment. Use JDK 17 and the Gradle Wrapper. Run the following command on Windows.
+Extensio targets **Minecraft 1.20.1**, **Forge 47.x**, and **Java 17**. Install [ProjectE][projecte] (PE1.0.1 or later for Minecraft 1.20.1) and place both mod JARs in your instance's `mods` folder. Integrations take effect when the corresponding mods are installed.
 
-```powershell
-.\gradlew.bat clean build -x test
-```
+## EMC integrations
 
-On Linux or macOS, run `./gradlew clean build -x test`. The installable mod JAR is written to `build/libs/`. The GitHub Actions workflow runs the same build for branch pushes and pull requests.
+- Extensio maps recipes such as Create's mixing and pressing, Botania's Pure Daisy transformations, and Goety's rituals. ProjectE can use these recipes to derive EMC from ingredients that already have values.
+- Built-in conversion data supplies EMC values and conversion rules for selected items and blocks.
+- Rechiseled blocks can inherit EMC from the cheapest material with a known value in each chiseling recipe.
+- A configurable fallback lets ProjectE look up EMC using a stack's persistent NBT when the exact stack has no EMC value.
 
-## Recipe mappings
+See the [integration source code](src/main/java/com/wjx/neoforge/projecteintegration_ext/addons), [handwritten data](src/main/resources/data), and [generated data](src/generated/resources/data) for coverage.
 
-ProjectE is required. Integrations for other mods load when their corresponding mods are installed. The adapters and their recipe types are listed in the [addon sources](src/main/java/com/wjx/neoforge/projecteintegration_ext/addons).
+## Building from source
 
-Use `./gradlew runData` (`.\gradlew.bat runData` on Windows) to regenerate server data in `src/generated/resources`. Commit generated JSON alongside changes to the corresponding providers in `src/main/java/com/wjx/neoforge/projecteintegration_ext/datagen` or `addons`. Handwritten data lives in `src/main/resources/data`.
+Use JDK 17 and the Gradle Wrapper. The development environment uses Forge 47.4.20.
 
-## Permissions:
+- Windows — `.\gradlew.bat clean build -x test`
+- Linux and macOS — `./gradlew clean build -x test`
 
-You may include this in a private or public modpack as long as you give credit.
-You don't need to ask for permission.
+The mod JAR is written to `build/libs/`. To regenerate data under `src/generated/resources`, run `.\gradlew.bat runData -x test` on Windows or `./gradlew runData -x test` on Linux and macOS. Include updated generated JSON with changes to the corresponding providers.
 
-[wiki]: https://github.com/TagnumElite/ProjectE-Integration/wiki
-[ProjectE]: https://www.curseforge.com/minecraft/mc-mods/projecte
-[Expanded Equivalence]: https://www.curseforge.com/minecraft/mc-mods/expanded-equivalence
+## License and modpacks
+
+Extensio is released under the [MIT License](LICENSE). You may include it in public or private modpacks with credit.
+
+[curseforge]: https://www.curseforge.com/minecraft/mc-mods/projecte-integration-extensio
+[issues]: https://github.com/WJXhhh/ProjectE-Integration-Extensio/issues
+[projecte]: https://www.curseforge.com/minecraft/mc-mods/projecte
+[upstream]: https://github.com/TagnumElite/ProjectE-Integration
