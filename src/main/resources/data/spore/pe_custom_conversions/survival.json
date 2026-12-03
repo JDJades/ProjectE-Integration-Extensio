@@ -1,0 +1,202 @@
+{
+  "comment": "Fungal Infection: Spore 2.2.0j. Values cover infected drops, harvested blocks, structure loot and filled syringes. Common materials stay below scarce organs from evolved mobs, organoids and Calamities. Ordinary recipes inherit these values.",
+  "values": {
+    "before": {
+      "spore:acidic_gland": 2048,
+      "spore:altered_spleen": 128,
+      "spore:alveolic_sack": 64,
+      "spore:amalgamated_heart": 2048,
+      "spore:armor_fragment": 24,
+      "spore:bezerk_syringe": 64,
+      "spore:biomass": 16,
+      "spore:blomfung": 8,
+      "spore:bloomfung2": 8,
+      "spore:brain_remnants": 128,
+      "spore:calcified_syringe": 64,
+      "spore:cerebrum": 64,
+      "spore:charred_syringe": 128,
+      "spore:claw_fragment": 24,
+      "spore:corrosive_sack": 128,
+      "spore:crusted_bile": 2,
+      "spore:decayed_limbs": 16,
+      "spore:decayed_torso": 32,
+      "spore:documents": 64,
+      "spore:drowned_syringe": 64,
+      "spore:fang": 64,
+      "spore:fins": 2048,
+      "spore:frozen_decayed_biomass": 16,
+      "spore:fungal_roots": 4,
+      "spore:fungal_shell": 8,
+      "spore:fungal_stem_sapling": 32,
+      "spore:growth_mycelium": 4,
+      "spore:growths_big": 8,
+      "spore:growths_small": 4,
+      "spore:hyperbolized_liver": 2048,
+      "spore:innards": 64,
+      "spore:ligaments": 2048,
+      "spore:mutated_fiber": 16,
+      "spore:mutated_heart": 128,
+      "spore:mycelium_block": 4,
+      "spore:mycelium_veins": 4,
+      "spore:organoid_membrane": 96,
+      "spore:pci": 1536,
+      "spore:reaver": 1024,
+      "spore:reforged_biomass_a": 1024,
+      "spore:reforged_biomass_t": 1024,
+      "spore:reforged_biomass_w": 1024,
+      "spore:reinforced_syringe": 64,
+      "spore:rooted_mycelium": 4,
+      "spore:rotten_branch": 12,
+      "spore:rotten_bush": 12,
+      "spore:rotten_log": 24,
+      "spore:rotten_planks": 24,
+      "spore:rotten_scraps": 24,
+      "spore:rotten_slab": 12,
+      "spore:rotten_syringe": 32,
+      "spore:shield_fragment": 96,
+      "spore:sickle_fragment": 128,
+      "spore:skeletal_syringe": 64,
+      "spore:skull_soup": 48,
+      "spore:spike": 32,
+      "spore:spine_fragment": 48,
+      "spore:syringe_gun": 1024,
+      "spore:tendons": 24,
+      "spore:toxic_syringe": 128,
+      "spore:tumor": 16,
+      "spore:vampiric_syringe": 128,
+      "spore:vigil_eye": 512,
+      "spore:wing_membrane": 64
+    }
+  },
+  "groups": {
+    "infested_blocks": {
+      "comment": "Spreading infection and the CDU convert these blocks one-for-one. Use the EMC of the cleaned counterpart.",
+      "conversions": [
+        {
+          "ingredients": {"minecraft:bricks": 1},
+          "output": "spore:infested_bricks"
+        },
+        {
+          "ingredients": {"minecraft:clay": 1},
+          "output": "spore:infested_clay"
+        },
+        {
+          "ingredients": {"minecraft:cobbled_deepslate": 1},
+          "output": "spore:infested_cobbled_deepslate"
+        },
+        {
+          "ingredients": {"minecraft:cobblestone": 1},
+          "output": "spore:infested_cobblestone"
+        },
+        {
+          "ingredients": {"minecraft:deepslate": 1},
+          "output": "spore:infested_deepslate"
+        },
+        {
+          "ingredients": {"minecraft:dirt": 1},
+          "output": "spore:infested_dirt"
+        },
+        {
+          "ingredients": {"minecraft:end_stone": 1},
+          "output": "spore:infested_end_stone"
+        },
+        {
+          "ingredients": {"minecraft:gravel": 1},
+          "output": "spore:infested_gravel"
+        },
+        {
+          "ingredients": {"minecraft:netherrack": 1},
+          "output": "spore:infested_netherrack"
+        },
+        {
+          "ingredients": {"minecraft:red_sand": 1},
+          "output": "spore:infested_red_sand"
+        },
+        {
+          "ingredients": {"minecraft:sand": 1},
+          "output": "spore:infested_sand"
+        },
+        {
+          "ingredients": {"minecraft:soul_sand": 1},
+          "output": "spore:infested_soul_sand"
+        },
+        {
+          "ingredients": {"minecraft:stone": 1},
+          "output": "spore:infested_stone"
+        },
+        {
+          "ingredients": {"minecraft:stone_bricks": 1},
+          "output": "spore:infested_stone_bricks"
+        },
+        {
+          "ingredients": {"spore:lab_block": 1},
+          "output": "spore:infested_laboratory_block"
+        },
+        {
+          "ingredients": {"spore:lab_block1": 1},
+          "output": "spore:infested_laboratory_block1"
+        },
+        {
+          "ingredients": {"spore:lab_block2": 1},
+          "output": "spore:infested_laboratory_block2"
+        },
+        {
+          "ingredients": {"spore:lab_block3": 1},
+          "output": "spore:infested_laboratory_block3"
+        }
+      ]
+    },
+    "harvestable_biomass": {
+      "comment": "Each listed block unpacks into four biomass in a crafting grid. The CDU can freeze those blocks into freezerburned biomass.",
+      "conversions": [
+        {
+          "ingredients": {"spore:biomass": 4},
+          "output": "spore:biomass_block"
+        },
+        {
+          "ingredients": {"spore:biomass": 4},
+          "output": "spore:calcified_biomass_block"
+        },
+        {
+          "ingredients": {"spore:biomass": 4},
+          "output": "spore:gastric_biomass_block"
+        },
+        {
+          "ingredients": {"spore:biomass": 4},
+          "output": "spore:membrane_block"
+        },
+        {
+          "ingredients": {"spore:biomass": 4},
+          "output": "spore:rooted_biomass"
+        },
+        {
+          "ingredients": {"spore:biomass": 4},
+          "output": "spore:sicken_biomass_block"
+        },
+        {
+          "ingredients": {"spore:membrane_block": 1},
+          "output": "spore:freeze_burned_biomass"
+        }
+      ]
+    },
+    "bile_collection": {
+      "comment": "An empty bucket collects bile from a crusted bile block.",
+      "conversions": [
+        {
+          "ingredients": {"minecraft:bucket": 1, "spore:crusted_bile": 1},
+          "output": "spore:bucket_of_bile"
+        }
+      ]
+    },
+    "heart_pie_serving": {
+      "comment": "Serving the placed pie produces four slices. Spore already provides the recipe that combines four slices into a pie.",
+      "conversions": [
+        {
+          "ingredients": {"spore:heart_pie": 1},
+          "output": "spore:slice_of_heartpie",
+          "count": 4
+        }
+      ]
+    }
+  }
+}

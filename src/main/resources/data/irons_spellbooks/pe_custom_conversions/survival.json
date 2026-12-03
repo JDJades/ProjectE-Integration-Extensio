@@ -31,13 +31,12 @@
       "irons_spellbooks:keeper_flamberge": 24576,
       "irons_spellbooks:magehunter": 32768,
       "irons_spellbooks:blood_staff": 32768,
-      "irons_spellbooks:hither_thither_wand": 262144,
-      "FAKE|irons_spellbooks_experience_bottle": 1024
+      "irons_spellbooks:hither_thither_wand": 262144
     }
   },
   "groups": {
     "missing_vanilla_ingredients": {
-      "comment": "Use the value of one smelted ingot for raw iron and a loot-based estimate for a Bottle o' Enchanting. An amethyst cluster yields up to sixteen shards with Fortune III. These references apply to the Iron's Spellbooks conversions.",
+      "comment": "Use the value of one smelted ingot for raw iron. An amethyst cluster yields up to sixteen shards with Fortune III. The emerald ring uses the shared Bottle o' Enchanting value.",
       "conversions": [
         {
           "ingredients": {"minecraft:amethyst_shard": 16},
@@ -48,7 +47,7 @@
           "output": "irons_spellbooks:shriving_stone"
         },
         {
-          "ingredients": ["FAKE|irons_spellbooks_experience_bottle", "irons_spellbooks:arcane_salvage"],
+          "ingredients": ["minecraft:experience_bottle", "irons_spellbooks:arcane_salvage"],
           "output": "irons_spellbooks:emerald_stoneplate_ring"
         },
         {

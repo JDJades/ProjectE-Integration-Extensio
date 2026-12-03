@@ -1,0 +1,399 @@
+{
+  "comment": "Fungal Infection: Spore 2.2.0j. Map the base equipment and material costs of the Surgery Table.",
+  "groups": {
+    "surgery": {
+      "comment": "One ingredient is consumed from each populated recipe slot and one stitch from the dedicated stitch slot. Knife and spine use their ordinary crafting recipes for EMC.",
+      "conversions": [
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:acidic_gland": 1,
+            "spore:corrosive_reagent": 1,
+            "spore:innards": 1,
+            "spore:reforged_biomass_a": 1,
+            "spore:reforged_biomass_t": 1,
+            "spore:reforged_biomass_w": 1,
+            "spore:skull_soup": 2,
+            "spore:spine": 2,
+            "spore:voracious_reagent": 1
+          },
+          "output": "spore:acidic_assassin"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:fleshy_bone": 2,
+            "spore:fleshy_claw": 8,
+            "spore:hardened_bind": 1,
+            "spore:living_core": 1
+          },
+          "output": "spore:armads"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:armor_fragment": 4,
+            "spore:mutated_fiber": 3,
+            "spore:nerves": 2
+          },
+          "output": "spore:armor_plate"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:gastric_reagent": 1,
+            "spore:hyperbolized_liver": 1,
+            "spore:innards": 1,
+            "spore:reforged_biomass_a": 1,
+            "spore:reforged_biomass_t": 1,
+            "spore:reforged_biomass_w": 1,
+            "spore:skull_soup": 1,
+            "spore:spine": 2,
+            "spore:tumor": 1,
+            "spore:voracious_reagent": 1
+          },
+          "output": "spore:bile_blaster"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:fleshy_claw": 6,
+            "spore:hardened_bind": 3,
+            "spore:living_core": 1
+          },
+          "output": "spore:boomerang"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:fleshy_bone": 2,
+            "spore:fleshy_claw": 6,
+            "spore:living_core": 1
+          },
+          "output": "spore:cleaver"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:claw": 1,
+            "spore:fleshy_bone": 2,
+            "spore:fleshy_claw": 3,
+            "spore:hardened_bind": 2,
+            "spore:living_core": 1,
+            "spore:vigil_eye": 1
+          },
+          "output": "spore:combat_pickaxe"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:claw": 5,
+            "spore:fleshy_bone": 2,
+            "spore:living_core": 1
+          },
+          "output": "spore:combat_shovel"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:armor_fragment": 2,
+            "spore:claw": 1,
+            "spore:fleshy_bone": 1,
+            "spore:fleshy_claw": 4,
+            "spore:living_core": 1,
+            "spore:plated_muscle": 1
+          },
+          "output": "spore:greatsword"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:fleshy_bone": 2,
+            "spore:fleshy_claw": 4,
+            "spore:hardened_bind": 3,
+            "spore:living_core": 1
+          },
+          "output": "spore:halberd"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:claw": 2,
+            "spore:fleshy_claw": 3,
+            "spore:tendons": 2
+          },
+          "output": "spore:infected_bow"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:claw": 3,
+            "spore:fleshy_claw": 4,
+            "spore:hardened_bind": 2,
+            "spore:living_core": 1,
+            "spore:tendons": 3
+          },
+          "output": "spore:infected_crossbow"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:claw": 2,
+            "spore:fleshy_bone": 1,
+            "spore:fleshy_claw": 3,
+            "spore:living_core": 1,
+            "spore:spine": 1
+          },
+          "output": "spore:infected_spear"
+        },
+        {
+          "ingredients": {"#spore:stitches": 1, "spore:plated_muscle": 6, "spore:tendons": 2},
+          "output": "spore:living_boots"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:altered_spleen": 1,
+            "spore:alveolic_sack": 2,
+            "spore:innards": 2,
+            "spore:living_core": 1,
+            "spore:plated_muscle": 6,
+            "spore:tendons": 2
+          },
+          "output": "spore:living_chest"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:armor_fragment": 4,
+            "spore:mutated_fiber": 4,
+            "spore:mutated_heart": 1
+          },
+          "output": "spore:living_core"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:cerebrum": 2,
+            "spore:mutated_fiber": 4,
+            "spore:nerves": 4,
+            "spore:plated_muscle": 6
+          },
+          "output": "spore:living_helmet"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:nerves": 2,
+            "spore:plated_muscle": 8,
+            "spore:tendons": 2
+          },
+          "output": "spore:living_pants"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:fleshy_bone": 2,
+            "spore:hardened_bind": 4,
+            "spore:living_core": 1,
+            "spore:spike": 5
+          },
+          "output": "spore:mace"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:fleshy_bone": 2,
+            "spore:hardened_bind": 6,
+            "spore:living_core": 1
+          },
+          "output": "spore:maul"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:amalgamated_heart": 1,
+            "spore:innards": 2,
+            "spore:plated_muscle": 2,
+            "spore:reforged_biomass_a": 1,
+            "spore:reforged_biomass_t": 1,
+            "spore:reforged_biomass_w": 1,
+            "spore:spine": 2,
+            "spore:tumor": 1,
+            "spore:voracious_reagent": 1
+          },
+          "output": "spore:mistmaker"
+        },
+        {
+          "ingredients": {"#spore:stitches": 1, "spore:armor_fragment": 2, "spore:armor_plate": 6},
+          "output": "spore:plated_boots"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:armor_fragment": 2,
+            "spore:armor_plate": 6,
+            "spore:spine": 2
+          },
+          "output": "spore:plated_chest"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:armor_fragment": 4,
+            "spore:armor_plate": 4,
+            "spore:spine_fragment": 2
+          },
+          "output": "spore:plated_helmet"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:armor_fragment": 2,
+            "spore:armor_plate": 6,
+            "spore:spine_fragment": 2
+          },
+          "output": "spore:plated_pants"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:alveolic_sack": 4,
+            "spore:armor_plate": 2,
+            "spore:living_core": 2,
+            "spore:r_wing": 2,
+            "spore:tendons": 2
+          },
+          "output": "spore:r_elytron"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:armor_fragment": 2,
+            "spore:spine": 1,
+            "spore:tendons": 1,
+            "spore:wing_membrane": 6
+          },
+          "output": "spore:r_wing"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:claw": 2,
+            "spore:corrosive_sack": 1,
+            "spore:fleshy_bone": 1,
+            "spore:fleshy_claw": 4,
+            "spore:living_core": 1,
+            "spore:mutated_fiber": 1
+          },
+          "output": "spore:rapier"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:alveolic_sack": 2,
+            "spore:nerves": 2,
+            "spore:tendons": 2,
+            "spore:vigil_eye": 1
+          },
+          "output": "spore:respirator"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:claw": 2,
+            "spore:fleshy_bone": 1,
+            "spore:fleshy_claw": 2,
+            "spore:living_core": 1,
+            "spore:mutated_fiber": 1
+          },
+          "output": "spore:saber"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:claw": 1,
+            "spore:fleshy_bone": 2,
+            "spore:fleshy_claw": 2,
+            "spore:living_core": 1,
+            "spore:mutated_fiber": 3
+          },
+          "output": "spore:scythe"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:armor_plate": 4,
+            "spore:living_core": 1,
+            "spore:plated_muscle": 1,
+            "spore:shield_fragment": 4
+          },
+          "output": "spore:shield"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:living_core": 1,
+            "spore:sickle_fragment": 4,
+            "spore:spine": 1,
+            "spore:spine_fragment": 3
+          },
+          "output": "spore:sickle"
+        },
+        {
+          "ingredients": {
+            "#spore:stitches": 1,
+            "spore:alveolic_sack": 2,
+            "spore:amalgamated_heart": 1,
+            "spore:reforged_biomass_a": 1,
+            "spore:reforged_biomass_t": 1,
+            "spore:reforged_biomass_w": 1,
+            "spore:rotten_syringe": 1,
+            "spore:skull_soup": 2,
+            "spore:spine": 1,
+            "spore:tumor": 1,
+            "spore:voracious_reagent": 1
+          },
+          "output": "spore:terroriser"
+        }
+      ]
+    },
+    "grafting": {
+      "comment": "Grafting consumes the three specified inputs. The outputs name the base items without copied enchantments, mutations or other stack data.",
+      "conversions": [
+        {
+          "ingredients": {"spore:integrating_agent": 1, "spore:living_boots": 1, "spore:plated_boots": 1},
+          "output": "spore:inf_boots"
+        },
+        {
+          "ingredients": {"spore:integrating_agent": 1, "spore:living_chest": 1, "spore:plated_chest": 1},
+          "output": "spore:inf_chest"
+        },
+        {
+          "ingredients": {"spore:integrating_agent": 1, "spore:living_helmet": 1, "spore:plated_helmet": 1},
+          "output": "spore:inf_helmet"
+        },
+        {
+          "ingredients": {"spore:integrating_agent": 1, "spore:living_pants": 1, "spore:plated_pants": 1},
+          "output": "spore:inf_pants"
+        },
+        {
+          "ingredients": {"spore:fins": 1, "spore:inf_boots": 1, "spore:reforged_biomass_w": 1},
+          "output": "spore:inf_up_boots"
+        },
+        {
+          "ingredients": {"spore:inf_chest": 1, "spore:r_elytron": 1, "spore:reforged_biomass_a": 1},
+          "output": "spore:inf_up_chest"
+        },
+        {
+          "ingredients": {"spore:brain_remnants": 1, "spore:inf_helmet": 1, "spore:respirator": 1},
+          "output": "spore:inf_up_helmet"
+        },
+        {
+          "ingredients": {"spore:inf_pants": 1, "spore:ligaments": 1, "spore:reforged_biomass_t": 1},
+          "output": "spore:inf_up_pants"
+        }
+      ]
+    }
+  }
+}

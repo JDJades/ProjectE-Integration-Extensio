@@ -1,0 +1,55 @@
+{
+  "comment": "Enigmatic Addons 1.2.7 loot and brewing. The four structure spellstones are tiered by chest sources. Book Bag and Magic Quartz Flower use their base items.",
+  "values": {
+    "before": {
+      "enigmaticaddons:antique_bag": 8192,
+      "enigmaticaddons:lost_engine": 32768,
+      "enigmaticaddons:forgotten_ice": 49152,
+      "enigmaticaddons:revival_leaf": 65536,
+      "enigmaticaddons:illusion_lantern": 65536,
+      "enigmaticaddons:ichor_droplet": 1024,
+      "enigmaticaddons:sacred_crystal": 4096,
+      "enigmaticaddons:hell_blade_charm": 32768,
+      "enigmaticaddons:void_tome": 16384,
+      "enigmaticaddons:artificial_flower": 16384
+    }
+  },
+  "groups": {
+    "earth_heart_fragment": {
+      "comment": "Eight fragments craft one Heart of the Earth, so each fragment inherits one eighth of its EMC.",
+      "conversions": [
+        {
+          "ingredients": ["enigmaticlegacy:earth_heart"],
+          "output": "enigmaticaddons:earth_heart_fragment",
+          "count": 8
+        }
+      ]
+    },
+    "astral_potion": {
+      "comment": "One Astral Dust Block brews up to three Honey Bottles into three Potions of Cosmic.",
+      "conversions": [
+        {
+          "ingredients": {
+            "enigmaticlegacy:astral_block": 1,
+            "minecraft:honey_bottle": 3
+          },
+          "output": "enigmaticaddons:astral_potion",
+          "count": 3
+        }
+      ]
+    },
+    "bless_potion": {
+      "comment": "One Pure Heart brews up to three Honey Bottles into three Potions of Purification.",
+      "conversions": [
+        {
+          "ingredients": {
+            "enigmaticaddons:pure_heart": 1,
+            "minecraft:honey_bottle": 3
+          },
+          "output": "enigmaticaddons:bless_potion",
+          "count": 3
+        }
+      ]
+    }
+  }
+}

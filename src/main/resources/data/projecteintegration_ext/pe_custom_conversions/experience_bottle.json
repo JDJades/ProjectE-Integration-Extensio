@@ -1,0 +1,8 @@
+{
+  "comment": "Bottle o' Enchanting uses the same value previously used as a recipe cost reference for Iron's Spells 'n Spellbooks.",
+  "values": {
+    "before": {
+      "minecraft:experience_bottle": 1024
+    }
+  }
+}

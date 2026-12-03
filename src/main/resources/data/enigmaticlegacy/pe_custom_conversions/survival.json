@@ -1,0 +1,80 @@
+{
+  "comment": "Enigmatic Legacy 2.30.1 loot and brewing. Tome prices cover the base items. Soul Dust has a provisional value because this version has no survival source.",
+  "values": {
+    "before": {
+      "enigmaticlegacy:earth_heart": 4096,
+      "enigmaticlegacy:golem_heart": 32768,
+      "enigmaticlegacy:angel_blessing": 49152,
+      "enigmaticlegacy:ocean_stone": 49152,
+      "enigmaticlegacy:blazing_core": 65536,
+      "enigmaticlegacy:eye_of_nebula": 98304,
+      "enigmaticlegacy:void_pearl": 131072,
+
+      "enigmaticlegacy:evil_essence": 16384,
+      "enigmaticlegacy:astral_dust": 2048,
+      "enigmaticlegacy:astral_fruit": 65536,
+      "enigmaticlegacy:unholy_grail": 32768,
+      "enigmaticlegacy:ichor_bottle": 49152,
+      "enigmaticlegacy:abyssal_heart": 196608,
+
+      "enigmaticlegacy:void_stone": 8192,
+      "enigmaticlegacy:tattered_tome": 512,
+      "enigmaticlegacy:withered_tome": 1024,
+      "enigmaticlegacy:corrupted_tome": 2048,
+      "enigmaticlegacy:soul_dust": 256,
+
+      "enigmaticlegacy:forbidden_fruit": 65536,
+      "enigmaticlegacy:guardian_heart": 32768
+    }
+  },
+  "groups": {
+    "tainted_earth_heart": {
+      "comment": "The cursed crafting serializer adds isTainted to Heart of the Earth. Tainting consumes no material, so the tagged ingredient inherits the base EMC.",
+      "conversions": [
+        {
+          "ingredients": ["enigmaticlegacy:earth_heart"],
+          "output": "enigmaticlegacy:earth_heart{isTainted:1b}"
+        }
+      ]
+    },
+    "recall_potion": {
+      "comment": "The brewing stand uses one Eye of Ender for up to three Awkward Potions.",
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:ender_eye": 1,
+            "minecraft:potion{Potion:\"minecraft:awkward\"}": 3
+          },
+          "output": "enigmaticlegacy:recall_potion",
+          "count": 3
+        }
+      ]
+    },
+    "twisted_potion": {
+      "comment": "One Twisted Heart brews up to three Potions of Recall into three Potions of Twisted Mercy.",
+      "conversions": [
+        {
+          "ingredients": {
+            "enigmaticlegacy:twisted_heart": 1,
+            "enigmaticlegacy:recall_potion": 3
+          },
+          "output": "enigmaticlegacy:twisted_potion",
+          "count": 3
+        }
+      ]
+    },
+    "darkest_scroll": {
+      "comment": "Use the net cost of copying one Darkest Scroll in Enigmatic Addons. The input scroll pays for one copy, leaving the other ingredients as the cost of the new scroll.",
+      "conversions": [
+        {
+          "ingredients": {
+            "enigmaticlegacy:thicc_scroll": 2,
+            "minecraft:black_dye": 4,
+            "minecraft:wither_rose": 2
+          },
+          "output": "enigmaticlegacy:darkest_scroll"
+        }
+      ]
+    }
+  }
+}

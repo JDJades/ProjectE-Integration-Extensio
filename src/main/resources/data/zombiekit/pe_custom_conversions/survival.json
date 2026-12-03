@@ -1,0 +1,113 @@
+{
+  "comment": "Zombie Survival Kit 2.1.8 survival loot, structure blocks and materials acquired outside standard crafting.",
+  "values": {
+    "before": {
+      "zombiekit:canned_beans": 48,
+      "zombiekit:canned_bread": 72,
+      "zombiekit:canned_tomatoes": 48,
+      "zombiekit:canned_fish_in_black_bean_sauce": 96,
+      "zombiekit:canned_luncheon_meat": 96,
+      "zombiekit:canned_beef_hotpot": 128,
+      "zombiekit:canned_yellow_peach": 128,
+      "zombiekit:chocolate": 96,
+
+      "zombiekit:shooting_parameters_table": 128,
+      "zombiekit:gas_tank": 512,
+      "zombiekit:shortwave_radio": 1024,
+      "zombiekit:triangular_thorn": 4096,
+
+      "zombiekit:bomb_boots": 1024,
+      "zombiekit:bomb_helmet": 1280,
+      "zombiekit:bomb_leggings": 1792,
+      "zombiekit:bomb_chestplate": 2048,
+
+      "zombiekit:aokinao": 512,
+      "zombiekit:iron_curtain": 512,
+      "zombiekit:karazhan": 512,
+      "zombiekit:kyoko": 512,
+      "zombiekit:scarasol": 512,
+      "zombiekit:sona_bakemono": 512,
+      "zombiekit:flame": 1024,
+      "zombiekit:lhx_qing": 2048,
+      "zombiekit:white_food_chestplate": 2048
+    }
+  },
+  "groups": {
+    "blueprints": {
+      "comment": "A loot blueprint and eight sheets of paper make nine copies. Each blueprint inherits the cost of one sheet so copying has no net EMC gain.",
+      "conversions": [
+        {
+          "ingredients": ["minecraft:paper"],
+          "output": "zombiekit:blueprint_of_drone"
+        },
+        {
+          "ingredients": ["minecraft:paper"],
+          "output": "zombiekit:blueprint_of_dye"
+        },
+        {
+          "ingredients": ["minecraft:paper"],
+          "output": "zombiekit:blueprint_of_heavy_machine_gun"
+        },
+        {
+          "ingredients": ["minecraft:paper"],
+          "output": "zombiekit:blueprint_of_landmine"
+        },
+        {
+          "ingredients": ["minecraft:paper"],
+          "output": "zombiekit:blueprint_of_mortar"
+        },
+        {
+          "ingredients": ["minecraft:paper"],
+          "output": "zombiekit:blueprint_of_riot"
+        },
+        {
+          "ingredients": ["minecraft:paper"],
+          "output": "zombiekit:blueprint_of_steel"
+        }
+      ]
+    },
+    "saltpeter": {
+      "comment": "Heating one portion of Saltpeter Soil in a water cauldron yields up to three Saltpeter. Mining or draining the solution leaves reusable equipment. A Dead Bat also crafts into three Saltpeter.",
+      "conversions": [
+        {
+          "ingredients": ["zombiekit:saltpeter_soil"],
+          "count": 3,
+          "output": "zombiekit:saltpeter"
+        },
+        {
+          "ingredients": ["zombiekit:saltpeter_soil", "minecraft:water_bucket"],
+          "output": "zombiekit:saltpeter_bucket"
+        },
+        {
+          "ingredients": {"zombiekit:saltpeter": 3},
+          "output": "zombiekit:death_bat"
+        }
+      ]
+    },
+    "crude_nitrate": {
+      "comment": "Five Raw Copper and four Saltpeter craft two Crude Nitrate. Use the corresponding finished copper cost while Raw Copper is excluded from EMC.",
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:copper_ingot": 5,
+            "zombiekit:saltpeter": 4
+          },
+          "count": 2,
+          "output": "zombiekit:crude_nitrate"
+        }
+      ]
+    },
+    "barbed_wire": {
+      "comment": "Worn wire drops in its current state. The most worn form is valued at the wood cost of fresh wire. Each repair step then adds the cost of one Iron Wire.",
+      "conversions": [
+        {
+          "ingredients": {
+            "#minecraft:planks": 2,
+            "minecraft:stick": 1
+          },
+          "output": "zombiekit:barbed_wire_extremly_broken"
+        }
+      ]
+    }
+  }
+}

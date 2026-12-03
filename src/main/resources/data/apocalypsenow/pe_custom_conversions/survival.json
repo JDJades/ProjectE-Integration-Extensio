@@ -1,0 +1,484 @@
+{
+  "comment": "Apocalypse Now 3.0.5 survival loot, mob drops and recipe costs. Scavenged food and household goods are priced near their vanilla counterparts. Medical guides and useful supplies reflect their less common loot sources.",
+  "values": {
+    "before": {
+      "FAKE|apocalypsenow_saw_wear": 1,
+      "apocalypsenow:antibiotics": 128,
+      "apocalypsenow:applejuicebox": 64,
+      "apocalypsenow:broken_baseball_bat": 8,
+      "apocalypsenow:cellphone": 256,
+      "apocalypsenow:cereal": 48,
+      "apocalypsenow:chicken_wing": 32,
+      "apocalypsenow:chips": 32,
+      "apocalypsenow:coffee": 64,
+      "apocalypsenow:comic_book": 64,
+      "apocalypsenow:contamination_suit_blue_leggings": 512,
+      "apocalypsenow:craftsand_wood_ii": 256,
+      "apocalypsenow:cream_cracker": 32,
+      "apocalypsenow:credit_card": 32,
+      "apocalypsenow:dead_cockroach": 8,
+      "apocalypsenow:dead_rat": 16,
+      "apocalypsenow:donut": 64,
+      "apocalypsenow:electricalengineering": 256,
+      "apocalypsenow:fantasy_book": 64,
+      "apocalypsenow:firstaidbook": 256,
+      "apocalypsenow:grape_juice": 64,
+      "apocalypsenow:grapejuicebox": 64,
+      "apocalypsenow:hairdryer": 128,
+      "apocalypsenow:human_flesh": 32,
+      "apocalypsenow:lettuce": 32,
+      "apocalypsenow:macandcheese": 64,
+      "apocalypsenow:mace": 128,
+      "apocalypsenow:modern_tomahawk": 768,
+      "apocalypsenow:novel_book": 64,
+      "apocalypsenow:orange": 64,
+      "apocalypsenow:orange_juice": 64,
+      "apocalypsenow:orangejuicebox": 64,
+      "apocalypsenow:passport_green": 64,
+      "apocalypsenow:peach_juice": 64,
+      "apocalypsenow:phonebook": 64,
+      "apocalypsenow:saline": 128,
+      "apocalypsenow:salt": 1,
+      "apocalypsenow:scifi_book": 64,
+      "apocalypsenow:sock": 24,
+      "apocalypsenow:stapler": 64,
+      "apocalypsenow:straightener": 96,
+      "apocalypsenow:thecookingguide": 256,
+      "apocalypsenow:toiletpaper": 16,
+      "apocalypsenow:trashbag": 2,
+      "apocalypsenow:trashbagblueplastic": 2
+    }
+  },
+  "groups": {
+    "plastic_waste": {
+      "comment": "Scavenged plastic is worth one unit of reclaimed plastic. Drinking large soda returns the PET bottle.",
+      "conversions": [
+        {
+          "ingredients": [
+            "apocalypsenow:plastic"
+          ],
+          "output": "apocalypsenow:bottle"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:plastic"
+          ],
+          "output": "apocalypsenow:bricktoys"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:plastic"
+          ],
+          "output": "apocalypsenow:cards"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:plastic"
+          ],
+          "output": "apocalypsenow:emptyconditioner"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:plastic"
+          ],
+          "output": "apocalypsenow:emptyshampoo"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:plastic"
+          ],
+          "output": "apocalypsenow:pet_bottle"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:plastic"
+          ],
+          "output": "apocalypsenow:toothbrush"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:plastic"
+          ],
+          "output": "apocalypsenow:toy"
+        }
+      ]
+    },
+    "reusable_tools": {
+      "comment": "These tools survive crafting, sometimes with one point of wear. Keep their full value out of the product. Saw wear covers rounding eight EMC of wood into nine thin planks.",
+      "conversions": [
+        {
+          "ingredients": [
+            "#minecraft:planks",
+            "FAKE|apocalypsenow_saw_wear"
+          ],
+          "output": "apocalypsenow:plank",
+          "count": 9
+        },
+        {
+          "ingredients": [
+            "minecraft:stripped_acacia_log"
+          ],
+          "output": "apocalypsenow:acacia_log_spike"
+        },
+        {
+          "ingredients": [
+            "minecraft:stripped_birch_log"
+          ],
+          "output": "apocalypsenow:birch_log_spike"
+        },
+        {
+          "ingredients": [
+            "minecraft:stripped_cherry_log"
+          ],
+          "output": "apocalypsenow:cherry_log_spike"
+        },
+        {
+          "ingredients": [
+            "minecraft:stripped_dark_oak_log"
+          ],
+          "output": "apocalypsenow:dark_log_spike"
+        },
+        {
+          "ingredients": [
+            "minecraft:stripped_jungle_log"
+          ],
+          "output": "apocalypsenow:jungle_log_spike"
+        },
+        {
+          "ingredients": [
+            "minecraft:stripped_mangrove_log"
+          ],
+          "output": "apocalypsenow:mangrove_log_spike"
+        },
+        {
+          "ingredients": [
+            "minecraft:stripped_oak_log"
+          ],
+          "output": "apocalypsenow:oak_log_spike"
+        },
+        {
+          "ingredients": [
+            "minecraft:stripped_spruce_log"
+          ],
+          "output": "apocalypsenow:spruce_log_spike"
+        },
+        {
+          "ingredients": [
+            "minecraft:iron_ingot",
+            "apocalypsenow:ironhandlegripp"
+          ],
+          "output": "apocalypsenow:ballpeen_hammer"
+        },
+        {
+          "ingredients": [
+            "minecraft:iron_ingot",
+            "minecraft:yellow_dye",
+            "apocalypsenow:ironhandlegripp"
+          ],
+          "output": "apocalypsenow:premium_hammer"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:pick",
+            "apocalypsenow:ducttape"
+          ],
+          "output": "apocalypsenow:hammer_pickaxe"
+        },
+        {
+          "ingredients": [
+            "minecraft:iron_block",
+            "minecraft:red_dye"
+          ],
+          "output": "apocalypsenow:mechanics_tool_chest"
+        },
+        {
+          "ingredients": {
+            "minecraft:copper_ingot": 3
+          },
+          "output": "apocalypsenow:copperwire",
+          "count": 9
+        },
+        {
+          "ingredients": {
+            "minecraft:iron_ingot": 2
+          },
+          "output": "apocalypsenow:iron_plate"
+        },
+        {
+          "ingredients": [
+            "minecraft:light_gray_concrete"
+          ],
+          "output": "apocalypsenow:concrete_barrier"
+        },
+        {
+          "ingredients": [
+            "minecraft:light_gray_concrete",
+            "minecraft:white_dye",
+            "minecraft:yellow_dye"
+          ],
+          "output": "apocalypsenow:lined_concrete_barrier"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:road_sign"
+          ],
+          "output": "apocalypsenow:road_sign_axe"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:road_sign"
+          ],
+          "output": "apocalypsenow:stopsign_shield"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:ventblock"
+          ],
+          "output": "apocalypsenow:vent_entrance"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:cloth",
+            "minecraft:white_dye"
+          ],
+          "output": "apocalypsenow:bandana"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:cloth",
+            "minecraft:black_dye"
+          ],
+          "output": "apocalypsenow:black_bandana"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:cloth",
+            "minecraft:blue_dye"
+          ],
+          "output": "apocalypsenow:blue_bandana"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:cloth",
+            "minecraft:green_dye"
+          ],
+          "output": "apocalypsenow:green_bandana"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:cloth",
+            "minecraft:pink_dye"
+          ],
+          "output": "apocalypsenow:pink_bandana"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:cloth",
+            "minecraft:red_dye"
+          ],
+          "output": "apocalypsenow:red_bandana"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:screwdriver"
+          ],
+          "output": "apocalypsenow:bomb_defusing_kit"
+        },
+        {
+          "ingredients": [
+            "#minecraft:planks",
+            "apocalypsenow:alcohol",
+            "apocalypsenow:bandage",
+            "apocalypsenow:scalpel"
+          ],
+          "output": "apocalypsenow:medicalkit"
+        },
+        {
+          "ingredients": [
+            "minecraft:iron_ingot",
+            "apocalypsenow:textilethread",
+            "apocalypsenow:bloodbag",
+            "apocalypsenow:alcohol",
+            "apocalypsenow:bandage",
+            "apocalypsenow:scalpel",
+            "apocalypsenow:stringandneedle",
+            "apocalypsenow:surgicalclamps"
+          ],
+          "output": "apocalypsenow:suturekit"
+        }
+      ]
+    },
+    "rock_working": {
+      "comment": "One cobblestone makes nine rocks with a reusable hammer. Count the other consumed materials for products that can hold a whole EMC value.",
+      "conversions": [
+        {
+          "ingredients": [
+            "minecraft:stick"
+          ],
+          "output": "apocalypsenow:improvised_hammer"
+        },
+        {
+          "ingredients": [
+            "#minecraft:logs"
+          ],
+          "output": "apocalypsenow:log_with_stone"
+        },
+        {
+          "ingredients": {
+            "minecraft:stick": 3
+          },
+          "output": "apocalypsenow:spikeswall"
+        }
+      ]
+    },
+    "ontario_sp_8": {
+      "comment": "Use the corresponding ingot as the reference cost for the raw iron consumed in the Ontario SP-8 recipe.",
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:iron_ingot": 2,
+            "apocalypsenow:ironhandlegripp": 1
+          },
+          "output": "apocalypsenow:ontario_sp_8"
+        }
+      ]
+    },
+    "container_interactions": {
+      "comment": "Filling and purifying a bottle, drawing blood with a syringe and spending medical supplies return one container or used item. The soap recipe and clean-bucket recipe return their vanilla buckets, and the towel also survives.",
+      "conversions": [
+        {
+          "ingredients": [
+            "apocalypsenow:bottle"
+          ],
+          "output": "apocalypsenow:contaminated_water"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:contaminated_water"
+          ],
+          "output": "apocalypsenow:water"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:syringe"
+          ],
+          "output": "apocalypsenow:bloodsyringe"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:bandage"
+          ],
+          "output": "apocalypsenow:bloodybandages"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:rags"
+          ],
+          "output": "apocalypsenow:bloodyrags"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:soap"
+          ],
+          "output": "apocalypsenow:cleanbucket"
+        }
+      ]
+    },
+    "canned_food": {
+      "comment": "Opening a can with the reusable opener preserves the sealed food and its container value.",
+      "conversions": [
+        {
+          "ingredients": [
+            "apocalypsenow:canned_beans"
+          ],
+          "output": "apocalypsenow:open_canned_beans"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:canned_beetroot"
+          ],
+          "output": "apocalypsenow:open_canned_beetroot"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:canned_carrot"
+          ],
+          "output": "apocalypsenow:open_canned_carrot"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:canned_chili"
+          ],
+          "output": "apocalypsenow:open_canned_chili"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:canned_corn"
+          ],
+          "output": "apocalypsenow:open_canned_corn"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:canned_fish"
+          ],
+          "output": "apocalypsenow:open_canned_fish"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:canned_food"
+          ],
+          "output": "apocalypsenow:open_canned_food"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:canned_melon"
+          ],
+          "output": "apocalypsenow:open_canned_melon"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:canned_pork"
+          ],
+          "output": "apocalypsenow:open_canned_pork"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:canned_rabbit_soup"
+          ],
+          "output": "apocalypsenow:open_canned_rabbit_soup"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:canned_soup"
+          ],
+          "output": "apocalypsenow:open_canned_soup"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:canned_strawberry"
+          ],
+          "output": "apocalypsenow:open_canned_strawberry"
+        },
+        {
+          "ingredients": [
+            "apocalypsenow:dogs_food"
+          ],
+          "output": "apocalypsenow:open_dogs_food"
+        }
+      ]
+    },
+    "wallet_contents": {
+      "comment": "A wallet is consumed when opened. Use its most valuable loot roll, which contains nine bills, nine coins and a credit card.",
+      "conversions": [
+        {
+          "ingredients": {
+            "apocalypsenow:money": 9,
+            "apocalypsenow:coins": 9,
+            "apocalypsenow:credit_card": 1
+          },
+          "output": "apocalypsenow:wallet"
+        }
+      ]
+    }
+  }
+}
