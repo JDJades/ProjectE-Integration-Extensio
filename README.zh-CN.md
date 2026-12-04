@@ -6,7 +6,7 @@
 
 Extensio 扩展了 ProjectE 的 EMC 映射，让其他 Minecraft 模组的部分配方和物品也能参与 EMC 计算。本项目派生自 [TagnumElite 的 ProjectE Integration][upstream]，由 WJXhhh 维护。
 
-[CurseForge（审核中）][curseforge] · [反馈问题][issues]
+[CurseForge][curseforge] · [反馈问题][issues]
 
 ## 安装
 
