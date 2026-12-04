@@ -29,11 +29,12 @@ public final class EmcModConfig {
             "cataclysm", "chipped", "corail_woodcutter", "create", "draconicevolution",
             "elementalcraft", "enigmaticaddons", "enigmaticlegacy", "esoteric_spell", "evilcraft",
             "exnihilosequentia", "extendedcrafting", "fantasy_ending", "farmersdelight",
-            "farmingforblockheads", "goety", "iceandfire", "immersiveengineering",
-            "industrialforegoing", "irons_spellbooks", "minecraft", "mna", "mysticalagriculture",
+            "farmingforblockheads", "fruitsdelight", "goety", "iceandfire", "immersiveengineering",
+            "industrialforegoing", "irons_spellbooks", "lightmanscurrency", "malum", "meetyourfight",
+            "minecraft", "mna", "mysticalagriculture",
             "naturesaura", "occultism", "pneumaticcraft", "projecteintegration_ext", "rechiseled",
-            "spore", "tacz", "terra_equipment", "tetra", "touhou_little_maid", "traveloptics",
-            "wizard_terra_cuiros", "zombiekit"
+            "soulsweapons", "spore", "tacz", "terra_equipment", "tetra", "touhou_little_maid",
+            "traveloptics", "vintagedelight", "wizard_terra_cuiros", "zombiekit"
     );
 
     // Mixins and ProjectE's discovery must use the same settings for the entire launch.

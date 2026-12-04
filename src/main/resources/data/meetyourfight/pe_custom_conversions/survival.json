@@ -1,0 +1,11 @@
+{
+  "comment": "Each boss drops one signature crafting material. Combat difficulty is benchmarked against ProjectE's default Nether Star (139264 EMC). Swampjaw and Bellringer are earlier fights, Dame Fortuna's card phases put her in the Wither tier, and Rosalyne's spirit-gated phases place her above it.",
+  "values": {
+    "before": {
+      "meetyourfight:mossy_tooth": 32768,
+      "meetyourfight:phantoplasm": 65536,
+      "meetyourfight:fortunes_favor": 139264,
+      "meetyourfight:violet_bloom": 196608
+    }
+  }
+}

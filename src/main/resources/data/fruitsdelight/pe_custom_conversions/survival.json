@@ -1,0 +1,50 @@
+{
+  "comment": "Values for naturally generated fruit and harvestable plants. Berries match vanilla berries, tree fruit reflects cultivation and harvest difficulty, and hamimelon matches a whole vanilla melon.",
+  "values": {
+    "before": {
+      "fruitsdelight:bayberry": 16,
+      "fruitsdelight:blueberry": 16,
+      "fruitsdelight:blueberry_bush": 32,
+      "fruitsdelight:cranberry": 16,
+      "fruitsdelight:durian": 96,
+      "fruitsdelight:fig": 32,
+      "fruitsdelight:hamimelon": 144,
+      "fruitsdelight:hawberry": 16,
+      "fruitsdelight:kiwi": 32,
+      "fruitsdelight:lemon": 32,
+      "fruitsdelight:lemon_tree": 32,
+      "fruitsdelight:lychee": 32,
+      "fruitsdelight:mango": 32,
+      "fruitsdelight:mangosteen": 32,
+      "fruitsdelight:orange": 32,
+      "fruitsdelight:peach": 32,
+      "fruitsdelight:pear": 32,
+      "fruitsdelight:persimmon": 32,
+      "fruitsdelight:pineapple": 64
+    }
+  },
+  "groups": {
+    "servings": {
+      "comment": "A pineapple fried rice feast fills four bowls and leaves one empty bowl behind.",
+      "conversions": [
+        {
+          "count": 4,
+          "ingredients": {
+            "fruitsdelight:pineapple_fried_rice": 1,
+            "minecraft:bowl": 3
+          },
+          "output": "fruitsdelight:bowl_of_pineapple_fried_rice"
+        }
+      ]
+    },
+    "wild_harvest": {
+      "comment": "Silk Touch collects the wild pineapple instead of its single pineapple drop.",
+      "conversions": [
+        {
+          "ingredients": ["fruitsdelight:pineapple"],
+          "output": "fruitsdelight:wild_pineapple"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "comment": "Malum survival sources. Spirit values reflect mob availability and the Weeping Well reward. Cluster of Brilliance accounts for two smelted chunks and up to three Create experience nuggets when crushed. Chunk of Brilliance can craft a Bottle o' Enchanting.",
+  "values": {
+    "before": {
+      "malum:aerial_spirit": 16,
+      "malum:aqueous_spirit": 16,
+      "malum:arcane_spirit": 16,
+      "malum:earthen_spirit": 16,
+      "malum:eldritch_spirit": 64,
+      "malum:infernal_spirit": 32,
+      "malum:sacred_spirit": 16,
+      "malum:umbral_spirit": 1024,
+      "malum:wicked_spirit": 16,
+
+      "malum:astral_weave": 256,
+      "malum:grim_talc": 64,
+      "malum:rotting_essence": 96,
+      "malum:warp_flux": 512,
+
+      "malum:blazing_quartz": 64,
+      "malum:chunk_of_brilliance": 1024,
+      "malum:cluster_of_brilliance": 2096,
+      "malum:cthonic_gold": 256,
+      "malum:processed_soulstone": 32,
+
+      "malum:blighted_earth": 5,
+      "malum:blighted_soil": 4,
+      "malum:calcified_blight": 16,
+      "malum:cursed_sap": 16,
+      "malum:hanging_azure_runewood_leaves": 1,
+      "malum:hanging_runewood_leaves": 1,
+      "malum:hanging_soulwood_leaves": 1,
+      "malum:runic_sap": 8
+    }
+  },
+  "groups": {
+    "harvest": {
+      "comment": "Mining Blighted Soil without Silk Touch drops four Blighted Gunk.",
+      "conversions": [
+        {
+          "count": 4,
+          "ingredients": ["malum:blighted_soil"],
+          "output": "malum:blighted_gunk"
+        }
+      ]
+    }
+  }
+}

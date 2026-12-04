@@ -1,0 +1,44 @@
+{
+  "comment": "Salt dust is common and renewable. Oats match wheat, gearo berries match sweet berries, and the farmable vegetables match Farmer's Delight crops.",
+  "values": {
+    "before": {
+      "vintagedelight:cucumber": 32,
+      "vintagedelight:gearo_berry": 16,
+      "vintagedelight:ghost_pepper": 32,
+      "vintagedelight:magic_vine": 32,
+      "vintagedelight:oat": 24,
+      "vintagedelight:salt_dust": 1
+    },
+    "conversion": [
+      {
+        "ingredients": {
+          "minecraft:bucket": 1,
+          "vintagedelight:salt_dust": 3
+        },
+        "output": "vintagedelight:salt_bucket"
+      }
+    ]
+  },
+  "groups": {
+    "cheese_mold": {
+      "comment": "Four cheese curds mature into one cheese wheel in a reusable mold.",
+      "conversions": [
+        {
+          "ingredients": {
+            "vintagedelight:cheese_curds": 4
+          },
+          "output": "vintagedelight:cheese_wheel"
+        }
+      ]
+    },
+    "world_generation": {
+      "comment": "Lush grass under a magic vine tree drops rich soil without Silk Touch.",
+      "conversions": [
+        {
+          "ingredients": ["farmersdelight:rich_soil"],
+          "output": "vintagedelight:lush_grass_block"
+        }
+      ]
+    }
+  }
+}

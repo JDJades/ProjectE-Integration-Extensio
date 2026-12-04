@@ -32,6 +32,7 @@ import com.wjx.neoforge.projecteintegration_ext.api.recipe.CustomRecipeMapper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,7 +54,7 @@ public class BlueSkiesAddon {
         }
 
         @Override
-        public List<AlchemyRecipe> getRecipes() {
+        public List<AlchemyRecipe> getRecipes(RecipeManager recipeManager) {
             return new ArrayList<>(BlueSkiesData.ALCHEMY_RECIPES.getData().values());
         }
 

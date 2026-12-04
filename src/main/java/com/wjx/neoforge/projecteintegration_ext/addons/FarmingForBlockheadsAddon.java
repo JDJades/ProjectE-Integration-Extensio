@@ -29,6 +29,7 @@ import net.blay09.mods.farmingforblockheads.api.IMarketEntry;
 import net.blay09.mods.farmingforblockheads.registry.MarketRegistry;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.Collections;
 import java.util.List;
@@ -37,7 +38,7 @@ public class FarmingForBlockheadsAddon {
     @CustomRecipeMapper("farmingforblockheads")
     public static class FFBMarketMapper extends ACustomRecipeMapper<IMarketEntry> {
         @Override
-        public List<IMarketEntry> getRecipes() {
+        public List<IMarketEntry> getRecipes(RecipeManager recipeManager) {
             return Lists.newArrayList(MarketRegistry.getEntries().iterator());
         }
 

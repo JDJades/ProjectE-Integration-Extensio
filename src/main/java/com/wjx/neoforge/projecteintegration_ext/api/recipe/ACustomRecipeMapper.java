@@ -34,6 +34,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
@@ -43,7 +44,7 @@ import java.util.List;
  *
  */
 public abstract class ACustomRecipeMapper<R> extends ABaseRecipeMapper<R> {
-    public abstract List<R> getRecipes();
+    public abstract List<R> getRecipes(RecipeManager recipeManager);
 
     protected abstract List<Ingredient> getIngredients(R recipe);
 

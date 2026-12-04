@@ -36,6 +36,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.ReloadableServerResources;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.Tuple;
+import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.*;
 
@@ -56,7 +57,7 @@ public class PEIRecipeMapper implements IEMCMapper<NormalizedSimpleStack, Long> 
 
     @Override
     public String getDescription() {
-        return "Recipe mapper for custom recipes that don't implement IRecipe";
+        return "Recipe mapper for recipes outside ProjectE's registered recipe types";
     }
 
     @Override
@@ -64,6 +65,7 @@ public class PEIRecipeMapper implements IEMCMapper<NormalizedSimpleStack, Long> 
         NSSFake.setCurrentNamespace(PEIntegration.MODID + "RecipeMapper");
 
         NSSFakeGroupManager fakeGroupManager = new NSSFakeGroupManager();
+        RecipeManager recipeManager = reloadableServerResources.getRecipeManager();
         for (Map.Entry<ACustomRecipeMapper<?>, String> mapperEntry : recipeMappers.entrySet()) {
             final ACustomRecipeMapper<?> recipeMapper = mapperEntry.getKey();
             final String modid = mapperEntry.getValue();
@@ -72,7 +74,7 @@ public class PEIRecipeMapper implements IEMCMapper<NormalizedSimpleStack, Long> 
 
             if (EMCMappingHandler.getOrSetDefault(config, configKey, recipeMapper.getDescription(), true)) {
                 NSSFakeGroupManager.setNamespace(modid);
-                List<?> recipes = recipeMapper.getRecipes();
+                List<?> recipes = recipeMapper.getRecipes(recipeManager);
                 for (Object recipe : recipes) {
                     try {
                         if (!recipeMapper.handleRecipe(mappingCollector, recipe, registryAccess, fakeGroupManager)) {

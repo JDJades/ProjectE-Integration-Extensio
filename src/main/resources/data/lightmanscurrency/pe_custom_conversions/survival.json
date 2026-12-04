@@ -1,0 +1,49 @@
+{
+  "comment": "The empty Ender Dragon Wallet is rare End City chest loot. The Coin Mint recipe mapper values ordinary coins from minting recipes.",
+  "values": {
+    "before": {
+      "lightmanscurrency:coin_chocolate_copper": 1,
+      "lightmanscurrency:wallet_ender_dragon": 131072
+    }
+  },
+  "groups": {
+    "chocolate_coin_exchange": {
+      "comment": "Seasonal drops supply chocolate coins in a separate ATM chain. Adjacent denominations exchange at 10:1. Existing crafting recipes price piles and blocks.",
+      "conversions": [
+        {
+          "ingredients": { "lightmanscurrency:coin_chocolate_copper": 10 },
+          "output": "lightmanscurrency:coin_chocolate_iron"
+        },
+        {
+          "ingredients": { "lightmanscurrency:coin_chocolate_iron": 10 },
+          "output": "lightmanscurrency:coin_chocolate_gold"
+        },
+        {
+          "ingredients": { "lightmanscurrency:coin_chocolate_gold": 10 },
+          "output": "lightmanscurrency:coin_chocolate_emerald"
+        },
+        {
+          "ingredients": { "lightmanscurrency:coin_chocolate_emerald": 10 },
+          "output": "lightmanscurrency:coin_chocolate_diamond"
+        },
+        {
+          "ingredients": { "lightmanscurrency:coin_chocolate_diamond": 10 },
+          "output": "lightmanscurrency:coin_chocolate_netherite"
+        }
+      ]
+    },
+    "ticket_stubs": {
+      "comment": "A paygate returns one plain stub from a spent ticket. Paper and gold ingots are the original materials for the two ticket types.",
+      "conversions": [
+        {
+          "ingredients": ["minecraft:paper"],
+          "output": "lightmanscurrency:ticket_stub"
+        },
+        {
+          "ingredients": ["#forge:ingots/gold"],
+          "output": "lightmanscurrency:golden_ticket_stub"
+        }
+      ]
+    }
+  }
+}

@@ -24,28 +24,41 @@ package com.wjx.neoforge.projecteintegration_ext.addons;
 
 import com.github.tartaricacid.touhoulittlemaid.crafting.AltarRecipe;
 import com.github.tartaricacid.touhoulittlemaid.init.InitRecipes;
-import com.wjx.neoforge.projecteintegration_ext.api.recipe.ARecipeTypeMapper;
-import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
-import net.minecraft.world.item.crafting.RecipeType;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.ACustomRecipeMapper;
+import com.wjx.neoforge.projecteintegration_ext.api.recipe.CustomRecipeMapper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeManager;
+
+import java.util.List;
 
 public class TouhouLittleMaidAddon {
-    @RecipeTypeMapper(requiredMods = "touhou_little_maid", priority = 1)
-    public static class TLMAltarMapper extends ARecipeTypeMapper<AltarRecipe> {
+    @CustomRecipeMapper("touhou_little_maid")
+    public static class TLMAltarMapper extends ACustomRecipeMapper<AltarRecipe> {
         @Override
         public String getName() {
             return "TouhouLittleMaidAltarMapper";
         }
 
         @Override
-        public boolean canHandle(RecipeType<?> recipeType) {
-            return recipeType == InitRecipes.ALTAR_CRAFTING;
+        public List<AltarRecipe> getRecipes(RecipeManager recipeManager) {
+            // Touhou Little Maid does not put the altar recipe type in Forge's recipe type registry.
+            return recipeManager.getAllRecipesFor(InitRecipes.ALTAR_CRAFTING).stream()
+                    .filter(AltarRecipe::isItemCraft)
+                    .toList();
         }
 
         @Override
-        public boolean convertRecipe(AltarRecipe recipe) {
-            if (recipe.isItemCraft())
-                return super.convertRecipe(recipe);
-            return false;
+        protected List<Ingredient> getIngredients(AltarRecipe recipe) {
+            // The altar pads recipes with fewer than six ingredients with unused slots.
+            return recipe.getIngredients().stream()
+                    .filter(ingredient -> ingredient != Ingredient.EMPTY)
+                    .toList();
+        }
+
+        @Override
+        protected ItemStack getResult(AltarRecipe recipe) {
+            return recipe.getResultItem(registryAccess);
         }
     }
 }

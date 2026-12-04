@@ -1,0 +1,77 @@
+{
+  "comment": "Marium's Soulslike Weaponry 1.3.1. Signature rewards from the mod's major bosses are valued above ProjectE's default Nether Star (139264 EMC). Higher tiers account for defensive mechanics, phase transitions, and the empowered survivor of the duo fight. ProjectE maps ordinary crafting, smelting and smithing recipes.",
+  "values": {
+    "before": {
+      "soulsweapons:arkenstone": 163840,
+      "soulsweapons:blood_vial_recipe_page": 512,
+      "soulsweapons:chaos_crown": 212992,
+      "soulsweapons:chaos_robes": 245760,
+      "soulsweapons:chungus_emerald": 512,
+      "soulsweapons:demon_heart": 512,
+      "soulsweapons:essence_of_eventide": 196608,
+      "soulsweapons:essence_of_luminescence": 262144,
+      "soulsweapons:hydrangea": 16,
+      "soulsweapons:lord_soul_dark": 180224,
+      "soulsweapons:lord_soul_day_stalker": 393216,
+      "soulsweapons:lord_soul_night_prowler": 393216,
+      "soulsweapons:lord_soul_purple": 32768,
+      "soulsweapons:lord_soul_red": 196608,
+      "soulsweapons:lord_soul_rose": 163840,
+      "soulsweapons:lord_soul_void": 212992,
+      "soulsweapons:lord_soul_white": 262144,
+      "soulsweapons:moonstone": 1024,
+      "soulsweapons:oleander": 32,
+      "soulsweapons:shard_of_uncertainty": 16384,
+      "soulsweapons:verglas": 128,
+      "soulsweapons:withered_demon_heart": 196608,
+      "soulsweapons:withered_dirt": 1,
+      "soulsweapons:withered_grass_block": 1
+    }
+  },
+  "groups": {
+    "purified_blood": {
+      "comment": "Crimson Obsidian collects blood from mobs. Use one rotten flesh as the EMC reference per cauldron level. A full cauldron fills one bucket or three vials.",
+      "conversions": [
+        {
+          "count": 1000,
+          "ingredients": {"minecraft:rotten_flesh": 3},
+          "output": "FLUID|soulsweapons:purified_blood"
+        },
+        {
+          "ingredients": {"minecraft:bucket": 1, "FLUID|soulsweapons:purified_blood": 1000},
+          "output": "soulsweapons:purified_blood_bucket"
+        },
+        {
+          "count": 3,
+          "ingredients": {"soulsweapons:glass_vial": 3, "FLUID|soulsweapons:purified_blood": 1000},
+          "output": "soulsweapons:blood_vial"
+        }
+      ]
+    },
+    "weapon_forms": {
+      "comment": "Use the crafted weapon's EMC for its alternate item IDs. A Silver Sword without a stored form switches to Kirkhammer. Both evolved scythes consume one unevolved scythe.",
+      "conversions": [
+        {
+          "ingredients": ["soulsweapons:kirkhammer"],
+          "output": "soulsweapons:silver_sword"
+        },
+        {
+          "ingredients": ["soulsweapons:holy_moonlight_sword"],
+          "output": "soulsweapons:holy_moonlight_greatsword"
+        },
+        {
+          "ingredients": ["soulsweapons:simons_bowblade"],
+          "output": "soulsweapons:simons_blade"
+        },
+        {
+          "ingredients": ["soulsweapons:darkin_scythe_pre"],
+          "output": "soulsweapons:darkin_scythe"
+        },
+        {
+          "ingredients": ["soulsweapons:darkin_scythe_pre"],
+          "output": "soulsweapons:shadow_assassin_scythe"
+        }
+      ]
+    }
+  }
+}

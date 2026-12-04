@@ -28,7 +28,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * @implNote It seems that this mod has it's own custom recipes that doesn't inherit from IRecipe. Oh well, thats why I exist.
+ * Marks a mapper for recipes outside ProjectE's registered recipe types.
  */
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)

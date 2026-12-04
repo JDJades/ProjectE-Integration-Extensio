@@ -1,0 +1,10 @@
+{
+  "comment": "Bottled power can be found while fishing or looting chests. Empty smart slabs can be recovered from buried treasure, and shrines are rare structure loot.",
+  "values": {
+    "before": {
+      "touhou_little_maid:power_point": 64,
+      "touhou_little_maid:smart_slab_empty": 2048,
+      "touhou_little_maid:shrine": 8192
+    }
+  }
+}
