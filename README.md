@@ -6,7 +6,7 @@
 
 Extensio extends ProjectE's EMC mapping to recipes and items from other Minecraft mods. It is a fork of [ProjectE Integration by TagnumElite][upstream], maintained by WJXhhh.
 
-[CurseForge (pending approval)][curseforge] · [Report an issue][issues]
+[CurseForge][curseforge] · [Report an issue][issues]
 
 ## Installation
 
