@@ -1,0 +1,63 @@
+{
+  "comment": "Mora is a crop bonus and common chest reward. Its value covers the starter fried egg and the discounts available from Teyvat merchants. Primogems are rewards from commissions and exploration. Shop ingredients share the same price and are valued on the scale of vanilla sugar and mushrooms.",
+  "values": {
+    "before": {
+      "teyvatdelight:mora": 64,
+      "teyvatdelight:almond": 32,
+      "teyvatdelight:chenyu_tea": 32,
+      "teyvatdelight:crab": 32,
+      "teyvatdelight:glabrous_beans": 32,
+      "teyvatdelight:matsutake": 32,
+      "teyvatdelight:pepper": 32,
+      "teyvatdelight:primogem": 16384,
+      "teyvatdelight:salt": 32,
+      "teyvatdelight:sausage": 32,
+      "teyvatdelight:shrimp_meat": 32,
+      "teyvatdelight:tofu": 32
+    }
+  },
+  "groups": {
+    "field_duplication": {
+      "comment": "The duplication recipes turn one existing field into two, so only the additional materials are consumed per new field. The aquatic field recipe returns its bucket.",
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:bucket": -1,
+            "minecraft:cobblestone": 2,
+            "minecraft:emerald": 1,
+            "minecraft:sand": 2,
+            "minecraft:water_bucket": 1,
+            "teyvatdelight:mora": 2
+          },
+          "output": "teyvatdelight:chu_ci_zhu_field"
+        },
+        {
+          "ingredients": {
+            "#minecraft:flowers": 2,
+            "minecraft:dirt": 3,
+            "minecraft:emerald": 1,
+            "teyvatdelight:mora": 2
+          },
+          "output": "teyvatdelight:ni_ci_zhi_field"
+        },
+        {
+          "ingredients": {
+            "minecraft:dirt": 5,
+            "minecraft:emerald": 1,
+            "teyvatdelight:mora": 2
+          },
+          "output": "teyvatdelight:xuan_ci_jade_field"
+        },
+        {
+          "ingredients": {
+            "minecraft:amethyst_block": 2,
+            "minecraft:cobblestone": 3,
+            "minecraft:emerald": 1,
+            "teyvatdelight:mora": 2
+          },
+          "output": "teyvatdelight:xuan_ci_pu_field"
+        }
+      ]
+    }
+  }
+}

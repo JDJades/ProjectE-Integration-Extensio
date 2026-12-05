@@ -1,0 +1,121 @@
+{
+  "comment": "L2 Hostility 2.5.19. Trait symbols drop with Curse of Envy at 2% per trait rank before loot modifiers. Values reflect the trait's spawn level, weight and combat requirements. Legendary traits also require rank-five progression. Up to five Hostility Orbs from the difficulty gained by drinking one Bottle of Curse cost less than the bottle's contents. Book of Reprint is a guaranteed tier-three charm drop from Reprint. Imagine Breaker requires Dispell III and the tier-four charm and recycles into one Chaos Ingot.",
+  "values": {
+    "before": {
+      "l2hostility:hostility_orb": 96,
+      "l2hostility:witch_droplet": 1536,
+      "l2hostility:book_of_reprint": 4096,
+      "l2hostility:imagine_breaker": 32768,
+
+      "l2hostility:cursed": 768,
+      "l2hostility:fiery": 768,
+      "l2hostility:poison": 768,
+      "l2hostility:slowness": 768,
+      "l2hostility:tank": 768,
+      "l2hostility:wither": 1024,
+      "l2hostility:blindness": 1280,
+      "l2hostility:nausea": 1280,
+      "l2hostility:weakness": 1024,
+      "l2hostility:freezing": 1536,
+      "l2hostility:invisible": 1536,
+      "l2hostility:levitation": 1536,
+      "l2hostility:protection": 1536,
+      "l2hostility:regenerate": 1536,
+      "l2hostility:speedy": 1024,
+      "l2hostility:counter_strike": 2048,
+      "l2hostility:shulker": 2048,
+      "l2hostility:soul_burner": 2048,
+      "l2hostility:gravity": 2560,
+      "l2hostility:moonwalk": 2560,
+      "l2hostility:adaptive": 4096,
+      "l2hostility:drain": 3072,
+      "l2hostility:grenade": 3072,
+      "l2hostility:growth": 2048,
+      "l2hostility:reflect": 4096,
+      "l2hostility:split": 4096,
+      "l2hostility:corrosion": 6144,
+      "l2hostility:erosion": 6144,
+      "l2hostility:arena": 16384,
+
+      "l2hostility:pulling": 8192,
+      "l2hostility:repelling": 8192,
+      "l2hostility:reprint": 8192,
+      "l2hostility:dementor": 12288,
+      "l2hostility:dispell": 12288,
+      "l2hostility:teleport": 12288,
+      "l2hostility:undying": 16384,
+      "l2hostility:master": 16384,
+      "l2hostility:killer_aura": 16384,
+      "l2hostility:ragnarok": 24576
+    },
+    "after": {
+      "l2hostility:book_of_omniscience": "free",
+      "l2hostility:pocket_of_restoration": "free"
+    }
+  },
+  "groups": {
+    "burning": {
+      "comment": "Soul fire gives one Hostility Essence per 512 consumed Bottles of Curse on average. Trait symbols yield one Miracle Powder through the normal blasting recipe. The two storage blocks use their normal nine-to-one recipes.",
+      "conversions": [
+        {
+          "output": "l2hostility:hostility_essence",
+          "ingredients": {"l2hostility:bottle_of_curse": 512}
+        }
+      ]
+    },
+    "enchanted_ingredients": {
+      "comment": "L2 Library accepts an enchanted book with the specified enchantment in each of these slots. Charge one enchanted book per slot at ProjectE's base book EMC. The actual recipe still requires the specified enchantment. Book of Omniscience can produce enchanted books from a custom name. Pocket of Restoration stores a recoverable item.",
+      "conversions": [
+        {
+          "output": "l2hostility:curse_of_envy",
+          "ingredients": {
+            "l2hostility:chaos_ingot": 1,
+            "minecraft:enchanted_book": 2,
+            "minecraft:ender_eye": 2,
+            "minecraft:prismarine_shard": 4
+          }
+        },
+        {
+          "output": "l2hostility:curse_of_gluttony",
+          "ingredients": {
+            "l2hostility:chaos_ingot": 1,
+            "l2hostility:cursed": 1,
+            "l2hostility:wither": 1,
+            "minecraft:enchanted_book": 2,
+            "minecraft:netherite_ingot": 4
+          }
+        },
+        {
+          "output": "l2hostility:curse_of_greed",
+          "ingredients": {
+            "l2hostility:chaos_ingot": 1,
+            "l2hostility:speedy": 1,
+            "l2hostility:tank": 1,
+            "minecraft:enchanted_book": 2,
+            "minecraft:gold_ingot": 4
+          }
+        },
+        {
+          "output": "l2hostility:curse_of_lust",
+          "ingredients": {
+            "l2hostility:chaos_ingot": 1,
+            "l2hostility:invisible": 1,
+            "l2hostility:regenerate": 1,
+            "minecraft:enchanted_book": 2,
+            "minecraft:phantom_membrane": 4
+          }
+        },
+        {
+          "output": "l2hostility:curse_of_sloth",
+          "ingredients": {
+            "l2complements:blackstone_core": 1,
+            "l2hostility:bottle_of_sanity": 2,
+            "l2hostility:chaos_ingot": 1,
+            "minecraft:copper_ingot": 4,
+            "minecraft:enchanted_book": 1
+          }
+        }
+      ]
+    }
+  }
+}

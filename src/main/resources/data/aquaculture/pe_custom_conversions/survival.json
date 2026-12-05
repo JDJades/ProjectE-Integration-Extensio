@@ -1,0 +1,204 @@
+{
+  "comment": "Fishing and worm farming provide the base materials. Fish values reflect biome access and fillet yields, with vanilla fish at 64 EMC as a reference. One neptunium nugget is a direct fishing drop, and nine make an ingot.",
+  "values": {
+    "before": {
+      "aquaculture:algae": 4,
+      "aquaculture:arapaima": 224,
+      "aquaculture:arrau_turtle": 160,
+      "aquaculture:atlantic_cod": 112,
+      "aquaculture:atlantic_halibut": 256,
+      "aquaculture:atlantic_herring": 48,
+      "aquaculture:bayad": 80,
+      "aquaculture:blackfish": 64,
+      "aquaculture:bluegill": 48,
+      "aquaculture:boulti": 48,
+      "aquaculture:box_turtle": 128,
+      "aquaculture:brown_shrooma": 192,
+      "aquaculture:brown_trout": 64,
+      "aquaculture:capitaine": 192,
+      "aquaculture:carp": 64,
+      "aquaculture:catfish": 128,
+      "aquaculture:driftwood": 32,
+      "aquaculture:fish_bones": 144,
+      "aquaculture:gar": 96,
+      "aquaculture:goldfish": 256,
+      "aquaculture:jellyfish": 48,
+      "aquaculture:leech": 32,
+      "aquaculture:message_in_a_bottle": 24,
+      "aquaculture:minnow": 24,
+      "aquaculture:muskellunge": 96,
+      "aquaculture:neptunium_nugget": 1024,
+      "aquaculture:pacific_halibut": 224,
+      "aquaculture:perch": 48,
+      "aquaculture:pink_salmon": 72,
+      "aquaculture:piranha": 64,
+      "aquaculture:pollock": 64,
+      "aquaculture:rainbow_trout": 64,
+      "aquaculture:red_grouper": 80,
+      "aquaculture:red_shrooma": 192,
+      "aquaculture:smallmouth_bass": 64,
+      "aquaculture:starshell_turtle": 384,
+      "aquaculture:synodontis": 48,
+      "aquaculture:tambaqui": 80,
+      "aquaculture:tin_can": 200,
+      "aquaculture:tuna": 256,
+      "aquaculture:worm": 8
+    }
+  },
+  "groups": {
+    "filleting": {
+      "comment": "Use the plain fish yield with the reusable neptunium knife, which adds 25 percent and rounds down.",
+      "conversions": [
+        {"count": 12, "ingredients": ["aquaculture:arapaima"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 7, "ingredients": ["aquaculture:atlantic_cod"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 17, "ingredients": ["aquaculture:atlantic_halibut"], "output": "aquaculture:fish_fillet_raw"},
+        {"ingredients": ["aquaculture:atlantic_herring"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 5, "ingredients": ["aquaculture:bayad"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 2, "ingredients": ["aquaculture:blackfish"], "output": "aquaculture:fish_fillet_raw"},
+        {"ingredients": ["aquaculture:bluegill"], "output": "aquaculture:fish_fillet_raw"},
+        {"ingredients": ["aquaculture:boulti"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 2, "ingredients": ["aquaculture:brown_trout"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 12, "ingredients": ["aquaculture:capitaine"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 2, "ingredients": ["aquaculture:carp"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 7, "ingredients": ["aquaculture:catfish"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 5, "ingredients": ["aquaculture:gar"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 3, "ingredients": ["aquaculture:muskellunge"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 15, "ingredients": ["aquaculture:pacific_halibut"], "output": "aquaculture:fish_fillet_raw"},
+        {"ingredients": ["aquaculture:perch"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 2, "ingredients": ["aquaculture:pink_salmon"], "output": "aquaculture:fish_fillet_raw"},
+        {"ingredients": ["aquaculture:piranha"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 2, "ingredients": ["aquaculture:pollock"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 2, "ingredients": ["aquaculture:rainbow_trout"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 3, "ingredients": ["aquaculture:red_grouper"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 2, "ingredients": ["aquaculture:smallmouth_bass"], "output": "aquaculture:fish_fillet_raw"},
+        {"ingredients": ["aquaculture:synodontis"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 3, "ingredients": ["aquaculture:tambaqui"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 12, "ingredients": ["aquaculture:tuna"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 5, "ingredients": ["minecraft:cod"], "output": "aquaculture:fish_fillet_raw"},
+        {"ingredients": ["minecraft:pufferfish"], "output": "aquaculture:fish_fillet_raw"},
+        {"count": 2, "ingredients": ["minecraft:salmon"], "output": "aquaculture:fish_fillet_raw"}
+      ]
+    },
+    "fish_buckets": {
+      "comment": "Each species has its own bucket item. Include the fish and any possible bone meal drop to cover releasing and killing the fish.",
+      "conversions": [
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:arapaima", "minecraft:bone_meal"],
+          "output": "aquaculture:arapaima_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:atlantic_cod", "minecraft:bone_meal"],
+          "output": "aquaculture:atlantic_cod_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:atlantic_halibut", "minecraft:bone_meal"],
+          "output": "aquaculture:atlantic_halibut_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:atlantic_herring", "minecraft:bone_meal"],
+          "output": "aquaculture:atlantic_herring_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:bayad", "minecraft:bone_meal"],
+          "output": "aquaculture:bayad_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:blackfish", "minecraft:bone_meal"],
+          "output": "aquaculture:blackfish_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:bluegill", "minecraft:bone_meal"],
+          "output": "aquaculture:bluegill_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:boulti", "minecraft:bone_meal"],
+          "output": "aquaculture:boulti_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:brown_shrooma", "minecraft:bone_meal"],
+          "output": "aquaculture:brown_shrooma_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:brown_trout", "minecraft:bone_meal"],
+          "output": "aquaculture:brown_trout_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:capitaine", "minecraft:bone_meal"],
+          "output": "aquaculture:capitaine_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:carp", "minecraft:bone_meal"],
+          "output": "aquaculture:carp_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:catfish", "minecraft:bone_meal"],
+          "output": "aquaculture:catfish_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:gar", "minecraft:bone_meal"],
+          "output": "aquaculture:gar_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:jellyfish"],
+          "output": "aquaculture:jellyfish_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:minnow", "minecraft:bone_meal"],
+          "output": "aquaculture:minnow_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:muskellunge", "minecraft:bone_meal"],
+          "output": "aquaculture:muskellunge_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:pacific_halibut", "minecraft:bone_meal"],
+          "output": "aquaculture:pacific_halibut_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:perch", "minecraft:bone_meal"],
+          "output": "aquaculture:perch_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:pink_salmon", "minecraft:bone_meal"],
+          "output": "aquaculture:pink_salmon_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:piranha", "minecraft:bone_meal"],
+          "output": "aquaculture:piranha_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:pollock", "minecraft:bone_meal"],
+          "output": "aquaculture:pollock_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:rainbow_trout", "minecraft:bone_meal"],
+          "output": "aquaculture:rainbow_trout_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:red_grouper", "minecraft:bone_meal"],
+          "output": "aquaculture:red_grouper_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:red_shrooma", "minecraft:bone_meal"],
+          "output": "aquaculture:red_shrooma_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:smallmouth_bass", "minecraft:bone_meal"],
+          "output": "aquaculture:smallmouth_bass_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:synodontis", "minecraft:bone_meal"],
+          "output": "aquaculture:synodontis_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:tambaqui", "minecraft:bone_meal"],
+          "output": "aquaculture:tambaqui_bucket"
+        },
+        {
+          "ingredients": ["minecraft:water_bucket", "aquaculture:tuna", "minecraft:bone_meal"],
+          "output": "aquaculture:tuna_bucket"
+        }
+      ]
+    }
+  }
+}

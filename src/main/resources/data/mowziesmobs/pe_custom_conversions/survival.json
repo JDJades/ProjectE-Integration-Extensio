@@ -1,0 +1,40 @@
+{
+  "comment": "Mowzie's Mobs 1.8.2 survival loot. ProjectE values a Nether Star at 139264 EMC. Umvuthi is a one-time grove fight with healing reinforcements. The Wroughtnaut has a short vulnerability window and drops two pieces of gear. Frostmaw's crystal can be stolen, and Tongbi's gauntlet takes one Bluff Rod and a completed trial. Tongbi's staff and robes also appear in monastery chests. Bluff Rods repair the staff and armor, and planks repair the sand rake. Naga Fang supplies the crafting and brewing recipes.",
+  "values": {
+    "before": {
+      "mowziesmobs:foliaath_seed": 32,
+      "mowziesmobs:glowing_jelly": 64,
+      "mowziesmobs:naga_fang": 1536,
+      "mowziesmobs:bluff_rod": 1536,
+
+      "mowziesmobs:umvuthana_mask_bliss": 512,
+      "mowziesmobs:umvuthana_mask_faith": 1024,
+      "mowziesmobs:umvuthana_mask_fear": 512,
+      "mowziesmobs:umvuthana_mask_fury": 1024,
+      "mowziesmobs:umvuthana_mask_misery": 512,
+      "mowziesmobs:umvuthana_mask_rage": 512,
+
+      "mowziesmobs:elokosa_paw_full": 1536,
+      "mowziesmobs:elokosa_paw_gibbous": 1024,
+      "mowziesmobs:elokosa_paw_half": 1024,
+      "mowziesmobs:elokosa_paw_crescent": 1536,
+      "mowziesmobs:elokosa_paw_new": 512,
+
+      "mowziesmobs:clawed_log": 32,
+      "mowziesmobs:gong": 512,
+      "mowziesmobs:sand_rake": 32,
+
+      "mowziesmobs:wrought_axe": 32768,
+      "mowziesmobs:wrought_helmet": 16384,
+      "mowziesmobs:ice_crystal": 32768,
+      "mowziesmobs:sol_visage": 98304,
+      "mowziesmobs:earthrend_gauntlet": 32768,
+
+      "mowziesmobs:sculptor_staff": 6144,
+      "mowziesmobs:geomancer_beads": 4096,
+      "mowziesmobs:geomancer_robe": 5120,
+      "mowziesmobs:geomancer_belt": 4096,
+      "mowziesmobs:geomancer_sandals": 4096
+    }
+  }
+}

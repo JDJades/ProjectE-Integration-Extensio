@@ -1,0 +1,156 @@
+{
+  "comment": "Berries match sweet berries, Grainfruit matches wheat, and other crops follow vanilla flowers, mushrooms and Farmer's Delight vegetables. Pinecones and Sunsettias use the same leaf drop rates as apples. Coral Shells match coral, Coral Pearls grow back in shells, and Starconches and Empty Feather Moths are uncommon mob drops. Cor Lapis is mined on the surface, Noctilucous Jade is usually found in caves, and Crystal Marrow is found in amethyst geodes.",
+  "values": {
+    "before": {
+      "teyvatdelight:calla_lily": 16,
+      "teyvatdelight:cecilia": 32,
+      "teyvatdelight:coral_pearl": 64,
+      "teyvatdelight:coral_shell": 16,
+      "teyvatdelight:dandelion_seeds": 16,
+      "teyvatdelight:dendrobium": 32,
+      "teyvatdelight:empty_feather_moth": 128,
+      "teyvatdelight:fluorescent_fungus": 32,
+      "teyvatdelight:frostlamp_flower": 32,
+      "teyvatdelight:glaze_lily": 32,
+      "teyvatdelight:grainfruit": 24,
+      "teyvatdelight:horsetail": 32,
+      "teyvatdelight:jinghuagusui": 2048,
+      "teyvatdelight:jinxin_flower": 32,
+      "teyvatdelight:jueyun_chili": 32,
+      "teyvatdelight:mint": 16,
+      "teyvatdelight:mufeng_mushroom": 32,
+      "teyvatdelight:pinecone": 128,
+      "teyvatdelight:raspberry": 16,
+      "teyvatdelight:sea_ganoderma": 16,
+      "teyvatdelight:shipo": 512,
+      "teyvatdelight:small_lamp_grass": 16,
+      "teyvatdelight:snapdragon": 16,
+      "teyvatdelight:starconch": 128,
+      "teyvatdelight:sumeru_rose": 32,
+      "teyvatdelight:sunsettia": 128,
+      "teyvatdelight:sweet_flower": 16,
+      "teyvatdelight:valberry": 16,
+      "teyvatdelight:windwheel_aster": 16,
+      "teyvatdelight:wolfhook": 16,
+      "teyvatdelight:yeboshi": 1024,
+      "teyvatdelight:yunyan_lieye": 32
+    }
+  },
+  "groups": {
+    "wild_harvest": {
+      "comment": "Shears collect the whole wild plant. Its value includes the maximum produce yield and the extra seed from a Seed Dispensary where applicable, and the one Mora that can drop when the plant is consumed. Cooling a wild Embercore Flower also yields a bud.",
+      "conversions": [
+        {
+          "ingredients": ["teyvatdelight:calla_lily", "teyvatdelight:calla_lily_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_calla_lily"
+        },
+        {
+          "ingredients": ["teyvatdelight:cecilia", "teyvatdelight:cecilia_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_cecilia"
+        },
+        {
+          "ingredients": ["teyvatdelight:dandelion_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_dandelion"
+        },
+        {
+          "ingredients": ["teyvatdelight:dendrobium", "teyvatdelight:dendrobium_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_dendrobium"
+        },
+        {
+          "ingredients": ["teyvatdelight:fluorescent_fungus", "teyvatdelight:fluorescent_fungus_spores", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_fluorescent_fungus"
+        },
+        {
+          "ingredients": ["teyvatdelight:frostlamp_flower", "teyvatdelight:frostlamp_flower_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_frostlamp_flower"
+        },
+        {
+          "ingredients": ["teyvatdelight:glaze_lily", "teyvatdelight:glaze_lily_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_glaze_lily"
+        },
+        {
+          "ingredients": ["teyvatdelight:grainfruit", "teyvatdelight:grainfruit_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_grainfruit"
+        },
+        {
+          "ingredients": ["teyvatdelight:horsetail", "teyvatdelight:horsetail_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_horsetail"
+        },
+        {
+          "ingredients": {
+            "teyvatdelight:mora": 1,
+            "teyvatdelight:jinxin_flower": 1,
+            "teyvatdelight:jinxin_flower_bud": 2
+          },
+          "output": "teyvatdelight:wild_jinxin_flower"
+        },
+        {
+          "ingredients": {
+            "teyvatdelight:mora": 1,
+            "teyvatdelight:jueyun_chili": 3,
+            "teyvatdelight:jueyun_chili_seeds": 1
+          },
+          "output": "teyvatdelight:wild_jueyun_chili"
+        },
+        {
+          "ingredients": ["teyvatdelight:mint", "teyvatdelight:mint_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_mint"
+        },
+        {
+          "ingredients": ["teyvatdelight:mufeng_mushroom", "teyvatdelight:mufeng_mushroom_spores", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_mufeng_mushroom"
+        },
+        {
+          "ingredients": {
+            "teyvatdelight:mora": 1,
+            "teyvatdelight:raspberry": 4
+          },
+          "output": "teyvatdelight:wild_raspberry"
+        },
+        {
+          "ingredients": ["teyvatdelight:sea_ganoderma", "teyvatdelight:sea_ganoderma_sample", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_sea_ganoderma"
+        },
+        {
+          "ingredients": ["teyvatdelight:small_lamp_grass", "teyvatdelight:small_lamp_grass_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_small_lamp_grass"
+        },
+        {
+          "ingredients": ["teyvatdelight:snapdragon", "teyvatdelight:snapdragon_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_snapdragon"
+        },
+        {
+          "ingredients": ["teyvatdelight:sumeru_rose", "teyvatdelight:sumeru_rose_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_sumeru_rose"
+        },
+        {
+          "ingredients": ["teyvatdelight:sweet_flower", "teyvatdelight:sweet_flower_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_sweet_flower"
+        },
+        {
+          "ingredients": {
+            "teyvatdelight:mora": 1,
+            "teyvatdelight:valberry": 4,
+            "teyvatdelight:valberry_seeds": 1
+          },
+          "output": "teyvatdelight:wild_valberry"
+        },
+        {
+          "ingredients": ["teyvatdelight:windwheel_aster", "teyvatdelight:windwheel_aster_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_windwheel_aster"
+        },
+        {
+          "ingredients": {
+            "teyvatdelight:mora": 1,
+            "teyvatdelight:wolfhook": 4
+          },
+          "output": "teyvatdelight:wild_wolfhook"
+        },
+        {
+          "ingredients": ["teyvatdelight:yunyan_lieye", "teyvatdelight:yunyan_lieye_seeds", "teyvatdelight:mora"],
+          "output": "teyvatdelight:wild_yunyan_lieye"
+        }
+      ]
+    }
+  }
+}

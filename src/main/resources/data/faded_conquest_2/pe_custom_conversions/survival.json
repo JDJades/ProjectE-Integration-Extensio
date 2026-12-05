@@ -1,0 +1,64 @@
+{
+  "comment": "Faded Conquest II 1.3.0 boss loot and harvestable Overworld structures. Compare total boss loot to ProjectE's 139264 EMC Nether Star. The Aero Guardian drops two weapons and 3-35 charges, while the two-phase Faded King drops the War Key and Ancient Warblade together. The Abyssal Device inherits the value of the four keys and an Eye of Ender through its shaped recipe.",
+  "values": {
+    "before": {
+      "faded_conquest_2:storm_charge": 384,
+      "faded_conquest_2:eye_of_the_storm": 65536,
+      "faded_conquest_2:stormclasher_katana": 73728,
+      "faded_conquest_2:summon_blocknight": 2048,
+      "faded_conquest_2:key_of_conquest": 139264,
+      "faded_conquest_2:key_of_death": 196608,
+      "faded_conquest_2:keyof_pestilence": 163840,
+      "faded_conquest_2:key_of_war": 114688,
+      "faded_conquest_2:war_claymore": 131072,
+
+      "faded_conquest_2:clay_pillar": 64,
+      "faded_conquest_2:dark_bricks": 64,
+      "faded_conquest_2:skull_pile": 144,
+      "faded_conquest_2:toxic_magma": 192,
+      "faded_conquest_2:unbreakable_bricks": 64,
+      "faded_conquest_2:unbreakable_brick_slab": 32,
+      "faded_conquest_2:unbreakable_brick_stairs": 96,
+      "faded_conquest_2:unbreakable_pillar": 64,
+      "faded_conquest_2:cracked_unbreakable_bricks": 64,
+      "faded_conquest_2:unbreakable_tiles": 64,
+      "faded_conquest_2:unbreakable_tile_slab": 32,
+      "faded_conquest_2:unbreakable_tile_stairs": 96,
+      "faded_conquest_2:unbreakable_tile_wall": 64,
+      "faded_conquest_2:chiseled_unbreakable_bricks": 64,
+      "faded_conquest_2:chiseled_unbreakable_brick_slab": 32,
+      "faded_conquest_2:chiseled_unbreakable_brick_stairs": 96,
+      "faded_conquest_2:chiseled_unbreakable_brick_wall": 64,
+      "faded_conquest_2:h_1": 128,
+      "faded_conquest_2:h_2": 128,
+      "faded_conquest_2:h_3": 128,
+      "faded_conquest_2:h_4": 128,
+      "faded_conquest_2:h_5": 128,
+      "faded_conquest_2:h_6": 128,
+      "faded_conquest_2:h_7": 128,
+      "faded_conquest_2:h_8": 128,
+      "faded_conquest_2:h_9": 128
+    }
+  },
+  "groups": {
+    "fluid_buckets": {
+      "comment": "Toxic Sludge source blocks in the Alchemist's Lair can fill an empty bucket. Use 128 EMC for 1000 mB, comparable to vanilla magma and reflecting the trip to the lair.",
+      "conversions": [
+        {
+          "count": 1000,
+          "ingredients": {
+            "FAKE|single_emc": 128
+          },
+          "output": "FLUID|faded_conquest_2:toxic_sludge"
+        },
+        {
+          "ingredients": {
+            "minecraft:bucket": 1,
+            "FLUID|faded_conquest_2:toxic_sludge": 1000
+          },
+          "output": "faded_conquest_2:toxic_sludge_bucket"
+        }
+      ]
+    }
+  }
+}

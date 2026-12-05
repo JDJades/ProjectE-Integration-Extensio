@@ -1,0 +1,16 @@
+{
+  "groups": {
+    "fermenting": {
+      "comment": "Brewin' and Chewin' ferments four cucumbers into four pickles in a keg.",
+      "conversions": [
+        {
+          "count": 4,
+          "ingredients": {
+            "culturaldelights:cucumber": 4
+          },
+          "output": "culturaldelights:pickle"
+        }
+      ]
+    }
+  }
+}

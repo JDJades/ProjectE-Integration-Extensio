@@ -4,6 +4,7 @@ import com.wjx.neoforge.projecteintegration_ext.config.EmcModConfig;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.IoSupplier;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.forgespi.locating.IModFile;
 import net.minecraftforge.resource.PathPackResources;
 
@@ -53,6 +54,9 @@ public final class EmcDataPackResources extends PathPackResources {
                     "projecteintegration_ext:pe_custom_conversions/water.json" -> EmcModConfig.isEnabled("minecraft");
             case "cataclysm:pe_custom_conversions/traveloptics_materials.json" ->
                     EmcModConfig.isEnabled("cataclysm") && EmcModConfig.isEnabled("traveloptics");
+            case "culturaldelights:pe_custom_conversions/pickles.json" ->
+                    EmcModConfig.isEnabled("culturaldelights") && ModList.get().isLoaded("culturaldelights")
+                            && ModList.get().isLoaded("brewinandchewin");
             case "wizard_terra_cuiros:pe_custom_conversions/terra_equipment_ingredients.json" ->
                     EmcModConfig.isEnabled("wizard_terra_cuiros") && EmcModConfig.isEnabled("terra_equipment");
             default -> EmcModConfig.isEnabled(id.getNamespace());

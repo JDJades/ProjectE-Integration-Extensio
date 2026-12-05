@@ -1,0 +1,28 @@
+{
+  "comment": "Celestial Artifacts 1.6.5 accessories from structure chests, conditional mob drops, and high-altitude fishing. Prices use chest weights and structure access, or the actual kill conditions for mob drops. Retain the vanilla recipe costs for craftable accessories.",
+  "values": {
+    "before": {
+      "celestial_artifacts:cross_necklace": 768,
+      "celestial_artifacts:red_heart_necklace": 768,
+      "celestial_artifacts:fang_necklace": 1024,
+      "celestial_artifacts:sands_talisman": 1024,
+      "celestial_artifacts:demon_curse": 1536,
+      "celestial_artifacts:leech_scabbard": 1536,
+      "celestial_artifacts:thunder_ring": 1536,
+      "celestial_artifacts:twisted_heart": 1536,
+      "celestial_artifacts:red_ruby_bracelet": 2048,
+      "celestial_artifacts:spirit_arrow_bag": 2048,
+      "celestial_artifacts:spirit_bracelet": 2048,
+      "celestial_artifacts:spirit_crown": 2048,
+      "celestial_artifacts:spirit_necklace": 2048,
+      "celestial_artifacts:twisted_brain": 2048,
+      "celestial_artifacts:charming_bracelet": 3072,
+      "celestial_artifacts:heart_of_revenge": 3072,
+      "celestial_artifacts:magic_horseshoe": 3072,
+      "celestial_artifacts:demon_heart": 4096,
+      "celestial_artifacts:unowned_pendant": 4096,
+      "celestial_artifacts:traveler_scroll": 6144,
+      "celestial_artifacts:guardian_eye": 8192
+    }
+  }
+}

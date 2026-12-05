@@ -1,0 +1,19 @@
+{
+  "comment": "A squid yields two calamari and up to three ink sacs. Calamari matches raw fish. Glow squid also yields up to three glow ink sacs, and its value keeps the cutting board mapper's equal split at ProjectE's 400 EMC glow ink value.",
+  "values": {
+    "before": {
+      "culturaldelights:glow_squid": 2000,
+      "culturaldelights:squid": 176
+    },
+    "conversion": [
+      {
+        "count": 2,
+        "ingredients": {
+          "culturaldelights:squid": 1,
+          "minecraft:ink_sac": -3
+        },
+        "output": "culturaldelights:raw_calamari"
+      }
+    ]
+  }
+}

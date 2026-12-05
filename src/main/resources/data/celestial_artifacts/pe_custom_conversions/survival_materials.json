@@ -1,0 +1,52 @@
+{
+  "comment": "Celestial Artifacts 1.6.5 and Celestial Core 1.6.1 crafting materials. Farmable leaves and common mobs have low values. Virtual Gold Nuggets drop from burning mobs wearing enchanted gold armor, with a 50 percent chance per matching piece. Guardian Spikes drop at 20 percent from both guardian types and are farmable. A Broken Totem has a 50 percent chance after a player uses a Totem of Undying and is valued at one quarter of Extensio's intact totem. Sakura Fragment makes one Sakura Steel ingot equal nine nuggets at default ingot prices. Structure loot, high-altitude phantom kills, and Warden and Wither drops reflect their access and kill requirements. One Pure Nether Star requires twelve beneficial effects and costs more than the regular Nether Star. A Nebula Cube is a fallback from each qualifying failed etching roll and costs less than an etching.",
+  "values": {
+    "before": {
+      "celestial_core:sakura_fragment": 19,
+      "celestial_core:light_fragment": 256,
+      "celestial_core:midnight_fragment": 256,
+      "celestial_core:virtual_gold_nugget": 384,
+      "celestial_core:guardian_spike": 512,
+      "celestial_core:ocean_essence": 768,
+      "celestial_core:fire_essence": 1024,
+      "celestial_core:treasure_fragment": 1536,
+      "celestial_core:death_essence": 2048,
+      "celestial_core:heart_fragment": 2048,
+      "celestial_core:shulker_scrap": 3072,
+      "celestial_core:broken_totem": 4096,
+      "celestial_core:soaring_wings": 4096,
+      "celestial_core:void_essence": 4096,
+      "celestial_core:warden_sclerite": 24576,
+      "celestial_core:pure_nether_star": 163840,
+      "celestial_artifacts:the_end_dust": 512,
+      "celestial_artifacts:nebula_cube": 8192,
+      "celestial_artifacts:chaotic_etching": 32768,
+      "celestial_artifacts:truth_etching": 49152,
+      "celestial_artifacts:nihility_etching": 49152,
+      "celestial_artifacts:desire_etching": 65536,
+      "celestial_artifacts:end_etching": 65536,
+      "celestial_artifacts:life_etching": 65536,
+      "celestial_artifacts:origin_etching": 98304
+    }
+  },
+  "groups": {
+    "earth_core": {
+      "comment": "Count the priced crafting ingredients and use one diamond and one emerald in place of the corresponding ores. Gilded Blackstone has no EMC and is omitted from this conversion.",
+      "conversions": [
+        {
+          "output": "celestial_core:earth_core",
+          "ingredients": [
+            "minecraft:amethyst_block",
+            "minecraft:crying_obsidian",
+            "minecraft:quartz_block",
+            "minecraft:diamond",
+            "minecraft:end_stone",
+            "minecraft:emerald",
+            "minecraft:lapis_block",
+            "minecraft:redstone_block"
+          ]
+        }
+      ]
+    }
+  }
+}

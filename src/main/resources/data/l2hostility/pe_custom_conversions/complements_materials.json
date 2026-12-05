@@ -1,0 +1,45 @@
+{
+  "comment": "L2 Complements 2.6.1 ingredients used by L2 Hostility. Cursed Droplet and Life Essence have renewable combat drops with looting charms in addition to low-yield burning. Drowned and Freezing mobs supply Unliving Ice. Soul Burner drops two Soul Flames, and Ghasts killed with soul flame also supply it. Explosion Shards come from surviving large blasts or killing Counter Strike and Reflect mobs. Blackstone Core and Guardian Eye have special Brute and Elder Guardian kills plus late or low-chance trait drops. Force Field also drops from Repelling, so its EMC is below the 139264 EMC Nether Star awarded by the Wither. Chickens surviving a sonic boom or Dispell mobs supply Resonant Feathers. Blasting a Totem of Undying or a trident supplies Totemic Gold or Poseidite through ordinary recipes. The ordinary recipes also give Warden Bone Shards and Shulkerate their ingredient costs.",
+  "values": {
+    "before": {
+      "l2complements:hard_ice": 384,
+      "l2complements:life_essence": 1024,
+      "l2complements:soul_flame": 1024,
+      "l2complements:cursed_droplet": 1536,
+      "l2complements:explosion_shard": 1536,
+      "l2complements:resonant_feather": 1536,
+      "l2complements:blackstone_core": 4096,
+      "l2complements:force_field": 8192,
+      "l2complements:guardian_eye": 8192
+    }
+  },
+  "groups": {
+    "wind_bottle_capture": {
+      "comment": "Capturing wind at the flight speed threshold or catching a shulker bullet consumes one Wind Bottle. Both are repeatable with a new bottle for every capture.",
+      "conversions": [
+        {
+          "output": "l2complements:captured_wind",
+          "ingredients": {"l2complements:wind_capture_bottle": 1}
+        },
+        {
+          "output": "l2complements:captured_shulker_bullet",
+          "ingredients": {"l2complements:wind_capture_bottle": 1}
+        }
+      ]
+    },
+    "eternium": {
+      "comment": "The recipe consumes one book each for Mending, Infinity, Protection IV and Unbreaking III. Charge the base EMC of those four enchanted books together with the full cost of the other ingredients.",
+      "conversions": [
+        {
+          "output": "l2complements:eternium_ingot",
+          "ingredients": {
+            "l2complements:explosion_shard": 1,
+            "minecraft:anvil": 2,
+            "minecraft:enchanted_book": 4,
+            "minecraft:ender_pearl": 2
+          }
+        }
+      ]
+    }
+  }
+}

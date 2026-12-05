@@ -1,0 +1,121 @@
+{
+  "comment": "Base values cover renewable Nether crops, Ghast and Strider drops, Hoglin drops, and the enchanted golden egg from bastion treasure. Cutting a Powdery Cannon can yield a stick and gunpowder. Hoglin loin follows raw pork, and a hide can yield up to six pieces of leather.",
+  "values": {
+    "before": {
+      "mynethersdelight:bullet_pepper": 16,
+      "mynethersdelight:powder_cannon": 196,
+      "mynethersdelight:ghasta": 64,
+      "mynethersdelight:hoglin_loin": 64,
+      "mynethersdelight:hoglin_hide": 384,
+      "mynethersdelight:strider_slice": 64,
+      "mynethersdelight:strider_rock": 96,
+      "mynethersdelight:enchanted_golden_egg": 65536
+    }
+  },
+  "groups": {
+    "cultivation": {
+      "comment": "Leteos Compost matures into Resurgent Soil near a heat source or an activator. Mature fungus colonies are harvested with shears and valued at their yield of five fungi.",
+      "conversions": [
+        {
+          "ingredients": ["mynethersdelight:letios_compost"],
+          "output": "mynethersdelight:resurgent_soil"
+        },
+        {
+          "ingredients": {"minecraft:crimson_fungus": 5},
+          "output": "mynethersdelight:crimson_fungus_colony"
+        },
+        {
+          "ingredients": {"minecraft:warped_fungus": 5},
+          "output": "mynethersdelight:warped_fungus_colony"
+        }
+      ]
+    },
+    "trophies": {
+      "comment": "Duplicating a Golden Trophy yields one additional trophy. Cutting a Hoglin or Zoglin Trophy yields a Skoglin Trophy and up to three of the corresponding byproduct.",
+      "conversions": [
+        {
+          "ingredients": {
+            "minecraft:leather": -3,
+            "mynethersdelight:hoglin_trophy": 1
+          },
+          "output": "mynethersdelight:skoglin_trophy"
+        },
+        {
+          "ingredients": {
+            "minecraft:rotten_flesh": -3,
+            "mynethersdelight:zoglin_trophy": 1
+          },
+          "output": "mynethersdelight:skoglin_trophy"
+        },
+        {
+          "ingredients": {
+            "minecraft:gold_block": 1,
+            "minecraft:gold_ingot": 6,
+            "mynethersdelight:skoglin_trophy": 1
+          },
+          "output": "mynethersdelight:golden_trophy"
+        }
+      ]
+    },
+    "servings": {
+      "comment": "Placed striderloaf cools away from lava. Each striderloaf or Ghasta with Cream supplies four bowls, and the spent block drops its original bowl and garnish. A stuffed hoglin provides two ears, one snout, four ham servings, and four standard servings. The portion value accounts for up to four bone meal from both halves.",
+      "conversions": [
+        {
+          "ingredients": ["mynethersdelight:striderloaf"],
+          "output": "mynethersdelight:cold_striderloaf"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "minecraft:bowl": 3,
+            "minecraft:string": -1,
+            "mynethersdelight:striderloaf": 1
+          },
+          "output": "mynethersdelight:plate_of_striderloaf"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "minecraft:bowl": 3,
+            "minecraft:string": -1,
+            "mynethersdelight:cold_striderloaf": 1
+          },
+          "output": "mynethersdelight:plate_of_cold_striderloaf"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "minecraft:bowl": 3,
+            "minecraft:magma_cream": -1,
+            "mynethersdelight:ghasta_with_cream": 1
+          },
+          "output": "mynethersdelight:plate_of_ghasta_with_cream"
+        },
+        {
+          "count": 11,
+          "ingredients": {
+            "minecraft:bone_meal": -4,
+            "mynethersdelight:roast_stuffed_hoglin": 1
+          },
+          "output": "FAKE|mynethersdelight_stuffed_hoglin_portion"
+        },
+        {
+          "ingredients": ["FAKE|mynethersdelight_stuffed_hoglin_portion"],
+          "output": "mynethersdelight:roast_ear"
+        },
+        {
+          "ingredients": ["FAKE|mynethersdelight_stuffed_hoglin_portion", "minecraft:bowl"],
+          "output": "mynethersdelight:plate_of_stuffed_hoglin_snout"
+        },
+        {
+          "ingredients": ["FAKE|mynethersdelight_stuffed_hoglin_portion", "minecraft:bowl"],
+          "output": "mynethersdelight:plate_of_stuffed_hoglin_ham"
+        },
+        {
+          "ingredients": ["FAKE|mynethersdelight_stuffed_hoglin_portion", "minecraft:bowl"],
+          "output": "mynethersdelight:plate_of_stuffed_hoglin"
+        }
+      ]
+    }
+  }
+}

@@ -18,6 +18,7 @@ sourceSets {
     fantasyEndingDevFix
     esotericSpellsDevFix
     wizardTerraCuriosDevFix
+    itemPropertiesDevFix
 }
 
 //println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
@@ -53,25 +54,16 @@ minecraft {
                 "${mod_id}" {
                     source sourceSets.main
                 }
-                if (version_fantasy_ending == '7642083') {
-                    pei_fantasy_ending_dev_fix {
-                        source sourceSets.fantasyEndingDevFix
-                    }
-                }
-                if (version_esoteric_spells == '9901168') {
-                    pei_esoteric_spells_dev_fix {
-                        source sourceSets.esotericSpellsDevFix
-                    }
-                }
-                if (version_wizard_terra_curios == '9253438') {
-                    pei_wizard_terra_curios_dev_fix {
-                        source sourceSets.wizardTerraCuriosDevFix
-                    }
-                }
             }
         }
 
-        client {}
+        client {
+            mods {
+                pei_item_properties_dev_fix {
+                    source sourceSets.itemPropertiesDevFix
+                }
+            }
+        }
 
         server {
             args '--nogui'
@@ -92,6 +84,7 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
     mavenCentral()
+    maven { name 'Modrinth'; url 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
     maven { name 'MinecraftForge'; url 'https://maven.minecraftforge.net/'; content { includeGroup 'net.minecraftforge' } }
     maven { name 'Create'; url 'https://maven.createmod.net'; content { includeGroup 'com.simibubi.create'; includeGroup 'net.createmod.ponder'; includeGroup 'dev.engine-room.flywheel' } }
     maven { name 'RegistrateMirror'; url 'https://maven.ithundxr.dev/mirror'; content { includeGroup 'com.tterrag.registrate' } }
@@ -167,7 +160,7 @@ dependencies {
     //runtimeOnly fg.deobf("io.codechicken:CodeChickenLib:${mc_version}-${version_codechickenlib}:universal")
     //runtimeOnly fg.deobf("team.chisel.ctm:CTM:${version_ctm}")
     //runtimeOnly fg.deobf("curse.maven:cucumber-272335:${version_cucumber}")
-    runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${version_curios}")
+    //runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${version_curios}")
     //runtimeOnly fg.deobf("curse.maven:cyclops-core-232758:${version_cyclopscore}")
     //runtimeOnly fg.deobf("sirttas.dpanvil:DPAnvil:${version_datapackanvil}")
     //runtimeOnly fg.deobf("curse.maven:endinglibrary-1471165:${version_ending_library}")
@@ -211,20 +204,32 @@ dependencies {
     runtimeOnly fg.deobf("curse.maven:just-enough-characters-250702:${version_jecharacters}")
 
     compileOnly fg.deobf("curse.maven:fruits-delight-943774:${version_fruits_delight}")
-    runtimeOnly fg.deobf("curse.maven:fruits-delight-943774:${version_fruits_delight}")
+    //runtimeOnly fg.deobf("curse.maven:fruits-delight-943774:${version_fruits_delight}")
     compileOnly fg.deobf("curse.maven:vintage-delight-949719:${version_vintage_delight}")
-    runtimeOnly fg.deobf("curse.maven:vintage-delight-949719:${version_vintage_delight}")
+    //runtimeOnly fg.deobf("curse.maven:vintage-delight-949719:${version_vintage_delight}")
     compileOnly fg.deobf("curse.maven:lightmans-currency-472521:${version_lightmans_currency}")
-    runtimeOnly fg.deobf("curse.maven:lightmans-currency-472521:${version_lightmans_currency}")
-    runtimeOnly fg.deobf("curse.maven:meet-your-fight-409371:${version_meet_your_fight}")
-    runtimeOnly fg.deobf("curse.maven:mariums-soulslike-weaponry-632066:${version_soulslike_weaponry}")
+    //runtimeOnly fg.deobf("curse.maven:lightmans-currency-472521:${version_lightmans_currency}")
+    //runtimeOnly fg.deobf("curse.maven:meet-your-fight-409371:${version_meet_your_fight}")
+    //runtimeOnly fg.deobf("curse.maven:mariums-soulslike-weaponry-632066:${version_soulslike_weaponry}")
     compileOnly fg.deobf("curse.maven:malum-484064:${version_malum}")
-    runtimeOnly fg.deobf("curse.maven:malum-484064:${version_malum}")
+    //runtimeOnly fg.deobf("curse.maven:malum-484064:${version_malum}")
     runtimeOnly fg.deobf("curse.maven:farmers-delight-398521:${version_farmersdelight}")
-    runtimeOnly fg.deobf("curse.maven:attributefix-280510:${version_attributefix}")
-    runtimeOnly fg.deobf("curse.maven:projectile-damage-attribute-643780:${version_projectile_damage}")
+    runtimeOnly fg.deobf("curse.maven:my-nethers-delight-1003673:${version_mynethers_delight}")
+    runtimeOnly fg.deobf("curse.maven:cultural-delights-574622:${version_cultural_delights}")
+    runtimeOnly fg.deobf("curse.maven:faded-conquest-ii-1023370:${version_faded_conquest_ii}")
+    //runtimeOnly fg.deobf("maven.modrinth:y2yKs7iH:${version_teyvats_delight}")
+    //runtimeOnly fg.deobf("curse.maven:mowzies-mobs-250498:${version_mowzies_mobs}")
+    //runtimeOnly fg.deobf("curse.maven:grimoire-of-gaia-228948:${version_grimoire_of_gaia}")
+    //runtimeOnly fg.deobf("curse.maven:aquaculture-60028:${version_aquaculture}")
+    //runtimeOnly fg.deobf("curse.maven:celestial-artifacts-988784:${version_celestial_artifacts}")
+    //runtimeOnly fg.deobf("curse.maven:celestial-core-988783:${version_celestial_core}")
+    //runtimeOnly fg.deobf("curse.maven:l2hostility-909207:${version_l2hostility}")
+    //runtimeOnly fg.deobf("maven.modrinth:4Vh3BQ3F:${version_l2library}")
+    //runtimeOnly fg.deobf("maven.modrinth:oPrh2Lz3:${version_l2complements}")
+    //runtimeOnly fg.deobf("curse.maven:attributefix-280510:${version_attributefix}")
+    //runtimeOnly fg.deobf("curse.maven:projectile-damage-attribute-643780:${version_projectile_damage}")
     compileOnly fg.deobf("curse.maven:lodestone-616457:${version_lodestone}")
-    runtimeOnly fg.deobf("curse.maven:lodestone-616457:${version_lodestone}")
+    //runtimeOnly fg.deobf("curse.maven:lodestone-616457:${version_lodestone}")
 
     compileOnly fg.deobf("curse.maven:enigmatic-legacy-336184:${version_enigmatic_legacy}")
     //runtimeOnly fg.deobf("curse.maven:enigmatic-legacy-336184:${version_enigmatic_legacy}")

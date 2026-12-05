@@ -1,0 +1,44 @@
+{
+  "comment": "Farmed produce follows Farmer's Delight crop values. White eggplant comes from wild plants. Wild crop values account for the cutting board yields, and slicing an avocado returns its pit.",
+  "values": {
+    "before": {
+      "culturaldelights:avocado": 32,
+      "culturaldelights:avocado_pit": 16,
+      "culturaldelights:corn_cob": 32,
+      "culturaldelights:corn_kernels": 8,
+      "culturaldelights:cucumber": 32,
+      "culturaldelights:cucumber_seeds": 16,
+      "culturaldelights:eggplant": 32,
+      "culturaldelights:eggplant_seeds": 16,
+      "culturaldelights:white_eggplant": 48,
+      "culturaldelights:wild_corn": 32,
+      "culturaldelights:wild_cucumbers": 80,
+      "culturaldelights:wild_eggplants": 80
+    },
+    "conversion": [
+      {
+        "count": 2,
+        "ingredients": {
+          "culturaldelights:avocado": 1,
+          "culturaldelights:avocado_pit": -1
+        },
+        "output": "culturaldelights:cut_avocado"
+      }
+    ]
+  },
+  "groups": {
+    "servings": {
+      "comment": "The feast fills four bowls. Clearing the empty tray returns one bowl.",
+      "conversions": [
+        {
+          "count": 4,
+          "ingredients": {
+            "culturaldelights:eggplant_parmesan_block": 1,
+            "minecraft:bowl": 3
+          },
+          "output": "culturaldelights:eggplant_parmesan"
+        }
+      ]
+    }
+  }
+}

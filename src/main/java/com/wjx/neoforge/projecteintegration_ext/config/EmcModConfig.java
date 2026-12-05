@@ -25,15 +25,15 @@ public final class EmcModConfig {
     private static final String ADDON_PACKAGE = "com.wjx.neoforge.projecteintegration_ext.addons.";
     private static final List<String> SUPPORTED_MODS = List.of(
             "ae2", "aether", "alchemistry", "alexscaves", "allthemodium", "alltheores",
-            "apocalypsenow", "apotheosis", "ars_nouveau", "bloodmagic", "blue_skies", "botania",
-            "cataclysm", "chipped", "corail_woodcutter", "create", "draconicevolution",
+            "apocalypsenow", "apotheosis", "aquaculture", "ars_nouveau", "bloodmagic", "blue_skies", "botania",
+            "cataclysm", "celestial_artifacts", "chipped", "corail_woodcutter", "create", "culturaldelights", "draconicevolution",
             "elementalcraft", "enigmaticaddons", "enigmaticlegacy", "esoteric_spell", "evilcraft",
-            "exnihilosequentia", "extendedcrafting", "fantasy_ending", "farmersdelight",
-            "farmingforblockheads", "fruitsdelight", "goety", "iceandfire", "immersiveengineering",
-            "industrialforegoing", "irons_spellbooks", "lightmanscurrency", "malum", "meetyourfight",
-            "minecraft", "mna", "mysticalagriculture",
+            "exnihilosequentia", "extendedcrafting", "faded_conquest_2", "fantasy_ending", "farmersdelight",
+            "farmingforblockheads", "fruitsdelight", "goety", "grimoireofgaia", "iceandfire", "immersiveengineering",
+            "industrialforegoing", "irons_spellbooks", "l2hostility", "lightmanscurrency", "malum", "meetyourfight",
+            "minecraft", "mna", "mowziesmobs", "mynethersdelight", "mysticalagriculture",
             "naturesaura", "occultism", "pneumaticcraft", "projecteintegration_ext", "rechiseled",
-            "soulsweapons", "spore", "tacz", "terra_equipment", "tetra", "touhou_little_maid",
+            "soulsweapons", "spore", "tacz", "terra_equipment", "tetra", "teyvatdelight", "touhou_little_maid",
             "traveloptics", "vintagedelight", "wizard_terra_cuiros", "zombiekit"
     );
 

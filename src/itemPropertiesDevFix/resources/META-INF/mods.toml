@@ -1,0 +1,9 @@
+modLoader = "lowcodefml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "pei_item_properties_dev_fix"
+version = "1"
+displayName = "PEI Item Properties Development Fix"
+description = "Serializes client item property registrations during development startup."
