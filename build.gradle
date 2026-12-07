@@ -59,7 +59,7 @@ minecraft {
 
         client {
             mods {
-                if (version_wizard_terra_curios == '9253438') {
+                if (version_wizard_terra_curios in ['9253438', '9405723']) {
                     pei_wizard_terra_curios_dev_fix {
                         source sourceSets.wizardTerraCuriosDevFix
                     }

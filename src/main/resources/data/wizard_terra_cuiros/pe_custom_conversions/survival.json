@@ -1,5 +1,5 @@
 {
-  "comment": "Wizard Terra Curios New 1.6.52 survival loot. Chest and mob values account for drop chances, exploration, and farming. Boss values use ProjectE's 139264 EMC Nether Star as the benchmark. Ichor and Firecracker match Soul of Flight because all three have the same 35% Wither drop chance.",
+  "comment": "Wizard Terra Curios New survival loot. Silver Bracer has a 25% chance in dungeon chests, which require exploration. Wicked Armlet has a 4% Enderman drop chance and can be farmed. Boss values use ProjectE's 139264 EMC Nether Star as the benchmark. Ichor and Firecracker match Soul of Flight because all three have the same 35% Wither drop chance.",
   "values": {
     "before": {
       "wizard_terra_cuiros:abaddon": 4096,
@@ -46,10 +46,12 @@
       "wizard_terra_cuiros:rotten_brain": 3072,
       "wizard_terra_cuiros:rover_drive": 1536,
       "wizard_terra_cuiros:sandstorm_elemental_in_bottle": 2048,
+      "wizard_terra_cuiros:silver_bracer": 4096,
       "wizard_terra_cuiros:the_amalgam": 49152,
       "wizard_terra_cuiros:void_of_calamity": 16384,
       "wizard_terra_cuiros:war_table": 8192,
-      "wizard_terra_cuiros:warbanner_of_the_righteous": 12288
+      "wizard_terra_cuiros:warbanner_of_the_righteous": 12288,
+      "wizard_terra_cuiros:wicked_armlet": 3072
     }
   }
 }

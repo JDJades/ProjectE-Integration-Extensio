@@ -7,11 +7,11 @@ function initializeCoreMod() {
     var JumpInsnNode = Java.type('org.objectweb.asm.tree.JumpInsnNode');
     var LabelNode = Java.type('org.objectweb.asm.tree.LabelNode');
 
-    function effectDefaults(className, expectedReads) {
+    function constructorDefaults(className, expectedReads) {
         return {
             'target': {
                 'type': 'METHOD',
-                'class': 'com.inolia_zaicek.wizard_terra_cuiros.Register.buff.' + className,
+                'class': 'com.inolia_zaicek.wizard_terra_cuiros.' + className,
                 'methodName': '<init>',
                 'methodDesc': '()V'
             },
@@ -25,7 +25,7 @@ function initializeCoreMod() {
                     }
                 }
                 if (reads.length !== expectedReads) {
-                    ASMAPI.log('WARN', 'Wizard Terra Curios ' + className + ' config reads did not match version 1.6.52');
+                    ASMAPI.log('WARN', 'Unexpected Wizard Terra Curios ' + className + ' config read count: ' + reads.length);
                     return method;
                 }
                 for (var i = 0; i < reads.length; i++) {
@@ -38,8 +38,15 @@ function initializeCoreMod() {
     }
 
     return {
-        'wizard_terra_curios_feather_defaults': effectDefaults('FeatherBuff', 1),
-        'wizard_terra_curios_icebound_defaults': effectDefaults('IceboundBuff', 2),
+        'wizard_terra_curios_feather_defaults': constructorDefaults('Register.buff.FeatherBuff', 1),
+        'wizard_terra_curios_icebound_defaults': constructorDefaults('Register.buff.IceboundBuff', 2),
+        'wizard_terra_curios_harpy_charm_defaults': constructorDefaults('Item.Curios.Range.HarpyCharmItem', 1),
+        'wizard_terra_curios_phoenix_quiver_defaults': constructorDefaults('Item.Curios.Range.PhoenixQuiverItem', 2),
+        'wizard_terra_curios_silver_bracer_defaults': constructorDefaults('Item.Curios.Summon.SilverBracerItem', 1),
+        'wizard_terra_curios_silver_shield_defaults': constructorDefaults('Item.Curios.Summon.SilverShieldItem', 2),
+        'wizard_terra_curios_twilight_grasp_defaults': constructorDefaults('Item.Curios.Summon.TwilightGraspItem', 1),
+        'wizard_terra_curios_wicked_armlet_defaults': constructorDefaults('Item.Curios.Summon.WickedArmletItem', 1),
+        'wizard_terra_curios_wicked_claws_defaults': constructorDefaults('Item.Curios.Summon.WickedClawsItem', 1),
         'wizard_terra_curios_laudanum_defaults': {
             'target': {
                 'type': 'METHOD',
@@ -57,7 +64,7 @@ function initializeCoreMod() {
                     }
                 }
                 if (reads.length !== 20) {
-                    ASMAPI.log('WARN', 'Wizard Terra Curios laudanum config reads did not match version 1.6.52');
+                    ASMAPI.log('WARN', 'Unexpected Wizard Terra Curios laudanum config read count: ' + reads.length);
                     return method;
                 }
                 for (var i = 0; i < reads.length; i++) {
@@ -84,7 +91,7 @@ function initializeCoreMod() {
                     }
                 }
                 if (reads.length !== 1) {
-                    ASMAPI.log('WARN', 'Wizard Terra Curios multiplier config read did not match version 1.6.52');
+                    ASMAPI.log('WARN', 'Unexpected Wizard Terra Curios multiplier config read count: ' + reads.length);
                     return method;
                 }
                 // Leave the BooleanValue on the stack and choose its default only until the spec loads.
