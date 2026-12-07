@@ -1,0 +1,13 @@
+{
+  "groups": {
+    "amethyst_cluster": {
+      "comment": "The Community uses an amethyst cluster. A cluster collected with Silk Touch can be placed and mined with Fortune III for up to sixteen shards. Use the maximum yield to avoid an EMC gain.",
+      "conversions": [
+        {
+          "ingredients": {"minecraft:amethyst_shard": 16},
+          "output": "minecraft:amethyst_cluster"
+        }
+      ]
+    }
+  }
+}

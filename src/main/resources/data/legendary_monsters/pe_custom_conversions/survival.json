@@ -1,0 +1,67 @@
+{
+  "comment": "Legendary Monsters 2.2.4 survival drops, exploration loot and mineable blocks. Boss rewards account for encounter difficulty and drops per kill against a 139264 EMC Nether Star. The 550 HP Obliterator yields 2 to 4 Portal Shards. Frostbitten Golem ice shards and Withered Abomination horns drop during combat. The first Enderitium Upgrade template comes from Space Station chests and is priced below the cost of seven diamonds and one enderstone to copy it. The gem supplies the 9:1 ingot and 81:1 storage block recipes.",
+  "values": {
+    "before": {
+      "legendary_monsters:cobbled_enderstone": 4,
+      "legendary_monsters:small_spike_trap_block": 256,
+      "legendary_monsters:big_spike_trap_block": 512,
+
+      "legendary_monsters:ancient_sandstone_shard": 128,
+      "legendary_monsters:ancient_spike": 256,
+      "legendary_monsters:chiseled_ancient_dripstone_shard": 1024,
+      "legendary_monsters:cloud_rod": 1024,
+      "legendary_monsters:infected_chorus_fruit": 256,
+      "legendary_monsters:knights_sword_blade_half": 512,
+      "legendary_monsters:long_stick_half": 32,
+      "legendary_monsters:metal_debris": 1024,
+      "legendary_monsters:somber_key_blade": 8192,
+      "legendary_monsters:somber_key_ring": 8192,
+
+      "legendary_monsters:music_disc_advance": 4096,
+      "legendary_monsters:music_disc_possessed_paladin": 8192,
+      "legendary_monsters:music_disc_obliterator": 8192,
+      "legendary_monsters:void_gem": 12288,
+      "legendary_monsters:enderitium_gem": 2048,
+      "legendary_monsters:enderitium_upgrade_smithing_template": 8192,
+
+      "legendary_monsters:anchor_handle": 32768,
+      "legendary_monsters:crystal_of_sandstorm": 32768,
+      "legendary_monsters:nature_crystal": 49152,
+      "legendary_monsters:frozen_rune": 32768,
+      "legendary_monsters:primal_ice_shard": 8192,
+      "legendary_monsters:air_rune": 49152,
+      "legendary_monsters:warped_mushroom_cap_part": 16384,
+      "legendary_monsters:dinosaur_bone": 16384,
+      "legendary_monsters:lava_eaters_skin": 12288,
+      "legendary_monsters:withered_bone": 8192,
+      "legendary_monsters:withered_horn": 16384,
+      "legendary_monsters:large_shulker_shell": 49152,
+      "legendary_monsters:chorus_crystal": 49152,
+      "legendary_monsters:corrupted_soul": 49152,
+      "legendary_monsters:soul_great_sword": 114688,
+      "legendary_monsters:eye_crystal": 65536,
+      "legendary_monsters:portal_shard": 65536
+    }
+  },
+  "groups": {
+    "deactivated_summoners": {
+      "comment": "The companion drops a plain deactivated summoner on death. Reactivation costs one iron ingot, so deduct that cost from the active summoner.",
+      "conversions": [
+        {
+          "ingredients": {
+            "legendary_monsters:guard_summoner": 1,
+            "minecraft:iron_ingot": -1
+          },
+          "output": "legendary_monsters:deactivated_guard_summoner"
+        },
+        {
+          "ingredients": {
+            "legendary_monsters:knight_summoner": 1,
+            "minecraft:iron_ingot": -1
+          },
+          "output": "legendary_monsters:deactivated_knight_summoner"
+        }
+      ]
+    }
+  }
+}

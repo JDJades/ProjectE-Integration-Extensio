@@ -57,8 +57,8 @@ public final class EmcDataPackResources extends PathPackResources {
             case "culturaldelights:pe_custom_conversions/pickles.json" ->
                     EmcModConfig.isEnabled("culturaldelights") && ModList.get().isLoaded("culturaldelights")
                             && ModList.get().isLoaded("brewinandchewin");
-            case "wizard_terra_cuiros:pe_custom_conversions/terra_equipment_ingredients.json" ->
-                    EmcModConfig.isEnabled("wizard_terra_cuiros") && EmcModConfig.isEnabled("terra_equipment");
+            case "wizard_terra_cuiros:pe_custom_conversions/workshop_ingredients.json" ->
+                    EmcModConfig.isEnabled("wizard_terra_cuiros") && ModList.get().isLoaded("wizard_terra_cuiros");
             default -> EmcModConfig.isEnabled(id.getNamespace());
         };
     }

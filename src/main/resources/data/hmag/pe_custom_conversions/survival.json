@@ -1,0 +1,28 @@
+{
+  "comment": "HMaG 9.0.38 survival loot. The Wandering Trader pays one emerald for two Ancient Stones, two emeralds for one Ender Plasm, three emeralds for one Ogre Horn, and one emerald for one raw Ravager Meat. Those values use ProjectE's 16384 EMC emerald. The Ender Executor has 120 HP, the Ogre and Dogu have 80 HP, and the Ravager averages five pieces of meat before Looting. Their usual loot stays below the 139264 EMC Nether Star. The other mob drops are priced for their spawn and drop rates. The Bat Stew, Cooked Savagefang Meat and Cloth of Purification also occur in structure chests. The cloth costs at least 1440 EMC each from the Lich's Cloth, Phantom Membrane and Amethyst Shard alone. The villagers' common purchase inputs stay outside these values. Lightning Bottles can create more charged Creepers, which drop the Particles of Lightning used to brew them.",
+  "values": {
+    "before": {
+      "hmag:ancient_stone": 8192,
+      "hmag:bat_stew": 160,
+      "hmag:burning_core": 2048,
+      "hmag:cooked_savagefang_meat": 96,
+      "hmag:crimson_cuticula": 2048,
+      "hmag:cubic_nucleus": 128,
+      "hmag:dyssomnia_skin": 4096,
+      "hmag:ender_plasm": 32768,
+      "hmag:evil_crystal_fragment": 256,
+      "hmag:golden_fork": 6144,
+      "hmag:iron_spear": 1536,
+      "hmag:lemon": 64,
+      "hmag:lich_cloth": 4096,
+      "hmag:lightning_particle": 512,
+      "hmag:mysterious_petal": 128,
+      "hmag:necrofiber": 1536,
+      "hmag:ogre_horn": 49152,
+      "hmag:purification_cloth": 1440,
+      "hmag:ravager_meat": 16384,
+      "hmag:sharp_fang": 128,
+      "hmag:swamper_tentacle": 96
+    }
+  }
+}

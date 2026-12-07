@@ -1,0 +1,13 @@
+{
+  "comment": "Bosses of Mass Destruction 1.1.1 survival drops. The Nether Star is worth 139264 EMC. Soul Stars drop every 50 eligible undead kills and four summon the Night Lich, which drops two Ancient Anima plus diamonds. The stationary Void Blossom drops two Void Thorns and two to three Crystal Fruit. The Nether Gauntlet has an eye-only weak point and drops one Blazing Eye. The armored Obsidilith has shield phases in the outer End and drops one Obsidian Heart alongside other loot.",
+  "values": {
+    "before": {
+      "bosses_of_mass_destruction:soul_star": 2048,
+      "bosses_of_mass_destruction:ancient_anima": 40960,
+      "bosses_of_mass_destruction:void_thorn": 24576,
+      "bosses_of_mass_destruction:crystal_fruit": 2048,
+      "bosses_of_mass_destruction:blazing_eye": 98304,
+      "bosses_of_mass_destruction:obsidian_heart": 131072
+    }
+  }
+}

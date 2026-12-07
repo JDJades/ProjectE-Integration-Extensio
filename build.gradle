@@ -59,6 +59,11 @@ minecraft {
 
         client {
             mods {
+                if (version_wizard_terra_curios == '9253438') {
+                    pei_wizard_terra_curios_dev_fix {
+                        source sourceSets.wizardTerraCuriosDevFix
+                    }
+                }
                 pei_item_properties_dev_fix {
                     source sourceSets.itemPropertiesDevFix
                 }
@@ -140,8 +145,13 @@ dependencies {
 
     // ======================= [ Runtime Mods ] =======================
     //runtimeOnly fg.deobf("curse.maven:te-terra-equipment-1548352:${version_terra_equipment}")
-    //runtimeOnly fg.deobf("curse.maven:wtc-wizard-terra-curios-new-1547782:${version_wizard_terra_curios}")
-    //runtimeOnly fg.deobf("curse.maven:terra-curio-1027625:${version_terra_curio}")
+    runtimeOnly fg.deobf("curse.maven:wtc-wizard-terra-curios-new-1547782:${version_wizard_terra_curios}")
+    runtimeOnly fg.deobf("curse.maven:terra-curio-1027625:${version_terra_curio}")
+    runtimeOnly fg.deobf("curse.maven:hostile-mobs-and-girls-537613:${version_hmag}")
+    runtimeOnly fg.deobf("curse.maven:bosses-of-mass-destruction-forge-941573:${version_bomd}")
+    runtimeOnly fg.deobf("curse.maven:legendary-monsters-944035:${version_legendary_monsters}")
+    runtimeOnly fg.deobf("curse.maven:cerbons-api-955605:${version_cerbons_api}")
+    runtimeOnly fg.deobf("curse.maven:cloth-config-348521:${version_cloth_config}")
     //runtimeOnly fg.deobf("curse.maven:terra-entity-1173196:${version_terra_entity}")
     //runtimeOnly fg.deobf("curse.maven:aether-255308:${version_aether}")
     //runtimeOnly fg.deobf("curse.maven:alltheores-405593:${version_alltheores}")
@@ -160,7 +170,7 @@ dependencies {
     //runtimeOnly fg.deobf("io.codechicken:CodeChickenLib:${mc_version}-${version_codechickenlib}:universal")
     //runtimeOnly fg.deobf("team.chisel.ctm:CTM:${version_ctm}")
     //runtimeOnly fg.deobf("curse.maven:cucumber-272335:${version_cucumber}")
-    //runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${version_curios}")
+    runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${version_curios}")
     //runtimeOnly fg.deobf("curse.maven:cyclops-core-232758:${version_cyclopscore}")
     //runtimeOnly fg.deobf("sirttas.dpanvil:DPAnvil:${version_datapackanvil}")
     //runtimeOnly fg.deobf("curse.maven:endinglibrary-1471165:${version_ending_library}")
@@ -213,10 +223,10 @@ dependencies {
     //runtimeOnly fg.deobf("curse.maven:mariums-soulslike-weaponry-632066:${version_soulslike_weaponry}")
     compileOnly fg.deobf("curse.maven:malum-484064:${version_malum}")
     //runtimeOnly fg.deobf("curse.maven:malum-484064:${version_malum}")
-    runtimeOnly fg.deobf("curse.maven:farmers-delight-398521:${version_farmersdelight}")
-    runtimeOnly fg.deobf("curse.maven:my-nethers-delight-1003673:${version_mynethers_delight}")
-    runtimeOnly fg.deobf("curse.maven:cultural-delights-574622:${version_cultural_delights}")
-    runtimeOnly fg.deobf("curse.maven:faded-conquest-ii-1023370:${version_faded_conquest_ii}")
+    //runtimeOnly fg.deobf("curse.maven:farmers-delight-398521:${version_farmersdelight}")
+    //runtimeOnly fg.deobf("curse.maven:my-nethers-delight-1003673:${version_mynethers_delight}")
+    //runtimeOnly fg.deobf("curse.maven:cultural-delights-574622:${version_cultural_delights}")
+    //runtimeOnly fg.deobf("curse.maven:faded-conquest-ii-1023370:${version_faded_conquest_ii}")
     //runtimeOnly fg.deobf("maven.modrinth:y2yKs7iH:${version_teyvats_delight}")
     //runtimeOnly fg.deobf("curse.maven:mowzies-mobs-250498:${version_mowzies_mobs}")
     //runtimeOnly fg.deobf("curse.maven:grimoire-of-gaia-228948:${version_grimoire_of_gaia}")
