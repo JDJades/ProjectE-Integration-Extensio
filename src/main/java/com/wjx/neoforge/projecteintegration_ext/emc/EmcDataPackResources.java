@@ -43,6 +43,9 @@ public final class EmcDataPackResources extends PathPackResources {
         if (type != PackType.SERVER_DATA || !id.getPath().startsWith(CONVERSIONS)) {
             return true;
         }
+        if (id.getNamespace().equals("gtceu")) {
+            return EmcModConfig.isEnabled("gtceu") && ModList.get().isLoaded("gtceu");
+        }
 
         // These files keep their existing resource locations so data packs can still override them.
         return switch (id.toString()) {
@@ -57,6 +60,8 @@ public final class EmcDataPackResources extends PathPackResources {
             case "culturaldelights:pe_custom_conversions/pickles.json" ->
                     EmcModConfig.isEnabled("culturaldelights") && ModList.get().isLoaded("culturaldelights")
                             && ModList.get().isLoaded("brewinandchewin");
+            case "legendary_delicacies:pe_custom_conversions/survival.json" ->
+                    EmcModConfig.isEnabled("legendary_delicacies") && ModList.get().isLoaded("legendary_delicacies");
             case "wizard_terra_cuiros:pe_custom_conversions/workshop_ingredients.json" ->
                     EmcModConfig.isEnabled("wizard_terra_cuiros") && ModList.get().isLoaded("wizard_terra_cuiros");
             default -> EmcModConfig.isEnabled(id.getNamespace());

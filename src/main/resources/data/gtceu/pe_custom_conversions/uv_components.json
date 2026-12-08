@@ -1,0 +1,38 @@
+{
+  "comment": "GTCEu 7.5.3 feedstocks for UV machine hulls, cables and crystal circuits. Finished components inherit the cost of their active recipes.",
+  "values": {
+    "before": {
+      "FLUID|gtceu:ammonia": "free",
+      "FLUID|gtceu:nitric_acid": "free"
+    }
+  },
+  "groups": {
+    "fusion_and_solder": {
+      "comment": "Melt feedstocks at the default extractor yield of 144 mB per ingot or dust. Derive darmstadtium and europium from the quantities consumed by their fusion recipes.",
+      "conversions": [
+        { "output": "FLUID|gtceu:arsenic", "count": 144, "ingredients": [ "#forge:dusts/arsenic" ] },
+        { "output": "FLUID|gtceu:ruthenium", "count": 144, "ingredients": [ "#forge:ingots/ruthenium" ] },
+        { "output": "FLUID|gtceu:darmstadtium", "count": 16, "ingredients": { "FLUID|gtceu:arsenic": 32, "FLUID|gtceu:ruthenium": 16 } },
+        { "output": "FLUID|gtceu:neodymium", "count": 144, "ingredients": [ "#forge:ingots/neodymium" ] },
+        { "output": "FLUID|gtceu:europium", "count": 16, "ingredients": { "FLUID|gtceu:neodymium": 16, "FLUID|gtceu:hydrogen": 375 } },
+        { "output": "FLUID|gtceu:vanadium_gallium", "count": 144, "ingredients": [ "#forge:ingots/vanadium_gallium" ] },
+        { "output": "FLUID|gtceu:soldering_alloy", "count": 144, "ingredients": [ "#forge:dusts/soldering_alloy" ] }
+      ]
+    },
+    "rare_earths_and_crystal": {
+      "comment": "Allocate roughly one sixth of the expected rare-earth separation cost to yttrium. A raw crystal chip from olivine takes four autoclave runs on average at the recipe's 25 percent success rate.",
+      "conversions": [
+        { "output": "#forge:dusts/yttrium", "ingredients": { "#forge:dusts/rare_earth": 2 }, "propagateTags": true },
+        { "output": "gtceu:raw_crystal_chip", "ingredients": { "#forge:exquisite_gems/olivine": 4, "FLUID|gtceu:europium": 64 } }
+      ]
+    },
+    "cable_insulation": {
+      "comment": "Allocate a quarter of the charcoal byproducts distillation cost to its 250 mB of wood tar, which supplies benzene and phenol. Carry the cost of benzene and chlorine to dichlorobenzene. Polymerizing it with sodium sulfide produces 1500 mB of cable insulation and recovers four salt dust.",
+      "conversions": [
+        { "output": "FLUID|gtceu:wood_tar", "count": 1000, "ingredients": { "FLUID|gtceu:charcoal_byproducts": 1000 } },
+        { "output": "FLUID|gtceu:dichlorobenzene", "count": 1000, "ingredients": { "FLUID|gtceu:benzene": 1000, "FLUID|gtceu:chlorine": 4000 } },
+        { "output": "FLUID|gtceu:polyphenylene_sulfide", "count": 1500, "ingredients": { "FLUID|gtceu:dichlorobenzene": 1000, "FLUID|gtceu:oxygen": 8000, "#forge:dusts/sodium_sulfide": 3, "#forge:dusts/salt": -4 } }
+      ]
+    }
+  }
+}

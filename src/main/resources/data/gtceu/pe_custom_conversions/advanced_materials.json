@@ -1,0 +1,63 @@
+{
+  "comment": "GTCEu 7.5.3 feedstocks for indium and neutronate superconductors. Derive the final compounds from their live mixer, blast furnace and vacuum freezer recipes.",
+  "values": {
+    "before": {
+      "#forge:dusts/barite": 128
+    }
+  },
+  "groups": {
+    "mineral_separation": {
+      "comment": "Barite is a minor layer in the Nether certus quartz vein (weight 40, density 0.25, Y80-120) and an ore-processing byproduct. Electrolyze six barite for one barium and five calcite for one calcium. Credit the sulfur and carbon recovered; oxygen has no material cost.",
+      "conversions": [
+        { "output": "#forge:dusts/barium", "ingredients": { "#forge:dusts/barite": 6, "#forge:dusts/sulfur": -1 }, "propagateTags": true },
+        { "output": "#forge:dusts/calcium", "ingredients": { "#forge:dusts/calcite": 5, "#forge:dusts/carbon": -1 }, "propagateTags": true }
+      ]
+    },
+    "naquadah_reagents": {
+      "comment": "Follow the antimony trifluoride route to fluoroantimonic acid; water and hydrogen are secondary outputs.",
+      "conversions": [
+        { "output": "#forge:dusts/antimony_trifluoride", "count": 8, "ingredients": { "#forge:dusts/antimony_trioxide": 5, "FLUID|gtceu:hydrofluoric_acid": 6000 }, "propagateTags": true },
+        { "output": "FLUID|gtceu:fluoroantimonic_acid", "count": 1000, "ingredients": { "#forge:dusts/antimony_trifluoride": 4, "FLUID|gtceu:hydrofluoric_acid": 4000 } }
+      ]
+    },
+    "naquadah_separation": {
+      "comment": "Split the naquadah batch cost evenly between the two principal solutions. Within each branch split the cost again between the clarified solution and its indium or trinium intermediate. The doubled output counts express these cost shares, not the in-game yields.",
+      "conversions": [
+        { "output": "FLUID|gtceu:impure_enriched_naquadah_solution", "count": 4000, "ingredients": { "#forge:dusts/naquadah": 6, "FLUID|gtceu:fluoroantimonic_acid": 1000 } },
+        { "output": "FLUID|gtceu:impure_naquadria_solution", "count": 4000, "ingredients": { "#forge:dusts/naquadah": 6, "FLUID|gtceu:fluoroantimonic_acid": 1000 } },
+        { "output": "FLUID|gtceu:enriched_naquadah_solution", "count": 2000, "ingredients": { "FLUID|gtceu:impure_enriched_naquadah_solution": 2000 } },
+        { "output": "FLUID|gtceu:naquadria_solution", "count": 2000, "ingredients": { "FLUID|gtceu:impure_naquadria_solution": 2000 } },
+        { "output": "#forge:dusts/trinium_sulfide", "count": 2, "ingredients": { "FLUID|gtceu:impure_enriched_naquadah_solution": 2000 }, "propagateTags": true },
+        { "output": "#forge:dusts/indium_phosphide", "count": 2, "ingredients": { "FLUID|gtceu:impure_naquadria_solution": 2000 }, "propagateTags": true },
+        { "output": "#forge:dusts/indium", "ingredients": { "#forge:dusts/indium_phosphide": 2, "#forge:dusts/calcium": 1 }, "propagateTags": true },
+        { "output": "#forge:hot_ingots/trinium", "ingredients": { "#forge:dusts/trinium_sulfide": 2, "#forge:dusts/zinc": 1 }, "propagateTags": true },
+        { "output": "#forge:dusts/trinium", "ingredients": [ "#forge:ingots/trinium" ], "propagateTags": true },
+        { "output": "#forge:dusts/enriched_naquadah_sulfate", "count": 6, "ingredients": { "FLUID|gtceu:acidic_enriched_naquadah_solution": 3000 }, "propagateTags": true },
+        { "output": "#forge:dusts/naquadria_sulfate", "count": 6, "ingredients": { "FLUID|gtceu:acidic_naquadria_solution": 3000 }, "propagateTags": true },
+        { "output": "#forge:hot_ingots/enriched_naquadah", "ingredients": { "#forge:dusts/enriched_naquadah_sulfate": 6, "FLUID|gtceu:hydrogen": 2000, "FLUID|gtceu:sulfuric_acid": -1000 }, "propagateTags": true },
+        { "output": "#forge:hot_ingots/naquadria", "ingredients": { "#forge:dusts/naquadria_sulfate": 6, "FLUID|gtceu:hydrogen": 2000, "FLUID|gtceu:sulfuric_acid": -1000 }, "propagateTags": true }
+      ]
+    },
+    "rare_earths": {
+      "comment": "Monazite extraction produces one small rare-earth dust and helium. A full lanthanum dust takes sixteen rare-earth dust on average at the 25 percent chance per small pile. Assign roughly one eighth of this total feed cost to lanthanum, one of six possible products.",
+      "conversions": [
+        { "output": "#forge:dusts/rare_earth", "ingredients": { "#forge:dusts/monazite": 4 }, "propagateTags": true },
+        { "output": "#forge:dusts/lanthanum", "ingredients": { "#forge:dusts/rare_earth": 2 }, "propagateTags": true }
+      ]
+    },
+    "superconductor_fusion_feedstocks": {
+      "comment": "Use the default 144 mB extractor yield per ingot or full dust and the exact fusion recipe volumes for lutetium, americium and neutronium.",
+      "conversions": [
+        { "output": "FLUID|gtceu:lanthanum", "count": 144, "ingredients": [ "#forge:dusts/lanthanum" ] },
+        { "output": "FLUID|gtceu:silicon", "count": 144, "ingredients": [ "#forge:ingots/silicon" ] },
+        { "output": "FLUID|gtceu:chromium", "count": 144, "ingredients": [ "#forge:ingots/chromium" ] },
+        { "output": "FLUID|gtceu:naquadria", "count": 144, "ingredients": [ "#forge:ingots/naquadria" ] },
+        { "output": "FLUID|gtceu:lutetium", "count": 16, "ingredients": { "FLUID|gtceu:lanthanum": 16, "FLUID|gtceu:silicon": 16 } },
+        { "output": "FLUID|gtceu:americium", "count": 16, "ingredients": { "FLUID|gtceu:lutetium": 16, "FLUID|gtceu:chromium": 16 } },
+        { "output": "FLUID|gtceu:neutronium", "count": 32, "ingredients": { "FLUID|gtceu:americium": 128, "FLUID|gtceu:naquadria": 128 } },
+        { "output": "#forge:dusts/americium", "ingredients": [ "#forge:ingots/americium" ], "propagateTags": true },
+        { "output": "#forge:dusts/neutronium", "ingredients": [ "#forge:ingots/neutronium" ], "propagateTags": true }
+      ]
+    }
+  }
+}

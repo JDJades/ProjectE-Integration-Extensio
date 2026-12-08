@@ -59,11 +59,6 @@ minecraft {
 
         client {
             mods {
-                if (version_wizard_terra_curios in ['9253438', '9405723']) {
-                    pei_wizard_terra_curios_dev_fix {
-                        source sourceSets.wizardTerraCuriosDevFix
-                    }
-                }
                 pei_item_properties_dev_fix {
                     source sourceSets.itemPropertiesDevFix
                 }
@@ -145,13 +140,15 @@ dependencies {
 
     // ======================= [ Runtime Mods ] =======================
     //runtimeOnly fg.deobf("curse.maven:te-terra-equipment-1548352:${version_terra_equipment}")
-    runtimeOnly fg.deobf("curse.maven:wtc-wizard-terra-curios-new-1547782:${version_wizard_terra_curios}")
-    runtimeOnly fg.deobf("curse.maven:terra-curio-1027625:${version_terra_curio}")
-    runtimeOnly fg.deobf("curse.maven:hostile-mobs-and-girls-537613:${version_hmag}")
-    runtimeOnly fg.deobf("curse.maven:bosses-of-mass-destruction-forge-941573:${version_bomd}")
-    runtimeOnly fg.deobf("curse.maven:legendary-monsters-944035:${version_legendary_monsters}")
-    runtimeOnly fg.deobf("curse.maven:cerbons-api-955605:${version_cerbons_api}")
-    runtimeOnly fg.deobf("curse.maven:cloth-config-348521:${version_cloth_config}")
+    //runtimeOnly fg.deobf("curse.maven:wtc-wizard-terra-curios-new-1547782:${version_wizard_terra_curios}")
+    //runtimeOnly fg.deobf("curse.maven:terra-curio-1027625:${version_terra_curio}")
+    //runtimeOnly fg.deobf("curse.maven:hostile-mobs-and-girls-537613:${version_hmag}")
+    //runtimeOnly fg.deobf("curse.maven:bosses-of-mass-destruction-forge-941573:${version_bomd}")
+    //runtimeOnly fg.deobf("curse.maven:legendary-monsters-944035:${version_legendary_monsters}")
+    //runtimeOnly fg.deobf("curse.maven:call-of-drowner-1096149:${version_call_of_drowner}")
+    //runtimeOnly fg.deobf("curse.maven:legendary-delicacies-1626621:${version_legendary_delicacies}")
+    //runtimeOnly fg.deobf("curse.maven:cerbons-api-955605:${version_cerbons_api}")
+    //runtimeOnly fg.deobf("curse.maven:cloth-config-348521:${version_cloth_config}")
     //runtimeOnly fg.deobf("curse.maven:terra-entity-1173196:${version_terra_entity}")
     //runtimeOnly fg.deobf("curse.maven:aether-255308:${version_aether}")
     //runtimeOnly fg.deobf("curse.maven:alltheores-405593:${version_alltheores}")
@@ -170,14 +167,14 @@ dependencies {
     //runtimeOnly fg.deobf("io.codechicken:CodeChickenLib:${mc_version}-${version_codechickenlib}:universal")
     //runtimeOnly fg.deobf("team.chisel.ctm:CTM:${version_ctm}")
     //runtimeOnly fg.deobf("curse.maven:cucumber-272335:${version_cucumber}")
-    runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${version_curios}")
+    //runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${version_curios}")
     //runtimeOnly fg.deobf("curse.maven:cyclops-core-232758:${version_cyclopscore}")
     //runtimeOnly fg.deobf("sirttas.dpanvil:DPAnvil:${version_datapackanvil}")
     //runtimeOnly fg.deobf("curse.maven:endinglibrary-1471165:${version_ending_library}")
     //runtimeOnly fg.deobf("curse.maven:es-esoteric-spells-irons-spells-addon-1654809:${version_esoteric_spells}")
     //runtimeOnly fg.deobf("curse.maven:fantasy-ending-1420337:${version_fantasy_ending}")
     //runtimeOnly fg.deobf("curse.maven:ftb-library-404465:${version_ftb_library}")
-    runtimeOnly fg.deobf("software.bernie.geckolib:geckolib-forge-${version_geckolib}")
+    //runtimeOnly fg.deobf("software.bernie.geckolib:geckolib-forge-${version_geckolib}")
     //runtimeOnly fg.deobf("curse.maven:gtbcs-spelllib-1194714:${version_gtbc_spell_lib}")
     //runtimeOnly fg.deobf("curse.maven:irons-lib-1492763:${version_irons_lib}")
     //runtimeOnly fg.deobf("curse.maven:irons-spells-n-spellbooks-855414:${version_irons_spellbooks}")
@@ -208,6 +205,9 @@ dependencies {
 
     // ======================= [ Optional Mods ] =======================
     // Keep optional integration APIs available for compilation.
+    compileOnly fg.deobf("maven.modrinth:7tG215v7:${version_gregtech_modern}")
+    runtimeOnly fg.deobf("maven.modrinth:7tG215v7:${version_gregtech_modern}")
+
     compileOnly fg.deobf("mezz.jei:jei-${mc_version}-common-api:${version_jei}")
     compileOnly fg.deobf("mezz.jei:jei-${mc_version}-forge-api:${version_jei}")
     runtimeOnly fg.deobf("mezz.jei:jei-${mc_version}-forge:${version_jei}")

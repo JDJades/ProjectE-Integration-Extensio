@@ -1,0 +1,13 @@
+{
+  "groups": {
+    "vanilla_material_maceration": {
+      "comment": "At the default macerator yield, each vanilla material produces one dust. Register these feedstocks separately from equipment recycling, while allowing other production routes to determine the dust price.",
+      "conversions": [
+        { "output": "#forge:dusts/echo_shard", "ingredients": [ "minecraft:echo_shard" ] },
+        { "output": "#forge:dusts/ender_eye", "ingredients": [ "minecraft:ender_eye" ] },
+        { "output": "#forge:dusts/ender_pearl", "ingredients": [ "minecraft:ender_pearl" ] },
+        { "output": "#forge:dusts/nether_star", "ingredients": [ "#forge:nether_stars" ] }
+      ]
+    }
+  }
+}

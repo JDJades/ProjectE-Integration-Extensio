@@ -1,0 +1,193 @@
+{
+  "comment": "GTCEu 7.5.3 industrial fluid inputs. Use zero material cost for water-derived and atmospheric utilities. The conversions cover resource inputs and selected coproducts needed by production recipes.",
+  "values": {
+    "before": {
+      "FLUID|gtceu:air": "free",
+      "FLUID|gtceu:nether_air": "free",
+      "FLUID|gtceu:ender_air": "free",
+      "FLUID|gtceu:hydrogen": "free",
+      "FLUID|gtceu:oxygen": "free",
+      "FLUID|gtceu:nitrogen": "free",
+      "FLUID|gtceu:argon": "free",
+      "FLUID|gtceu:helium": "free",
+      "FLUID|gtceu:liquid_helium": "free",
+      "FLUID|gtceu:xenon": "free",
+      "FLUID|gtceu:distilled_water": "free"
+    }
+  },
+  "groups": {
+    "resin_coproducts": {
+      "comment": "Centrifuging one sticky resin yields three raw rubber dust and 100 mB of glue. Allocate a quarter of the resin cost to each dust and the same share to the glue.",
+      "conversions": [
+        {"output": "#forge:dusts/raw_rubber", "count": 4, "ingredients": {"gtceu:sticky_resin": 1}, "propagateTags": true},
+        {"output": "FLUID|gtceu:glue", "count": 400, "ingredients": {"gtceu:sticky_resin": 1}}
+      ]
+    },
+    "wood_coproducts": {
+      "comment": "Logs yield both charcoal and creosote or charcoal byproducts. Allocate one quarter of the log cost per 250 mB to the recovered fluid.",
+      "conversions": [
+        {"output": "FLUID|gtceu:creosote", "count": 1000, "ingredients": {"#minecraft:logs_that_burn": 1}},
+        {"output": "FLUID|gtceu:charcoal_byproducts", "count": 1000, "ingredients": {"#minecraft:logs_that_burn": 1}}
+      ]
+    },
+    "surface_oil": {
+      "comment": "Use the cost of one charcoal for a bucket of raw oil. Overworld raw oil springs are uncommon, but a single pocket supplies multiple bucketfuls.",
+      "conversions": [
+        {"output": "FLUID|gtceu:oil_medium", "count": 1000, "ingredients": {"minecraft:charcoal": 1}}
+      ]
+    },
+    "separated_feedstocks": {
+      "comment": "Wood vinegar and the polymer feedstocks use the tower yields. The associated distillery recipes also register an item output, so the single-output mapper would skip them.",
+      "conversions": [
+        {"output": "FLUID|gtceu:wood_vinegar", "count": 400, "ingredients": {"FLUID|gtceu:charcoal_byproducts": 1000}},
+        {"output": "FLUID|gtceu:butadiene", "count": 150, "ingredients": {"FLUID|gtceu:lightly_steam_cracked_naphtha": 1000}},
+        {"output": "FLUID|gtceu:propene", "count": 200, "ingredients": {"FLUID|gtceu:lightly_steam_cracked_naphtha": 1000}}
+      ]
+    },
+    "fuel_fraction_desulfurization": {
+      "comment": "Use the feedstock cost for the primary desulfurized fraction at the recipe's one-to-one ratio. Hydrogen sulfide is recovered alongside it.",
+      "conversions": [
+        {"output": "FLUID|gtceu:heavy_fuel", "count": 8000, "ingredients": {"FLUID|gtceu:sulfuric_heavy_fuel": 8000, "FLUID|gtceu:hydrogen": 2000}},
+        {"output": "FLUID|gtceu:light_fuel", "count": 12000, "ingredients": {"FLUID|gtceu:sulfuric_light_fuel": 12000, "FLUID|gtceu:hydrogen": 2000}},
+        {"output": "FLUID|gtceu:naphtha", "count": 12000, "ingredients": {"FLUID|gtceu:sulfuric_naphtha": 12000, "FLUID|gtceu:hydrogen": 2000}},
+        {"output": "FLUID|gtceu:refinery_gas", "count": 16000, "ingredients": {"FLUID|gtceu:sulfuric_gas": 16000, "FLUID|gtceu:hydrogen": 2000}}
+      ]
+    },
+    "chlorine_and_etchants": {
+      "comment": "Split a brine batch's salt cost evenly between chlorine and sodium hydroxide. The multi-output reactions for sodium persulfate and ferric chloride use their primary product yields.",
+      "conversions": [
+        {"output": "FLUID|gtceu:chlorine", "count": 1000, "ingredients": {"#forge:dusts/salt": 1}},
+        {"output": "#forge:dusts/sodium_hydroxide", "count": 3, "ingredients": {"#forge:dusts/salt": 1}, "propagateTags": true},
+        {"output": "#forge:dusts/sodium_bisulfate", "count": 7, "ingredients": {"FLUID|gtceu:sulfuric_acid": 1000, "#forge:dusts/salt": 2}, "propagateTags": true},
+        {"output": "FLUID|gtceu:sodium_persulfate", "count": 500, "ingredients": {"#forge:dusts/sodium_bisulfate": 7}},
+        {"output": "FLUID|gtceu:iron_iii_chloride", "count": 1000, "ingredients": {"FLUID|gtceu:hydrochloric_acid": 3000, "#forge:dusts/iron": 1}}
+      ]
+    },
+    "fluorine": {
+      "comment": "Electrolyzing nineteen mica dust produces 2000 mB of fluorine and recovers other elements. Allocate roughly one tenth of the batch cost to its fluorine.",
+      "conversions": [
+        {"output": "FLUID|gtceu:fluorine", "count": 1000, "ingredients": {"#forge:dusts/mica": 1}}
+      ]
+    },
+    "organic_feedstocks": {
+      "comment": "Include the consumed feedstock at the actual yield for polymer precursors that emerge alongside a second fluid.",
+      "conversions": [
+        {"output": "FLUID|gtceu:ethylene", "count": 1000, "ingredients": {"FLUID|gtceu:ethanol": 1000, "FLUID|gtceu:sulfuric_acid": 1000}},
+        {"output": "FLUID|gtceu:vinyl_chloride", "count": 1000, "ingredients": {"FLUID|gtceu:chlorine": 2000, "FLUID|gtceu:ethylene": 1000}},
+        {"output": "FLUID|gtceu:chloroform", "count": 1000, "ingredients": {"FLUID|gtceu:chlorine": 6000, "FLUID|gtceu:methane": 1000}},
+        {"output": "FLUID|gtceu:tetrafluoroethylene", "count": 1000, "ingredients": {"FLUID|gtceu:chloroform": 2000, "FLUID|gtceu:hydrofluoric_acid": 4000}},
+        {"output": "FLUID|gtceu:styrene", "count": 1000, "ingredients": {"FLUID|gtceu:ethylene": 1000, "FLUID|gtceu:benzene": 1000}}
+      ]
+    },
+    "silicone_precursor": {
+      "comment": "The route from silicon and methanol produces three polydimethylsiloxane dust and returns diluted hydrochloric acid.",
+      "conversions": [
+        {"output": "#forge:dusts/polydimethylsiloxane", "count": 3, "ingredients": {"FLUID|gtceu:hydrochloric_acid": 2000, "FLUID|gtceu:methanol": 2000, "#forge:dusts/silicon": 1}, "propagateTags": true}
+      ]
+    },
+    "epoxy_precursors": {
+      "comment": "Carry the cost of the consumed feedstocks through the multi-output epoxy recipes used for circuit board production.",
+      "conversions": [
+        {"output": "FLUID|gtceu:hypochlorous_acid", "count": 1000, "ingredients": {"FLUID|gtceu:chlorine": 2000, "FLUID|#minecraft:water": 1000}},
+        {"output": "FLUID|gtceu:epichlorohydrin", "count": 1000, "ingredients": {"FLUID|gtceu:propene": 1000, "FLUID|gtceu:chlorine": 2000, "FLUID|gtceu:hypochlorous_acid": 1000, "#forge:dusts/sodium_hydroxide": 3}},
+        {"output": "FLUID|gtceu:bisphenol_a", "count": 1000, "ingredients": {"FLUID|gtceu:hydrochloric_acid": 1000, "FLUID|gtceu:acetone": 1000, "FLUID|gtceu:phenol": 2000}},
+        {"output": "FLUID|gtceu:epoxy", "count": 1000, "ingredients": {"FLUID|gtceu:epichlorohydrin": 1000, "FLUID|gtceu:bisphenol_a": 1000, "#forge:dusts/sodium_hydroxide": 3}}
+      ]
+    },
+    "polybenzimidazole_precursors": {
+      "comment": "Use the primary output quantity of each multi-output reaction on the polybenzimidazole route for high-tier circuit boards and machine parts.",
+      "conversions": [
+        {"output": "FLUID|gtceu:chlorobenzene", "count": 1000, "ingredients": {"FLUID|gtceu:chlorine": 2000, "FLUID|gtceu:benzene": 1000}},
+        {"output": "FLUID|gtceu:nitrochlorobenzene", "count": 1000, "ingredients": {"FLUID|gtceu:nitration_mixture": 2000, "FLUID|gtceu:chlorobenzene": 1000}},
+        {"output": "FLUID|gtceu:diaminobenzidine", "count": 1000, "ingredients": {"FLUID|gtceu:dichlorobenzidine": 1000, "FLUID|gtceu:ammonia": 2000}},
+        {"output": "#forge:dusts/potassium_dichromate", "count": 11, "ingredients": {"#forge:dusts/saltpeter": 10, "#forge:dusts/chromium_trioxide": 8}, "propagateTags": true},
+        {"output": "FLUID|gtceu:phthalic_acid", "count": 9000, "ingredients": {"FLUID|gtceu:dimethylbenzene": 9000, "FLUID|gtceu:oxygen": 18000, "#forge:dusts/potassium_dichromate": 1}},
+        {"output": "FLUID|gtceu:diphenyl_isophthalate", "count": 1000, "ingredients": {"FLUID|gtceu:phenol": 2000, "FLUID|gtceu:sulfuric_acid": 1000, "FLUID|gtceu:phthalic_acid": 1000}},
+        {"output": "FLUID|gtceu:polybenzimidazole", "count": 1008, "ingredients": {"FLUID|gtceu:diaminobenzidine": 1000, "FLUID|gtceu:diphenyl_isophthalate": 1000}}
+      ]
+    },
+    "fluid_buckets": {
+      "comment": "Ordinary filled buckets require an empty bucket and 1000 mB of the corresponding fluid.",
+      "conversions": [
+        {"output": "gtceu:acetic_acid_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:acetic_acid": 1000}},
+        {"output": "gtceu:acetone_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:acetone": 1000}},
+        {"output": "gtceu:air_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:air": 1000}},
+        {"output": "gtceu:ammonia_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:ammonia": 1000}},
+        {"output": "gtceu:argon_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:argon": 1000}},
+        {"output": "gtceu:benzene_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:benzene": 1000}},
+        {"output": "gtceu:bisphenol_a_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:bisphenol_a": 1000}},
+        {"output": "gtceu:butadiene_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:butadiene": 1000}},
+        {"output": "gtceu:charcoal_byproducts_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:charcoal_byproducts": 1000}},
+        {"output": "gtceu:chlorine_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:chlorine": 1000}},
+        {"output": "gtceu:chlorobenzene_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:chlorobenzene": 1000}},
+        {"output": "gtceu:chloroform_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:chloroform": 1000}},
+        {"output": "gtceu:creosote_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:creosote": 1000}},
+        {"output": "gtceu:diaminobenzidine_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:diaminobenzidine": 1000}},
+        {"output": "gtceu:dichlorobenzidine_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:dichlorobenzidine": 1000}},
+        {"output": "gtceu:diesel_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:diesel": 1000}},
+        {"output": "gtceu:dimethylbenzene_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:dimethylbenzene": 1000}},
+        {"output": "gtceu:diphenyl_isophthalate_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:diphenyl_isophthalate": 1000}},
+        {"output": "gtceu:distilled_water_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:distilled_water": 1000}},
+        {"output": "gtceu:ender_air_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:ender_air": 1000}},
+        {"output": "gtceu:epichlorohydrin_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:epichlorohydrin": 1000}},
+        {"output": "gtceu:epoxy_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:epoxy": 1000}},
+        {"output": "gtceu:ethanol_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:ethanol": 1000}},
+        {"output": "gtceu:ethylene_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:ethylene": 1000}},
+        {"output": "gtceu:fish_oil_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:fish_oil": 1000}},
+        {"output": "gtceu:fluorine_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:fluorine": 1000}},
+        {"output": "gtceu:glue_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:glue": 1000}},
+        {"output": "gtceu:glycerol_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:glycerol": 1000}},
+        {"output": "gtceu:glyceryl_trinitrate_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:glyceryl_trinitrate": 1000}},
+        {"output": "gtceu:heavy_fuel_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:heavy_fuel": 1000}},
+        {"output": "gtceu:helium_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:helium": 1000}},
+        {"output": "gtceu:hydrochloric_acid_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:hydrochloric_acid": 1000}},
+        {"output": "gtceu:hydrofluoric_acid_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:hydrofluoric_acid": 1000}},
+        {"output": "gtceu:hydrogen_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:hydrogen": 1000}},
+        {"output": "gtceu:hypochlorous_acid_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:hypochlorous_acid": 1000}},
+        {"output": "gtceu:iron_iii_chloride_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:iron_iii_chloride": 1000}},
+        {"output": "gtceu:light_fuel_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:light_fuel": 1000}},
+        {"output": "gtceu:lightly_steam_cracked_naphtha_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:lightly_steam_cracked_naphtha": 1000}},
+        {"output": "gtceu:lubricant_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:lubricant": 1000}},
+        {"output": "gtceu:methane_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:methane": 1000}},
+        {"output": "gtceu:methanol_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:methanol": 1000}},
+        {"output": "gtceu:naphtha_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:naphtha": 1000}},
+        {"output": "gtceu:nether_air_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:nether_air": 1000}},
+        {"output": "gtceu:nitration_mixture_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:nitration_mixture": 1000}},
+        {"output": "gtceu:nitric_acid_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:nitric_acid": 1000}},
+        {"output": "gtceu:nitrochlorobenzene_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:nitrochlorobenzene": 1000}},
+        {"output": "gtceu:nitrogen_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:nitrogen": 1000}},
+        {"output": "gtceu:oil_medium_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:oil_medium": 1000}},
+        {"output": "gtceu:oxygen_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:oxygen": 1000}},
+        {"output": "gtceu:phenol_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:phenol": 1000}},
+        {"output": "gtceu:phthalic_acid_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:phthalic_acid": 1000}},
+        {"output": "gtceu:polybenzimidazole_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:polybenzimidazole": 1000}},
+        {"output": "gtceu:polyethylene_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:polyethylene": 1000}},
+        {"output": "gtceu:polytetrafluoroethylene_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:polytetrafluoroethylene": 1000}},
+        {"output": "gtceu:polyvinyl_chloride_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:polyvinyl_chloride": 1000}},
+        {"output": "gtceu:propene_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:propene": 1000}},
+        {"output": "gtceu:refinery_gas_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:refinery_gas": 1000}},
+        {"output": "gtceu:reinforced_epoxy_resin_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:reinforced_epoxy_resin": 1000}},
+        {"output": "gtceu:rubber_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:rubber": 1000}},
+        {"output": "gtceu:salt_water_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:salt_water": 1000}},
+        {"output": "gtceu:seed_oil_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:seed_oil": 1000}},
+        {"output": "gtceu:silicone_rubber_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:silicone_rubber": 1000}},
+        {"output": "gtceu:sodium_persulfate_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:sodium_persulfate": 1000}},
+        {"output": "gtceu:soldering_alloy_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:soldering_alloy": 1000}},
+        {"output": "gtceu:steam_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:steam": 1000}},
+        {"output": "gtceu:styrene_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:styrene": 1000}},
+        {"output": "gtceu:styrene_butadiene_rubber_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:styrene_butadiene_rubber": 1000}},
+        {"output": "gtceu:sulfuric_acid_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:sulfuric_acid": 1000}},
+        {"output": "gtceu:sulfuric_gas_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:sulfuric_gas": 1000}},
+        {"output": "gtceu:sulfuric_heavy_fuel_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:sulfuric_heavy_fuel": 1000}},
+        {"output": "gtceu:sulfuric_light_fuel_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:sulfuric_light_fuel": 1000}},
+        {"output": "gtceu:sulfuric_naphtha_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:sulfuric_naphtha": 1000}},
+        {"output": "gtceu:tetrafluoroethylene_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:tetrafluoroethylene": 1000}},
+        {"output": "gtceu:tin_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:tin": 1000}},
+        {"output": "gtceu:vinyl_chloride_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:vinyl_chloride": 1000}},
+        {"output": "gtceu:wood_tar_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:wood_tar": 1000}},
+        {"output": "gtceu:wood_vinegar_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:wood_vinegar": 1000}},
+        {"output": "gtceu:xenon_bucket", "ingredients": {"minecraft:bucket": 1, "FLUID|gtceu:xenon": 1000}}
+      ]
+    }
+  }
+}

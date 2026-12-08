@@ -1,0 +1,224 @@
+{
+  "comment": "GTCEu 7.5.3 survival materials. Compare to ProjectE's prices for copper (128), iron (256), gold (2048), and diamond (8192) in vanilla worlds. In GTOres, common Overworld iron has weight 120 and density 1.0 at Y -10 to 60, while its deep diamond vein has weight 40 and density 0.25 at Y -55 to -30. The Nether's beryllium and manganese veins have weight 30 and 20, density 0.75, and short height ranges up to Y 30. Molybdenum has weight 5 and density 0.25 at Y 20 to 50. In the End, sheldonite has weight 10 and density 0.20 at Y 5 to 50, and naquadah has weight 30 and density 0.25 at Y 10 to 90. Price refined units using the mineral shares, alternate sources and processing yields.",
+  "values": {
+    "before": {
+      "#forge:dusts/apatite": 128,
+      "#forge:dusts/bauxite": 128,
+      "#forge:dusts/bentonite": 64,
+      "#forge:dusts/graphite": 128,
+      "#forge:dusts/ilmenite": 384,
+      "#forge:dusts/lithium": 128,
+      "#forge:dusts/magnesium": 64,
+      "#forge:dusts/mica": 384,
+      "#forge:dusts/phosphorus": 64,
+      "#forge:dusts/saltpeter": 8,
+      "#forge:dusts/scheelite": 384,
+      "#forge:dusts/sodium": 32,
+      "#forge:dusts/soapstone": 64,
+      "#forge:dusts/sulfur": 8,
+      "#forge:dusts/talc": 64,
+      "#forge:dusts/tungstate": 64,
+      "#forge:gems/almandine": 512,
+      "#forge:gems/blue_topaz": 1024,
+      "#forge:gems/certus_quartz": 8,
+      "#forge:gems/cinnabar": 256,
+      "#forge:gems/green_sapphire": 2048,
+      "#forge:gems/grossular": 512,
+      "#forge:gems/lazurite": 144,
+      "#forge:gems/malachite": 128,
+      "#forge:gems/monazite": 512,
+      "#forge:gems/olivine": 1024,
+      "#forge:gems/opal": 512,
+      "#forge:gems/pyrope": 512,
+      "#forge:gems/realgar": 256,
+      "#forge:gems/red_garnet": 256,
+      "#forge:gems/rock_salt": 32,
+      "#forge:gems/salt": 16,
+      "#forge:gems/sodalite": 144,
+      "#forge:gems/spessartine": 512,
+      "#forge:gems/topaz": 1024,
+      "#forge:gems/yellow_garnet": 256,
+      "#forge:ingots/antimony": 384,
+      "#forge:ingots/beryllium": 512,
+      "#forge:ingots/bismuth": 256,
+      "#forge:ingots/chromium": 1024,
+      "#forge:ingots/gallium": 1024,
+      "#forge:ingots/iridium": 8190,
+      "#forge:ingots/manganese": 512,
+      "#forge:ingots/molybdenum": 2048,
+      "#forge:ingots/naquadah": 4096,
+      "#forge:ingots/neodymium": 1536,
+      "#forge:ingots/niobium": 2048,
+      "#forge:ingots/palladium": 4096,
+      "#forge:ingots/plutonium": 8192,
+      "#forge:ingots/rhodium": 6144,
+      "#forge:ingots/ruthenium": 4096,
+      "#forge:ingots/tantalum": 2048,
+      "#forge:ingots/thorium": 128,
+      "#forge:ingots/vanadium": 1024
+    }
+  },
+  "groups": {
+    "aluminium_spelling": {
+      "comment": "GTCEu tags its aluminium with the British spelling. Apply ProjectE's built-in aluminium rule of one iron ingot for two aluminium ingots to the corresponding Forge tag.",
+      "conversions": [
+        {
+          "output": "#forge:ingots/aluminium",
+          "count": 2,
+          "ingredients": ["#forge:ingots/iron"],
+          "propagateTags": true
+        }
+      ]
+    },
+    "metal_dusts": {
+      "comment": "Macerating one plain ingot gives one dust of the same material. Use the shared ingot values, including the values already provided by ProjectE or other enabled integrations.",
+      "conversions": [
+        { "output": "#forge:dusts/aluminium", "ingredients": ["#forge:ingots/aluminium"], "propagateTags": true },
+        { "output": "#forge:dusts/annealed_copper", "ingredients": ["#forge:ingots/annealed_copper"], "propagateTags": true },
+        { "output": "#forge:dusts/antimony", "ingredients": ["#forge:ingots/antimony"], "propagateTags": true },
+        { "output": "#forge:dusts/beryllium", "ingredients": ["#forge:ingots/beryllium"], "propagateTags": true },
+        { "output": "#forge:dusts/bismuth", "ingredients": ["#forge:ingots/bismuth"], "propagateTags": true },
+        { "output": "#forge:dusts/bronze", "ingredients": ["#forge:ingots/bronze"], "propagateTags": true },
+        { "output": "#forge:dusts/chromium", "ingredients": ["#forge:ingots/chromium"], "propagateTags": true },
+        { "output": "#forge:dusts/cobalt", "ingredients": ["#forge:ingots/cobalt"], "propagateTags": true },
+        { "output": "#forge:dusts/copper", "ingredients": ["#forge:ingots/copper"], "propagateTags": true },
+        { "output": "#forge:dusts/gallium", "ingredients": ["#forge:ingots/gallium"], "propagateTags": true },
+        { "output": "#forge:dusts/gold", "ingredients": ["#forge:ingots/gold"], "propagateTags": true },
+        { "output": "#forge:dusts/iridium", "ingredients": ["#forge:ingots/iridium"], "propagateTags": true },
+        { "output": "#forge:dusts/iron", "ingredients": ["#forge:ingots/iron"], "propagateTags": true },
+        { "output": "#forge:dusts/lead", "ingredients": ["#forge:ingots/lead"], "propagateTags": true },
+        { "output": "#forge:dusts/manganese", "ingredients": ["#forge:ingots/manganese"], "propagateTags": true },
+        { "output": "#forge:dusts/molybdenum", "ingredients": ["#forge:ingots/molybdenum"], "propagateTags": true },
+        { "output": "#forge:dusts/naquadah", "ingredients": ["#forge:ingots/naquadah"], "propagateTags": true },
+        { "output": "#forge:dusts/neodymium", "ingredients": ["#forge:ingots/neodymium"], "propagateTags": true },
+        { "output": "#forge:dusts/netherite", "ingredients": ["#forge:ingots/netherite"], "propagateTags": true },
+        { "output": "#forge:dusts/nickel", "ingredients": ["#forge:ingots/nickel"], "propagateTags": true },
+        { "output": "#forge:dusts/niobium", "ingredients": ["#forge:ingots/niobium"], "propagateTags": true },
+        { "output": "#forge:dusts/osmium", "ingredients": ["#forge:ingots/osmium"], "propagateTags": true },
+        { "output": "#forge:dusts/palladium", "ingredients": ["#forge:ingots/palladium"], "propagateTags": true },
+        { "output": "#forge:dusts/platinum", "ingredients": ["#forge:ingots/platinum"], "propagateTags": true },
+        { "output": "#forge:dusts/plutonium", "ingredients": ["#forge:ingots/plutonium"], "propagateTags": true },
+        { "output": "#forge:dusts/rhodium", "ingredients": ["#forge:ingots/rhodium"], "propagateTags": true },
+        { "output": "#forge:dusts/ruthenium", "ingredients": ["#forge:ingots/ruthenium"], "propagateTags": true },
+        { "output": "#forge:dusts/silicon", "ingredients": ["#forge:ingots/silicon"], "propagateTags": true },
+        { "output": "#forge:dusts/silver", "ingredients": ["#forge:ingots/silver"], "propagateTags": true },
+        { "output": "#forge:dusts/steel", "ingredients": ["#forge:ingots/steel"], "propagateTags": true },
+        { "output": "#forge:dusts/tantalum", "ingredients": ["#forge:ingots/tantalum"], "propagateTags": true },
+        { "output": "#forge:dusts/tin", "ingredients": ["#forge:ingots/tin"], "propagateTags": true },
+        { "output": "#forge:dusts/titanium", "ingredients": ["#forge:ingots/titanium"], "propagateTags": true },
+        { "output": "#forge:dusts/tungsten", "ingredients": ["#forge:ingots/tungsten"], "propagateTags": true },
+        { "output": "#forge:dusts/uranium", "ingredients": ["#forge:ingots/uranium"], "propagateTags": true },
+        { "output": "#forge:dusts/vanadium", "ingredients": ["#forge:ingots/vanadium"], "propagateTags": true },
+        { "output": "#forge:dusts/wrought_iron", "ingredients": ["#forge:ingots/wrought_iron"], "propagateTags": true },
+        { "output": "#forge:dusts/zinc", "ingredients": ["#forge:ingots/zinc"], "propagateTags": true }
+      ]
+    },
+    "gem_dusts": {
+      "comment": "Macerate one full gem into one dust. Certus quartz also has a renewable minor source from centrifuging quartz sand, which limits its EMC despite the Nether vein.",
+      "conversions": [
+        { "output": "#forge:dusts/almandine", "ingredients": ["#forge:gems/almandine"], "propagateTags": true },
+        { "output": "#forge:dusts/amethyst", "ingredients": ["#forge:gems/amethyst"], "propagateTags": true },
+        { "output": "#forge:dusts/blue_topaz", "ingredients": ["#forge:gems/blue_topaz"], "propagateTags": true },
+        { "output": "#forge:dusts/certus_quartz", "ingredients": ["#forge:gems/certus_quartz"], "propagateTags": true },
+        { "output": "#forge:dusts/charcoal", "ingredients": ["minecraft:charcoal"], "propagateTags": true },
+        { "output": "#forge:dusts/cinnabar", "ingredients": ["#forge:gems/cinnabar"], "propagateTags": true },
+        { "output": "#forge:dusts/coal", "ingredients": ["minecraft:coal"], "propagateTags": true },
+        { "output": "#forge:dusts/coke", "ingredients": ["#forge:gems/coke"], "propagateTags": true },
+        { "output": "#forge:dusts/diamond", "ingredients": ["#forge:gems/diamond"], "propagateTags": true },
+        { "output": "#forge:dusts/emerald", "ingredients": ["#forge:gems/emerald"], "propagateTags": true },
+        { "output": "#forge:dusts/green_sapphire", "ingredients": ["#forge:gems/green_sapphire"], "propagateTags": true },
+        { "output": "#forge:dusts/grossular", "ingredients": ["#forge:gems/grossular"], "propagateTags": true },
+        { "output": "#forge:dusts/lapis", "ingredients": ["minecraft:lapis_lazuli"], "propagateTags": true },
+        { "output": "#forge:dusts/lazurite", "ingredients": ["#forge:gems/lazurite"], "propagateTags": true },
+        { "output": "#forge:dusts/malachite", "ingredients": ["#forge:gems/malachite"], "propagateTags": true },
+        { "output": "#forge:dusts/monazite", "ingredients": ["#forge:gems/monazite"], "propagateTags": true },
+        { "output": "#forge:dusts/nether_quartz", "ingredients": ["#forge:gems/quartz"], "propagateTags": true },
+        { "output": "#forge:dusts/olivine", "ingredients": ["#forge:gems/olivine"], "propagateTags": true },
+        { "output": "#forge:dusts/opal", "ingredients": ["#forge:gems/opal"], "propagateTags": true },
+        { "output": "#forge:dusts/pyrope", "ingredients": ["#forge:gems/pyrope"], "propagateTags": true },
+        { "output": "#forge:dusts/realgar", "ingredients": ["#forge:gems/realgar"], "propagateTags": true },
+        { "output": "#forge:dusts/red_garnet", "ingredients": ["#forge:gems/red_garnet"], "propagateTags": true },
+        { "output": "#forge:dusts/rock_salt", "ingredients": ["#forge:gems/rock_salt"], "propagateTags": true },
+        { "output": "#forge:dusts/ruby", "ingredients": ["#forge:gems/ruby"], "propagateTags": true },
+        { "output": "#forge:dusts/salt", "ingredients": ["#forge:gems/salt"], "propagateTags": true },
+        { "output": "#forge:dusts/sapphire", "ingredients": ["#forge:gems/sapphire"], "propagateTags": true },
+        { "output": "#forge:dusts/sodalite", "ingredients": ["#forge:gems/sodalite"], "propagateTags": true },
+        { "output": "#forge:dusts/spessartine", "ingredients": ["#forge:gems/spessartine"], "propagateTags": true },
+        { "output": "#forge:dusts/topaz", "ingredients": ["#forge:gems/topaz"], "propagateTags": true },
+        { "output": "#forge:dusts/yellow_garnet", "ingredients": ["#forge:gems/yellow_garnet"], "propagateTags": true }
+      ]
+    },
+    "bulk_minerals": {
+      "comment": "Use guaranteed macerator and centrifuge yields for the main outputs. Flint, gold, thorium, extra wood dust and extra Certus quartz drops are chance outputs.",
+      "conversions": [
+        { "output": "#forge:dusts/calcite", "ingredients": ["minecraft:calcite"], "propagateTags": true },
+        { "output": "#forge:dusts/deepslate", "ingredients": ["minecraft:deepslate"], "propagateTags": true },
+        { "output": "#forge:dusts/endstone", "ingredients": ["minecraft:end_stone"], "propagateTags": true },
+        { "output": "#forge:dusts/netherrack", "ingredients": ["minecraft:netherrack"], "propagateTags": true },
+        { "output": "#forge:dusts/stone", "ingredients": ["minecraft:gravel"], "propagateTags": true },
+        { "output": "#forge:dusts/wood", "count": 6, "ingredients": ["#minecraft:logs"], "propagateTags": true },
+        { "output": "#forge:dusts/quartzite", "ingredients": { "#forge:dusts/quartz_sand": 2 }, "propagateTags": true }
+      ]
+    },
+    "furnace_materials": {
+      "comment": "Use the coke oven, blast furnace and arc furnace yields. A copper ingot takes 63 ticks and consumes 63 mB of oxygen to anneal.",
+      "conversions": [
+        { "output": "#forge:gems/coke", "ingredients": ["minecraft:coal"], "propagateTags": true },
+        {
+          "output": "#forge:ingots/annealed_copper",
+          "ingredients": { "#forge:ingots/copper": 1, "FLUID|gtceu:oxygen": 63 },
+          "propagateTags": true
+        },
+        {
+          "output": "#forge:hot_ingots/silicon",
+          "ingredients": { "#forge:dusts/silicon_dioxide": 3, "#forge:dusts/carbon": 2 },
+          "propagateTags": true
+        },
+        {
+          "output": "#forge:ingots/steel",
+          "ingredients": { "#forge:ingots/iron": 1, "#forge:gems/coke": 1 },
+          "propagateTags": true
+        }
+      ]
+    },
+    "titanium_refining": {
+      "comment": "Use the main outputs of the ilmenite blast, rutile chlorination and magnesium reduction recipes. Ilmenite is a secondary layer in the End's bauxite vein, which has weight 40 and density 0.30 at Y 10 to 80.",
+      "conversions": [
+        {
+          "output": "#forge:dusts/rutile",
+          "count": 3,
+          "ingredients": { "#forge:dusts/ilmenite": 5, "#forge:dusts/carbon": 1 },
+          "propagateTags": true
+        },
+        {
+          "output": "FLUID|gtceu:titanium_tetrachloride",
+          "count": 1000,
+          "ingredients": {
+            "#forge:dusts/rutile": 1,
+            "#forge:dusts/carbon": 2,
+            "FLUID|gtceu:chlorine": 4000
+          }
+        },
+        {
+          "output": "#forge:hot_ingots/titanium",
+          "ingredients": {
+            "#forge:dusts/magnesium": 2,
+            "FLUID|gtceu:titanium_tetrachloride": 1000
+          },
+          "propagateTags": true
+        }
+      ]
+    },
+    "realgar_separation": {
+      "comment": "The centrifuge separates eight realgar dust into four arsenic and four sulfur. Realgar is a minor layer in the Overworld copper-tin vein.",
+      "conversions": [
+        {
+          "output": "#forge:dusts/arsenic",
+          "count": 4,
+          "ingredients": { "#forge:dusts/realgar": 8 },
+          "propagateTags": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "comment": "GTCEu 7.5.3 industrial feedstocks and recipe yields for the missing EMC entries in the 16:44 dump.",
+  "groups": {
+    "potassium_separation": {
+      "comment": "Electrolyze five saltpeter dust for one potassium dust and gaseous nitrogen and oxygen. The reactor uses one sodium dust and one potassium dust per 1000 mB of alloy.",
+      "conversions": [
+        {
+          "output": "#forge:dusts/potassium",
+          "ingredients": { "#forge:dusts/saltpeter": 5 }
+        }
+      ]
+    },
+    "rare_earth_recovery": {
+      "comment": "Each rare-earth centrifuge cycle rolls a 35 percent chance for a quarter-dust of cadmium and another 35 percent chance for a quarter-dust of samarium. Allocate one sixth of the expected input cost to samarium. Allocate one sixteenth to cadmium, which is also recovered during common copper and zinc ore processing.",
+      "conversions": [
+        {
+          "output": "#forge:dusts/cadmium",
+          "count": 7,
+          "ingredients": { "#forge:dusts/rare_earth": 5 }
+        },
+        {
+          "output": "#forge:dusts/samarium",
+          "count": 21,
+          "ingredients": { "#forge:dusts/rare_earth": 40 }
+        }
+      ]
+    },
+    "fusion_feedstocks": {
+      "comment": "Use 144 mB per ingot for extraction. On the uranium route to radon, credit the eight plutonium dust retained from the eight plutonium ingots. The reactor volumes give one part duranium per part gallium plus radon, then one part tritanium per three parts titanium and two parts duranium.",
+      "conversions": [
+        { "output": "FLUID|gtceu:gallium", "count": 144, "ingredients": [ "#forge:ingots/gallium" ] },
+        { "output": "FLUID|gtceu:titanium", "count": 144, "ingredients": [ "#forge:ingots/titanium" ] },
+        {
+          "output": "FLUID|gtceu:radon",
+          "count": 1000,
+          "ingredients": {
+            "#forge:ingots/plutonium": 8,
+            "#forge:dusts/uranium": 1,
+            "FLUID|gtceu:air": 10000,
+            "#forge:dusts/plutonium": -8
+          }
+        },
+        {
+          "output": "FLUID|gtceu:duranium",
+          "count": 16,
+          "ingredients": { "FLUID|gtceu:gallium": 16, "FLUID|gtceu:radon": 125 }
+        },
+        {
+          "output": "FLUID|gtceu:tritanium",
+          "count": 16,
+          "ingredients": { "FLUID|gtceu:titanium": 48, "FLUID|gtceu:duranium": 32 }
+        },
+        {
+          "output": "#forge:dusts/duranium",
+          "ingredients": [ "#forge:ingots/duranium" ]
+        },
+        {
+          "output": "#forge:dusts/tritanium",
+          "ingredients": [ "#forge:ingots/tritanium" ]
+        }
+      ]
+    },
+    "wafer_processing": {
+      "comment": "The cutting recipe lists 64 and 32 guaranteed neutronium wafers from one boule in separate output slots. Use their combined count and the water coolant recipe. The extractor uses one material unit of glowstone dust or naquadah per 144 mB.",
+      "conversions": [
+        { "output": "FLUID|gtceu:glowstone", "count": 144, "ingredients": [ "#forge:dusts/glowstone" ] },
+        { "output": "FLUID|gtceu:naquadah", "count": 144, "ingredients": [ "#forge:ingots/naquadah" ] },
+        {
+          "output": "gtceu:neutronium_wafer",
+          "count": 96,
+          "ingredients": { "gtceu:neutronium_boule": 1, "FLUID|#minecraft:water": 1000 }
+        }
+      ]
+    },
+    "wetware_feedstocks": {
+      "comment": "Credit the bone recovered from chicken, the sulfuric acid recoverable from diluted acid, the phosphorus recovered with gelatin, and the sludge recovered from the stem-cell recipe. Use two guaranteed bio chaff from two plant balls and the pyrolyse oven's biomass yield.",
+      "conversions": [
+        {
+          "output": "#forge:dusts/meat",
+          "ingredients": { "minecraft:chicken": 1, "#forge:tiny_dusts/bone": -1 }
+        },
+        {
+          "output": "gtceu:bio_chaff",
+          "count": 2,
+          "ingredients": { "gtceu:plant_ball": 2 }
+        },
+        {
+          "output": "FLUID|gtceu:biomass",
+          "count": 5000,
+          "ingredients": { "gtceu:bio_chaff": 4, "FLUID|#minecraft:water": 4000 }
+        },
+        {
+          "output": "#forge:dusts/collagen",
+          "count": 3,
+          "ingredients": {
+            "#forge:dusts/meat": 3,
+            "minecraft:bone_meal": 3,
+            "FLUID|gtceu:sulfuric_acid": 500
+          }
+        },
+        {
+          "output": "#forge:dusts/gelatin",
+          "count": 4,
+          "ingredients": { "FLUID|gtceu:gelatin_mixture": 6000, "#forge:dusts/phosphorus": -1 }
+        },
+        {
+          "output": "gtceu:stem_cells",
+          "count": 32,
+          "ingredients": {
+            "#forge:dusts/osmiridium": 1,
+            "FLUID|gtceu:bacteria": 500,
+            "FLUID|gtceu:sterilized_growth_medium": 500,
+            "FLUID|gtceu:bacterial_sludge": -500
+          }
+        }
+      ]
+    }
+  }
+}

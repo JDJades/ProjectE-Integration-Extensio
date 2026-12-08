@@ -1,0 +1,16 @@
+{
+  "comment": "Call of Drowner 0.1.2 survival loot. The 200 HP Drowner drops 14 to 20 ingots and 5 to 8 nuggets, with a one-in-three chance for the spear. Including the piranha's four fragments, the average total stays below a 139264 EMC Nether Star. Tide Raisers and their tower chests supply the broken souls and can also supply the nuggets. The tower's smithing template is cheaper than its crafting and duplication recipes.",
+  "values": {
+    "before": {
+      "call_of_drowner:broken_drowned_soul": 512,
+      "call_of_drowner:coral_smithing_template": 2048,
+      "call_of_drowner:seagold_nugget": 512,
+      "call_of_drowner:blue_coral_frag": 1024,
+      "call_of_drowner:pink_coral_frag": 1024,
+      "call_of_drowner:red_coral_frag": 1024,
+      "call_of_drowner:yellow_coral_frag": 1024,
+      "call_of_drowner:coral_ingot": 4096,
+      "call_of_drowner:ancient_coral_spear": 49152
+    }
+  }
+}

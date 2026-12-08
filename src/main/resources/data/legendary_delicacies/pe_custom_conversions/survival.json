@@ -1,0 +1,151 @@
+{
+  "comment": "Legendary Delicacies 1.1.4 survival ingredients. Ambushers drop four pieces of meat, and cutting a spiky bug also yields an Ancient Spike worth 256 EMC. A Lava Eater claw cuts into two pieces of meat. Life fruit first drops from the Overgrown Colossus but is renewable from its rare cutting seeds. The three bottles can be collected with glass bottles during encounters, including repeatedly during the Possessed Paladin's death animation.",
+  "values": {
+    "before": {
+      "farmersdelight:rotten_tomato": 8,
+      "legendary_delicacies:life_fruit_seeds": 32,
+      "legendary_delicacies:life_fruit": 256,
+      "legendary_delicacies:raw_dripstone_mobs_meat": 512,
+      "legendary_delicacies:spiky_bug": 768,
+      "legendary_delicacies:lava_eaters_claw": 8192,
+      "legendary_delicacies:burning_bottle": 256,
+      "legendary_delicacies:lightning_bottle": 1024,
+      "legendary_delicacies:possessed_blood_bottle": 4096,
+      "legendary_delicacies:diamond_chunk": 8192,
+      "legendary_delicacies:haunted_netherite_debris": 16384
+    }
+  },
+  "groups": {
+    "annihilation_box": {
+      "comment": "A crafted box places eight parts. Each opened part is consumed for one Bloom Eye.",
+      "conversions": [
+        {
+          "count": 8,
+          "ingredients": {
+            "legendary_delicacies:annihilation_box": 1
+          },
+          "output": "legendary_delicacies:annihilation_bloom_eye"
+        }
+      ]
+    },
+    "sliced_pies": {
+      "comment": "The two pies use Farmer's Delight's four-slice PieBlock interaction.",
+      "conversions": [
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:annihilation_eye_pie": 1
+          },
+          "output": "legendary_delicacies:annihilation_eye_pie_slice"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:warped_mushroom_pie": 1
+          },
+          "output": "legendary_delicacies:warped_mushroom_pie_slice"
+        }
+      ]
+    },
+    "feast_servings": {
+      "comment": "Bowl dishes consume one bowl per serving. Pancakes do not consume a bowl. Deduct the maximum loot recoverable from the plate, stand or pot after serving. The Haunted Knight Steak can return up to five Haunted Netherite Debris, so the debris has its own value below the cost of the sword used in the feast.",
+      "conversions": [
+        {
+          "count": 5,
+          "ingredients": {
+            "legendary_delicacies:ancient_kebab_stand": 1,
+            "legendary_monsters:anchor_handle": -1,
+            "minecraft:bowl": 5
+          },
+          "output": "legendary_delicacies:bowl_of_ancient_kebab_meat"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:blood_feast": 1,
+            "minecraft:wither_skeleton_skull": -1,
+            "minecraft:bowl": 4
+          },
+          "output": "legendary_delicacies:bowl_of_blood_feast"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:cloud_pancakes": 1,
+            "minecraft:bowl": -1
+          },
+          "output": "legendary_delicacies:cloud_pancake"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:cumulonimbus_pancakes": 1,
+            "minecraft:bowl": -1
+          },
+          "output": "legendary_delicacies:cumulonimbus_pancake"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:desert_fried_rice": 1,
+            "minecraft:bowl": 4
+          },
+          "output": "legendary_delicacies:bowl_of_desert_fried_rice"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:devils_palm": 1,
+            "legendary_monsters:withered_horn": -2,
+            "minecraft:bowl": 4
+          },
+          "output": "legendary_delicacies:bowl_of_devils_palm"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:haunted_knight_steak": 1,
+            "legendary_delicacies:haunted_netherite_debris": -5,
+            "minecraft:bowl": 4
+          },
+          "output": "legendary_delicacies:plate_of_haunted_knight_steak"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:herb_soup_pot": 1,
+            "minecraft:mossy_stone_bricks": -1,
+            "minecraft:bowl": 4
+          },
+          "output": "legendary_delicacies:bowl_of_herb_soup"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:iced_rice_medley": 1,
+            "minecraft:glass": -1,
+            "minecraft:bowl": 4
+          },
+          "output": "legendary_delicacies:bowl_of_iced_rice_medley"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:stuffed_skeletosaurus_egg": 1,
+            "legendary_delicacies:dinosaur_bone_meal": -2,
+            "minecraft:bowl": 4
+          },
+          "output": "legendary_delicacies:bowl_of_stuffed_skeletosaurus_egg"
+        },
+        {
+          "count": 4,
+          "ingredients": {
+            "legendary_delicacies:tear_sauced_lava_eaters_leg": 1,
+            "minecraft:bowl": 3
+          },
+          "output": "legendary_delicacies:bowl_of_tear_sauced_lava_eaters_leg"
+        }
+      ]
+    }
+  }
+}

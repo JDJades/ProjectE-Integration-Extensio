@@ -1,5 +1,6 @@
 package com.wjx.neoforge.projecteintegration_ext.mixin;
 
+import com.wjx.neoforge.projecteintegration_ext.addons.gtceu.GregTechToolNBTProcessor;
 import com.wjx.neoforge.projecteintegration_ext.config.EmcConfig;
 import com.wjx.neoforge.projecteintegration_ext.config.EmcModConfig;
 import moze_intel.projecte.api.ItemInfo;
@@ -28,8 +29,9 @@ public class NBTManagerPersistentEMCMixin {
 
     @Inject(at = @At("HEAD"), method = "getEmcValue(Lmoze_intel/projecte/api/ItemInfo;)J", cancellable = true, remap = false)
     private static void projecteintegration_ext$usePersistentValue(ItemInfo info, CallbackInfoReturnable<Long> cir) {
+        String modId = BuiltInRegistries.ITEM.getKey(info.getItem()).getNamespace();
         if (!EmcConfig.PERSISTENT_NBT_EMC_FALLBACK.get() || !info.hasNBT()
-                || !EmcModConfig.isEnabled(BuiltInRegistries.ITEM.getKey(info.getItem()).getNamespace())
+                || !EmcModConfig.isEnabled(modId)
                 || EMCMappingHandler.hasEmcValue(info)) {
             return;
         }
@@ -40,6 +42,10 @@ public class NBTManagerPersistentEMCMixin {
         }
 
         // The persistent form has a value, so resolve through it. It hits the fast path above on re-entry.
-        cir.setReturnValue(NBTManager.getEmcValue(persistent));
+        long value = NBTManager.getEmcValue(persistent);
+        if (modId.equals("gtceu")) {
+            value = GregTechToolNBTProcessor.applyWear(info, persistent, value);
+        }
+        cir.setReturnValue(value);
     }
 }

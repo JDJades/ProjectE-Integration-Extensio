@@ -1,0 +1,11 @@
+{
+  "groups": {
+    "quarried_stone": {
+      "comment": "Red granite and marble each generate in Overworld blobs, with one placement attempt per ten chunks. Anchor their cobblestone to tuff so smelting and machine recipes can derive their worked variants.",
+      "conversions": [
+        {"output": "gtceu:red_granite_cobblestone", "ingredients": ["minecraft:tuff"]},
+        {"output": "gtceu:marble_cobblestone", "ingredients": ["minecraft:tuff"]}
+      ]
+    }
+  }
+}
