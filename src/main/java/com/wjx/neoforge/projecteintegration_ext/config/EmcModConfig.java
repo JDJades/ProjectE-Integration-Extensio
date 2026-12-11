@@ -26,7 +26,7 @@ public final class EmcModConfig {
     private static final List<String> SUPPORTED_MODS = List.of(
             "ae2", "aether", "alchemistry", "alexscaves", "allthemodium", "alltheores",
             "apocalypsenow", "apotheosis", "aquaculture", "ars_nouveau", "bloodmagic", "blue_skies", "bosses_of_mass_destruction", "botania",
-            "call_of_drowner", "cataclysm", "celestial_artifacts", "chipped", "confluence", "corail_woodcutter", "create", "culturaldelights", "draconicevolution",
+            "call_of_drowner", "cataclysm", "celestial_artifacts", "chipped", "confluence", "corail_woodcutter", "crabbersdelight", "create", "culturaldelights", "draconicevolution",
             "elementalcraft", "enigmaticaddons", "enigmaticlegacy", "esoteric_spell", "evilcraft",
             "exnihilosequentia", "extendedcrafting", "faded_conquest_2", "fantasy_ending", "farmersdelight",
             "farmingforblockheads", "fruitsdelight", "goety", "grimoireofgaia", "gtceu", "hmag", "iceandfire", "immersiveengineering",

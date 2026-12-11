@@ -5,15 +5,15 @@ import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.item.LampBlockItem;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
-import com.gregtechceu.gtceu.api.recipe.ingredient.FluidIngredient;
-import com.gregtechceu.gtceu.api.recipe.ingredient.IntProviderFluidIngredient;
 import com.gregtechceu.gtceu.api.recipe.ingredient.IntProviderIngredient;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredient;
 import com.gregtechceu.gtceu.common.block.LampBlock;
@@ -32,7 +32,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraftforge.common.crafting.StrictNBTIngredient;
-import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Arrays;
@@ -42,6 +41,7 @@ import java.util.Set;
 
 @RecipeTypeMapper(requiredMods = "gtceu")
 public class GregTechRecipeMapper extends ARecipeTypeMapper<GTRecipe> {
+    private static final boolean HAS_RECIPE_CATEGORIES = hasRecipeCategories();
     private static final ResourceLocation ASSEMBLER = ResourceLocation.fromNamespaceAndPath("gtceu", "assembler");
     private static final ResourceLocation HELIUM = ResourceLocation.fromNamespaceAndPath("gtceu", "helium");
     private static final ResourceLocation LIQUID_HELIUM = ResourceLocation.fromNamespaceAndPath("gtceu", "liquid_helium");
@@ -74,6 +74,15 @@ public class GregTechRecipeMapper extends ARecipeTypeMapper<GTRecipe> {
         return "Calculates EMC from GregTech processing recipes with one guaranteed product.";
     }
 
+    private static boolean hasRecipeCategories() {
+        try {
+            GTRecipe.class.getField("recipeCategory");
+            return true;
+        } catch (NoSuchFieldException ignored) {
+            return false;
+        }
+    }
+
     @Override
     public boolean canHandle(RecipeType<?> recipeType) {
         return recipeType instanceof GTRecipeType type && type.registryName.getNamespace().equals("gtceu")
@@ -84,8 +93,7 @@ public class GregTechRecipeMapper extends ARecipeTypeMapper<GTRecipe> {
     public boolean convertRecipe(GTRecipe recipe) {
         if (!canHandle(recipe.getType())
                 || (PACKER.equals(recipe.recipeType.registryName) && !MATCHBOX_RECIPE.equals(recipe.getId()))
-                || recipe.recipeCategory.registryKey.getPath().endsWith("_recycling")
-                || recipe.getId().getPath().endsWith("_recycling")
+                || isRecycling(recipe)
                 || !recipe.ingredientActions.isEmpty()
                 // An assembly line's research data gates the recipe without being consumed.
                 || !recipe.conditions.stream().allMatch(condition -> condition instanceof CleanroomCondition
@@ -133,13 +141,29 @@ public class GregTechRecipeMapper extends ARecipeTypeMapper<GTRecipe> {
     }
 
     private static NSSOutput getFluidOutput(Object content) {
-        if (content instanceof FluidIngredient ingredient && isFixedFluid(ingredient)) {
-            FluidStack[] stacks = ingredient.getStacks();
-            if (stacks.length == 1 && !stacks[0].isEmpty()) {
-                return new NSSOutput(ingredient.getAmount(), NSSFluid.createFluid(stacks[0]));
-            }
+        var ingredient = GregTechFluidIngredient.from(content);
+        if (ingredient != null && ingredient.stacks().length == 1 && !ingredient.stacks()[0].isEmpty()) {
+            return new NSSOutput(ingredient.amount(), NSSFluid.createFluid(ingredient.stacks()[0]));
         }
         return null;
+    }
+
+    private static boolean isRecycling(GTRecipe recipe) {
+        String path = recipe.getId().getPath();
+        if (path.endsWith("_recycling")) {
+            return true;
+        }
+        if (HAS_RECIPE_CATEGORIES) {
+            return recipe.recipeCategory != null && recipe.recipeCategory.registryKey.getPath().endsWith("_recycling");
+        }
+        // GTCEu 1.4.4 identifies generated recycling recipes by their IDs.
+        String name = path.substring(path.lastIndexOf('/') + 1);
+        return switch (recipe.recipeType.registryName.getPath()) {
+            case "macerator" -> name.startsWith("macerate_");
+            case "extractor" -> name.startsWith("extract_");
+            case "arc_furnace" -> name.startsWith("arc_");
+            default -> false;
+        };
     }
 
     private static NSSOutput getItemOutput(GTRecipe recipe, Object content) {
@@ -186,7 +210,16 @@ public class GregTechRecipeMapper extends ARecipeTypeMapper<GTRecipe> {
         }
         Material material = GTCEuAPI.materialManager.getMaterial(materialName);
         return material != null && materialId.equals(material.getResourceLocation())
-                && material.hasProperty(PropertyKey.INGOT) && material.shouldGenerateRecipesFor(TagPrefix.turbineBlade);
+                && material.hasProperty(PropertyKey.INGOT) && hasTurbineBladeRecipe(material);
+    }
+
+    private static boolean hasTurbineBladeRecipe(Material material) {
+        try {
+            return material.shouldGenerateRecipesFor(TagPrefix.turbineBlade);
+        } catch (NoSuchMethodError ignored) {
+            return !material.hasFlag(MaterialFlags.NO_UNIFICATION)
+                    && !ChemicalHelper.get(TagPrefix.turbineBlade, material).isEmpty();
+        }
     }
 
     private static boolean isBooleanTag(CompoundTag tag, String key) {
@@ -205,11 +238,9 @@ public class GregTechRecipeMapper extends ARecipeTypeMapper<GTRecipe> {
     }
 
     private static boolean isFluid(Content content, ResourceLocation id) {
-        if (!(content.content instanceof FluidIngredient ingredient) || !isFixedFluid(ingredient)) {
-            return false;
-        }
-        FluidStack[] stacks = ingredient.getStacks();
-        return stacks.length == 1 && id.equals(ForgeRegistries.FLUIDS.getKey(stacks[0].getFluid()));
+        var ingredient = GregTechFluidIngredient.from(content.content);
+        return ingredient != null && ingredient.stacks().length == 1
+                && id.equals(ForgeRegistries.FLUIDS.getKey(ingredient.stacks()[0].getFluid()));
     }
 
     @Override
@@ -225,9 +256,9 @@ public class GregTechRecipeMapper extends ARecipeTypeMapper<GTRecipe> {
             if (isReusable(content)) {
                 continue;
             }
-            if (!isGuaranteed(content) || !(content.content instanceof FluidIngredient ingredient)
-                    || !isFixedFluid(ingredient) || !convertFluidIngredient(ingredient.getAmount(),
-                    Arrays.asList(ingredient.getStacks()), input.ingredientMap, input.fakeGroupMap)) {
+            var ingredient = isGuaranteed(content) ? GregTechFluidIngredient.from(content.content) : null;
+            if (ingredient == null || !convertFluidIngredient(ingredient.amount(),
+                    Arrays.asList(ingredient.stacks()), input.ingredientMap, input.fakeGroupMap)) {
                 return new NSSInput(input.ingredientMap, input.fakeGroupMap, false);
             }
         }
@@ -258,11 +289,6 @@ public class GregTechRecipeMapper extends ARecipeTypeMapper<GTRecipe> {
             return isFixedItem(sized.getInner());
         }
         return !(ingredient instanceof IntProviderIngredient) && ingredient.isSimple();
-    }
-
-    private static boolean isFixedFluid(FluidIngredient ingredient) {
-        return !(ingredient instanceof IntProviderFluidIngredient) && ingredient.getAmount() > 0
-                && (ingredient.getNbt() == null || ingredient.getNbt().isEmpty());
     }
 
     private static boolean isMaterial(RecipeCapability<?> capability) {

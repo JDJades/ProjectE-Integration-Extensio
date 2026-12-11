@@ -1,0 +1,31 @@
+{
+  "comment": "Trap and fishing catches follow vanilla fish values, adjusted for rarity. A clam costs as much as its maximum cutting yield: one clam meat and one pearl. Squid tentacles and frog legs are knife drops; coconuts grow on palms and seashells generate on beaches and the ocean floor.",
+  "values": {
+    "before": {
+      "crabbersdelight:can": 29,
+      "crabbersdelight:clam": 128,
+      "crabbersdelight:clawster": 80,
+      "crabbersdelight:coconut": 32,
+      "crabbersdelight:coral_fragments": 16,
+      "crabbersdelight:crab": 64,
+      "crabbersdelight:crab_claw": 128,
+      "crabbersdelight:pearl": 64,
+      "crabbersdelight:raw_frog_leg": 64,
+      "crabbersdelight:raw_glow_squid_tentacles": 80,
+      "crabbersdelight:raw_squid_tentacles": 48,
+      "crabbersdelight:seashells": 8,
+      "crabbersdelight:shrimp": 48
+    }
+  },
+  "groups": {
+    "falling_coconut": {
+      "comment": "A coconut that lands on a player with an empty head slot can become their helmet.",
+      "conversions": [
+        {
+          "ingredients": ["crabbersdelight:coconut"],
+          "output": "crabbersdelight:coconut_helmet"
+        }
+      ]
+    }
+  }
+}

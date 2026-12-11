@@ -1,9 +1,10 @@
 package com.wjx.neoforge.projecteintegration_ext.addons.gtceu;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagUtil;
 import com.gregtechceu.gtceu.api.item.tool.ToolHelper;
-import com.gregtechceu.gtceu.data.recipe.CustomTags;
-import com.gregtechceu.gtceu.data.recipe.generated.ToolRecipeHandler;
+import com.gregtechceu.gtceu.common.data.GTItems;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.wjx.neoforge.projecteintegration_ext.PEIntegration;
 import com.wjx.neoforge.projecteintegration_ext.config.EmcConfig;
@@ -22,6 +23,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
@@ -51,6 +53,10 @@ public final class GregTechToolEmcTooltip {
     private static int loadIndex = -1;
 
     private GregTechToolEmcTooltip() {}
+
+    private static final class ToolTags {
+        private static final TagKey<Item> CROWBARS = TagUtil.createItemTag("tools/crowbars");
+    }
 
     @SubscribeEvent
     public static void logChargeableCoverage(EMCRemapEvent event) {
@@ -140,7 +146,7 @@ public final class GregTechToolEmcTooltip {
         if (tag == null) {
             return null;
         }
-        if (stack.is(CustomTags.CROWBARS)) {
+        if (stack.is(ToolTags.CROWBARS)) {
             if (tag.getCompound(ToolHelper.TOOL_TAG_KEY).contains(ToolHelper.TINT_COLOR_KEY) || stack.isDamaged()) {
                 return null;
             }
@@ -161,7 +167,14 @@ public final class GregTechToolEmcTooltip {
                 return null;
             }
             // The recipe preview uses the tier's default power unit before a crafted unit supplies its capacity.
-            var powerUnit = ToolRecipeHandler.powerUnitItems.get(electricItem.getTier());
+            var powerUnit = switch (electricItem.getTier()) {
+                case GTValues.LV -> GTItems.POWER_UNIT_LV;
+                case GTValues.MV -> GTItems.POWER_UNIT_MV;
+                case GTValues.HV -> GTItems.POWER_UNIT_HV;
+                case GTValues.EV -> GTItems.POWER_UNIT_EV;
+                case GTValues.IV -> GTItems.POWER_UNIT_IV;
+                default -> null;
+            };
             var defaultUnit = powerUnit == null ? null : GTCapabilityHelper.getElectricItem(powerUnit.asStack());
             if (defaultUnit == null || defaultUnit.getMaxCharge() != capacity) {
                 return null;
@@ -189,7 +202,7 @@ public final class GregTechToolEmcTooltip {
     private static EmcRange findPreviewPrices(ItemInfo key) {
         long minimum = Long.MAX_VALUE;
         long maximum = 0;
-        boolean crowbar = new ItemStack(key.getItem()).is(CustomTags.CROWBARS);
+        boolean crowbar = new ItemStack(key.getItem()).is(ToolTags.CROWBARS);
         for (ItemInfo mapped : EMCMappingHandler.getMappedItems()) {
             if (mapped.getItem() != key.getItem() || !mapped.hasNBT()) {
                 continue;

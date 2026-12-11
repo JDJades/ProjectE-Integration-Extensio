@@ -206,7 +206,7 @@ dependencies {
     // ======================= [ Optional Mods ] =======================
     // Keep optional integration APIs available for compilation.
     compileOnly fg.deobf("maven.modrinth:7tG215v7:${version_gregtech_modern}")
-    runtimeOnly fg.deobf("maven.modrinth:7tG215v7:${version_gregtech_modern}")
+    //runtimeOnly fg.deobf("maven.modrinth:7tG215v7:${version_gregtech_modern}")
 
     compileOnly fg.deobf("mezz.jei:jei-${mc_version}-common-api:${version_jei}")
     compileOnly fg.deobf("mezz.jei:jei-${mc_version}-forge-api:${version_jei}")
@@ -223,7 +223,8 @@ dependencies {
     //runtimeOnly fg.deobf("curse.maven:mariums-soulslike-weaponry-632066:${version_soulslike_weaponry}")
     compileOnly fg.deobf("curse.maven:malum-484064:${version_malum}")
     //runtimeOnly fg.deobf("curse.maven:malum-484064:${version_malum}")
-    //runtimeOnly fg.deobf("curse.maven:farmers-delight-398521:${version_farmersdelight}")
+    runtimeOnly fg.deobf("curse.maven:farmers-delight-398521:${version_farmersdelight}")
+    runtimeOnly fg.deobf("curse.maven:crabbers-delight-892827:${version_crabbers_delight}")
     //runtimeOnly fg.deobf("curse.maven:my-nethers-delight-1003673:${version_mynethers_delight}")
     //runtimeOnly fg.deobf("curse.maven:cultural-delights-574622:${version_cultural_delights}")
     //runtimeOnly fg.deobf("curse.maven:faded-conquest-ii-1023370:${version_faded_conquest_ii}")

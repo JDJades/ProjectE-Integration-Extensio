@@ -1,5 +1,7 @@
 package com.wjx.neoforge.projecteintegration_ext.addons.gtceu;
 
+import com.google.gson.JsonObject;
+import com.gregtechceu.gtceu.api.data.tag.TagUtil;
 import com.gregtechceu.gtceu.api.recipe.StrictShapedRecipe;
 import com.gregtechceu.gtceu.common.item.armor.GTArmorItem;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
@@ -21,15 +23,34 @@ import net.minecraft.world.item.crafting.RecipeType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 @RecipeTypeMapper(requiredMods = "gtceu", priority = 10)
 public class GregTechToolCraftingMapper extends ARecipeTypeMapper<Recipe<?>> {
-    private static final List<TagKey<Item>> CRAFTING_TOOLS = List.of(
-            CustomTags.CRAFTING_CROWBARS, CustomTags.CRAFTING_FILES, CustomTags.CRAFTING_HAMMERS,
-            CustomTags.CRAFTING_KNIVES, CustomTags.CRAFTING_MALLETS, CustomTags.CRAFTING_MORTARS,
-            CustomTags.CRAFTING_SAWS, CustomTags.CRAFTING_SCREWDRIVERS, CustomTags.CRAFTING_WIRE_CUTTERS,
-            CustomTags.CRAFTING_WRENCHES
-    );
+    private static final List<TagKey<Item>> CRAFTING_TOOLS = craftingToolTags();
+    private static final Class<?> MATERIAL_ARMOR = materialArmorClass();
+
+    private static List<TagKey<Item>> craftingToolTags() {
+        try {
+            return List.of(CustomTags.CRAFTING_CROWBARS, CustomTags.CRAFTING_FILES, CustomTags.CRAFTING_HAMMERS,
+                    CustomTags.CRAFTING_KNIVES, CustomTags.CRAFTING_MALLETS, CustomTags.CRAFTING_MORTARS,
+                    CustomTags.CRAFTING_SAWS, CustomTags.CRAFTING_SCREWDRIVERS, CustomTags.CRAFTING_WIRE_CUTTERS,
+                    CustomTags.CRAFTING_WRENCHES);
+        } catch (NoSuchFieldError ignored) {
+            // Older GTCEu uses the regular Forge tool tags in its crafting recipes.
+            return Stream.of("crowbars", "files", "hammers", "knives", "mallets", "mortars", "saws",
+                    "screwdrivers", "wire_cutters", "wrenches").map(tool -> TagUtil.createItemTag("tools/" + tool))
+                    .toList();
+        }
+    }
+
+    private static Class<?> materialArmorClass() {
+        try {
+            return GTArmorItem.class;
+        } catch (NoClassDefFoundError ignored) {
+            return null;
+        }
+    }
 
     @Override
     public String getName() {
@@ -104,7 +125,7 @@ public class GregTechToolCraftingMapper extends ARecipeTypeMapper<Recipe<?>> {
     private static boolean isPristineMaterialArmor(ItemStack result) {
         CompoundTag tag = result.getTag();
         // Forge writes Damage:0 when it constructs a damageable stack, including crafted armor.
-        return result.getItem() instanceof GTArmorItem && tag != null && tag.size() == 1
+        return MATERIAL_ARMOR != null && MATERIAL_ARMOR.isInstance(result.getItem()) && tag != null && tag.size() == 1
                 && tag.contains(ItemStack.TAG_DAMAGE, Tag.TAG_INT) && tag.getInt(ItemStack.TAG_DAMAGE) == 0;
     }
 
@@ -115,9 +136,26 @@ public class GregTechToolCraftingMapper extends ARecipeTypeMapper<Recipe<?>> {
         }
         for (ItemStack option : options) {
             if (!option.getItem().hasCraftingRemainingItem(option) || CRAFTING_TOOLS.stream().noneMatch(option::is)) {
-                return false;
+                return hasReusableToolAlternative(ingredient);
             }
         }
         return true;
+    }
+
+    static boolean hasReusableToolAlternative(Ingredient ingredient) {
+        if (!ingredient.isVanilla() || !(ingredient.toJson() instanceof JsonObject json) || !json.has("tag")) {
+            return false;
+        }
+        String tag = json.get("tag").getAsString();
+        if (CRAFTING_TOOLS.stream().noneMatch(tool -> tool.location().toString().equals(tag))) {
+            return false;
+        }
+        // Older GTCEu shares tool tags with items such as ProjectE hammers. A GT tool can fill the slot and be returned.
+        for (ItemStack option : ingredient.getItems()) {
+            if (GregTechToolNBTProcessor.isGregTechTool(option.getItem()) && option.hasCraftingRemainingItem()) {
+                return true;
+            }
+        }
+        return false;
     }
 }

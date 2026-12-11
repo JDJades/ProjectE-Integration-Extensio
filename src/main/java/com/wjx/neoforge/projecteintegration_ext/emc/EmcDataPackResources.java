@@ -57,6 +57,9 @@ public final class EmcDataPackResources extends PathPackResources {
                     "projecteintegration_ext:pe_custom_conversions/water.json" -> EmcModConfig.isEnabled("minecraft");
             case "cataclysm:pe_custom_conversions/traveloptics_materials.json" ->
                     EmcModConfig.isEnabled("cataclysm") && EmcModConfig.isEnabled("traveloptics");
+            case "crabbersdelight:pe_custom_conversions/survival.json",
+                    "projecte:pe_custom_conversions/defaults.json" ->
+                    EmcModConfig.isEnabled("crabbersdelight") && ModList.get().isLoaded("crabbersdelight");
             case "culturaldelights:pe_custom_conversions/pickles.json" ->
                     EmcModConfig.isEnabled("culturaldelights") && ModList.get().isLoaded("culturaldelights")
                             && ModList.get().isLoaded("brewinandchewin");

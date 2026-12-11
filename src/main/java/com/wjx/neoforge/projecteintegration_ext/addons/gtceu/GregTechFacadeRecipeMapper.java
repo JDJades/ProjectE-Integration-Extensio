@@ -8,12 +8,13 @@ import com.wjx.neoforge.projecteintegration_ext.api.recipe.nss.NSSOutput;
 import moze_intel.projecte.api.mapper.recipe.RecipeTypeMapper;
 import moze_intel.projecte.api.nss.NSSItem;
 import moze_intel.projecte.emc.IngredientMap;
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.HashMap;
@@ -41,28 +42,46 @@ public final class GregTechFacadeRecipeMapper extends ARecipeTypeMapper<Recipe<?
             return false;
         }
 
-        ItemStack prototype = facade.getResultItem(registryAccess);
+        var ingredients = facade.getIngredients();
+        int blockSlot = ingredients.size() - 1;
+        if (blockSlot < 1 || blockSlot > 3) {
+            return false;
+        }
+
         NSSInput plate = new NSSInput(new IngredientMap<>(), true);
-        // The special recipe advertises the iron plate and a stone example for the variable block.
-        if (!convertIngredient(facade.getIngredients().get(0), plate.ingredientMap, plate.fakeGroupMap)
-                || plate.getMap().isEmpty()) {
+        // The last displayed ingredient is a stone example. GTCEu versions can use different plate counts.
+        var gridItems = NonNullList.withSize(4, ItemStack.EMPTY);
+        for (int slot = 0; slot < blockSlot; slot++) {
+            var ingredient = ingredients.get(slot);
+            ItemStack[] options = ingredient.getItems();
+            if (options.length == 0 || !convertIngredient(ingredient, plate.ingredientMap, plate.fakeGroupMap)) {
+                return addConversionsAndReturn(plate.fakeGroupMap, false);
+            }
+            gridItems.set(slot, options[0].copy());
+        }
+        if (plate.getMap().isEmpty()) {
             return addConversionsAndReturn(plate.fakeGroupMap, false);
         }
 
+        var grid = new TransientCraftingContainer(null, 2, 2, gridItems);
+        // Assemble through GTCEu so older facade stack data and newer block state data both match crafted items.
         for (Item item : ForgeRegistries.ITEMS) {
-            if (!(item instanceof BlockItem blockItem)) {
+            if (!(item instanceof BlockItem)) {
                 continue;
             }
-            BlockState state = blockItem.getBlock().defaultBlockState();
-            if (!FacadeItemBehaviour.isValidFacade(state) || item.hasCraftingRemainingItem(new ItemStack(item))) {
+            ItemStack candidate = new ItemStack(item);
+            if (!FacadeItemBehaviour.isValidFacade(candidate) || item.hasCraftingRemainingItem(candidate)) {
                 continue;
             }
-            ItemStack result = prototype.copy();
-            FacadeItemBehaviour.setFacadeState(result, state);
+            gridItems.set(blockSlot, candidate);
+            ItemStack result = facade.assemble(grid, registryAccess);
+            if (result.isEmpty() || !result.hasTag()) {
+                continue;
+            }
             NSSOutput output = new NSSOutput(result, true);
-            var ingredients = new HashMap<>(plate.getMap());
-            ingredients.merge(NSSItem.createItem(item), 1, Integer::sum);
-            mapper.addConversion(output.amount, output.nss, ingredients);
+            var costs = new HashMap<>(plate.getMap());
+            costs.merge(NSSItem.createItem(item), 1, Integer::sum);
+            mapper.addConversion(output.amount, output.nss, costs);
         }
         return addConversionsAndReturn(plate.fakeGroupMap, true);
     }

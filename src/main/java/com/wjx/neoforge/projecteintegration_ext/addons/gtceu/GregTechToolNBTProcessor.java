@@ -15,6 +15,8 @@ import net.minecraft.nbt.ByteTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NumericTag;
+import net.minecraft.nbt.ShortTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -123,7 +125,7 @@ public final class GregTechToolNBTProcessor implements INBTProcessor {
                     || !validDamage(tag) || !validDamage(stats)) {
                 return null;
             }
-            // ItemStack.setTag writes zero damage back, so use the same key for recipes and live lookups.
+            // Clear both damage fields, then let the running GTCEu version write its pristine stack format.
             tag.putInt(ToolHelper.DURABILITY_KEY, 0);
             stats.remove(ToolHelper.DURABILITY_KEY);
             CACHED_TOOL_STATS.forEach(stats::remove);
@@ -137,7 +139,9 @@ public final class GregTechToolNBTProcessor implements INBTProcessor {
                     behaviours.put(key, defaultSetting.copy());
                 }
             }
-            restoreDefaultByteTypes(tag, defaults.getTag());
+            restoreDefaultNumberTypes(tag, defaults.getTag());
+            defaults.setTag(tag);
+            tag = defaults.getTag();
         }
         if (hasGregTechId(item, MAGNETS) && !normalizeMagnet(tag)) {
             return null;
@@ -164,7 +168,7 @@ public final class GregTechToolNBTProcessor implements INBTProcessor {
             return false;
         }
         CompoundTag filter = tag.getCompound(ItemMagnetBehavior.FILTER_TAG);
-        restoreDefaultByteTypes(filter, MagnetDefaults.FILTER);
+        restoreDefaultNumberTypes(filter, MagnetDefaults.FILTER);
         if (!filter.equals(MagnetDefaults.FILTER)) {
             return false;
         }
@@ -185,16 +189,16 @@ public final class GregTechToolNBTProcessor implements INBTProcessor {
         }
     }
 
-    private static Tag restoreDefaultByteTypes(@Nullable Tag actual, @Nullable Tag expected) {
-        // GT's shaped recipes serialize NBT through JSON, which loses the suffix on bytes.
-        if (expected instanceof ByteTag expectedByte && actual instanceof IntTag actualInt
-                && actualInt.getAsInt() == expectedByte.getAsByte()) {
-            return expectedByte;
+    private static Tag restoreDefaultNumberTypes(@Nullable Tag actual, @Nullable Tag expected) {
+        // GT recipe JSON reads byte flags and short enchantment levels back as ints.
+        if ((expected instanceof ByteTag || expected instanceof ShortTag) && actual instanceof IntTag actualInt
+                && actualInt.getAsInt() == ((NumericTag) expected).getAsInt()) {
+            return expected;
         }
         if (expected instanceof CompoundTag expectedCompound && actual instanceof CompoundTag actualCompound) {
             for (String key : actualCompound.getAllKeys()) {
                 Tag value = actualCompound.get(key);
-                Tag restored = restoreDefaultByteTypes(value, expectedCompound.get(key));
+                Tag restored = restoreDefaultNumberTypes(value, expectedCompound.get(key));
                 if (restored != value) {
                     actualCompound.put(key, restored);
                 }
@@ -202,7 +206,7 @@ public final class GregTechToolNBTProcessor implements INBTProcessor {
         } else if (expected instanceof ListTag expectedList && actual instanceof ListTag actualList
                 && actualList.size() == expectedList.size() && actualList.getElementType() == Tag.TAG_COMPOUND) {
             for (int i = 0; i < actualList.size(); i++) {
-                restoreDefaultByteTypes(actualList.get(i), expectedList.get(i));
+                restoreDefaultNumberTypes(actualList.get(i), expectedList.get(i));
             }
         }
         return actual;

@@ -133,13 +133,17 @@ public final class GregTechToolRecipeMapper extends ACustomRecipeMapper<Recipe<?
             ItemStack[] stacks = ingredient.getItems();
             if (powerUnit != null && stacks.length == 1 && stacks[0].is(powerUnit)) {
                 powerUnitSlots++;
-            } else if (stacks.length == 0 || !Arrays.stream(stacks).allMatch(
-                    stack -> GregTechToolNBTProcessor.isGregTechTool(stack.getItem())
-                            && stack.getItem().hasCraftingRemainingItem(stack))) {
+            } else if (!isReusableTool(ingredient, stacks)) {
                 consumed.add(ingredient);
             }
         }
         return powerUnit == null || powerUnitSlots == 1 ? consumed : List.of();
+    }
+
+    private static boolean isReusableTool(Ingredient ingredient, ItemStack[] stacks) {
+        return stacks.length > 0 && (Arrays.stream(stacks).allMatch(
+                stack -> GregTechToolNBTProcessor.isGregTechTool(stack.getItem()) && stack.hasCraftingRemainingItem())
+                || GregTechToolCraftingMapper.hasReusableToolAlternative(ingredient));
     }
 
     private Item getPowerUnitIngredient(Recipe<?> recipe) {
